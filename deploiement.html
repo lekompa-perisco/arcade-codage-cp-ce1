@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcade · Préparer le déploiement</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Press+Start+2P&display=swap">
+<style>
+:root{--space:#140c3c;--panel:#2a1a78;--panel-hi:#4630b4;--panel-lo:#211563;--ink:#120a2e;--muted:#cfc6ff;--yellow:#ffd23f;--yellow-lo:#e09a1a;--green:#5fd35a;--green-lo:#2e9a36;--cyan:#7ff7ff;--pink:#ff6fb0;--cream:#fff1b0;
+  --f-pixel:"Press Start 2P",ui-monospace,monospace;--f-read:"Fredoka","Trebuchet MS",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--space);color:#fff;font-family:var(--f-read);font-size:18px;line-height:1.4}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--f-pixel);font-weight:400;font-size:clamp(16px,3vw,26px);color:var(--yellow);text-shadow:4px 4px 0 var(--ink);line-height:1.5;margin:0}
+h2{font-family:var(--f-pixel);font-weight:400;font-size:13px;color:var(--cyan);margin:0 0 12px}
+.panel{background:var(--panel);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px var(--panel-hi),6px 6px 0 var(--ink);padding:18px}
+.btn{font-family:var(--f-pixel);font-size:11px;line-height:1.4;padding:14px 16px;border:4px solid var(--ink);background:var(--yellow);color:var(--ink);box-shadow:inset -4px -4px 0 var(--yellow-lo),inset 4px 4px 0 #fff4b8,4px 4px 0 var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.go{background:var(--green);box-shadow:inset -4px -4px 0 var(--green-lo),inset 4px 4px 0 #b6f5a8,4px 4px 0 var(--ink)}
+.btn.ghost{background:var(--panel-lo);color:#fff;box-shadow:inset 0 0 0 2px var(--panel-hi),4px 4px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+select{font-family:var(--f-read);font-size:16px;padding:10px;background:var(--panel-lo);color:#fff;border:3px solid var(--ink);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:8px 6px;border-bottom:2px solid var(--panel-hi);text-align:left}
+th{font-family:var(--f-pixel);font-size:9px;color:var(--muted);font-weight:400}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--green)} .warn{color:var(--yellow)} .bad{color:var(--pink)}
+.bar{height:22px;background:var(--panel-lo);border:3px solid var(--ink)}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.small{color:var(--muted);font-size:15px}
+.log{font-size:14px;color:var(--muted);max-height:180px;overflow:auto;white-space:pre-wrap}
+code{background:var(--ink);padding:2px 6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="row" style="justify-content:space-between"><h1>PRÉPARER LE DÉPLOIEMENT</h1><a class="btn ghost" href="index.html">◀ Cahier</a></div>
+
+  <section class="panel" id="noserver" hidden>
+    <h2>SERVEUR LOCAL NON LANCÉ</h2>
+    <p>Cette page fonctionne seulement sur ton ordinateur, avec le serveur local :</p>
+    <ol>
+      <li>Mets <code>server.py</code> et ton fichier <code>.env</code> à la racine du site (à côté de <code>index.html</code>).</li>
+      <li>Dans un terminal, dans ce dossier : <code>python3 server.py</code></li>
+      <li>Ouvre <code>http://localhost:8000/deploiement.html</code></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="voices" hidden>
+    <h2>VOIX ELEVENLABS</h2>
+    <p id="keyStatus"></p>
+    <div class="row" style="margin-bottom:10px"><b style="min-width:90px">Français</b><select id="vfr"></select><button class="btn ghost" data-save="fr">Utiliser</button></div>
+    <div class="row"><b style="min-width:90px">Anglais</b><select id="ven"></select><button class="btn ghost" data-save="en">Utiliser</button></div>
+    <p class="small" id="vmsg">Tu peux garder la même voix pour les deux langues : le modèle multilingue lit l'anglais avec la voix du Professeur.</p>
+  </section>
+
+  <section class="panel" id="site" hidden>
+    <h2>VOIX DES SÉANCES</h2>
+    <table><thead><tr><th>Séance</th><th>Langue</th><th>Phrases</th><th>À générer</th><th>Caractères</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="small" id="credits"></p>
+    <div class="row" style="margin-top:12px">
+      <button class="btn go" id="start">Générer les voix et préparer le zip ▶</button>
+      <label class="small"><input type="checkbox" id="force"> Tout régénérer (consomme beaucoup de crédits)</label>
+    </div>
+  </section>
+
+  <section class="panel" id="job" hidden>
+    <h2>EN COURS</h2>
+    <div class="bar"><i id="pbar"></i></div>
+    <p id="pmsg"></p>
+    <div class="log" id="plog"></div>
+  </section>
+
+  <section class="panel" id="done" hidden>
+    <h2>C'EST PRÊT !</h2>
+    <p id="dmsg"></p>
+    <div class="row"><a class="btn go" id="dl" href="/arcade-site.zip" download>Télécharger arcade-site.zip</a></div>
+    <p class="small">Les voix sont aussi rangées directement dans les dossiers des séances : tu peux pousser le dossier du site sur GitHub, comme d'habitude. <b>Ne mets jamais le fichier <code>.env</code> sur GitHub</b> : il contient ta clé ElevenLabs. Le zip ne le contient pas.</p>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path, body, lang){
+  const r = await fetch(path + (lang ? '?lang=' + lang : ''), body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  let j = {}; try { j = await r.json(); } catch(e) {}
+  if (!r.ok) throw new Error(j.error || ('Erreur ' + r.status));
+  return j;
+}
+const LANG = {fr:'français', en:'anglais'};
+async function loadSite(){
+  const {rows} = await api('/api/site');
+  let chars = 0, todo = 0;
+  $('#rows').innerHTML = rows.map(r => { const n = r.missing + r.stale; chars += r.chars; todo += n;
+    return `<tr><td>${esc(r.dir)}</td><td>${LANG[r.lang]}</td><td class="n">${r.total}</td><td class="n ${n ? 'warn' : 'ok'}">${n ? n + (r.stale ? ` (dont ${r.stale} modifiées)` : '') : 'à jour ✓'}</td><td class="n">${r.chars}</td></tr>`; }).join('');
+  $('#credits').textContent = todo ? `${todo} voix à générer, environ ${chars.toLocaleString('fr-FR')} caractères de crédits ElevenLabs.` : 'Toutes les voix sont à jour : le bouton préparera seulement le zip.';
+}
+async function poll(){
+  const j = await api('/api/deploy/status');
+  $('#job').hidden = false;
+  const pct = j.total ? Math.round(100 * j.done / j.total) : (j.phase === 'fini' ? 100 : 0);
+  $('#pbar').style.width = pct + '%';
+  $('#pmsg').textContent = j.phase === 'voix' ? `Voix ${j.done} / ${j.total} — ${j.current || ''}` : (j.current || j.phase);
+  $('#plog').textContent = (j.errors || []).join('\n');
+  if (j.running){ setTimeout(poll, 1000); return; }
+  $('#start').disabled = false;
+  if (j.result){
+    const r = j.result; $('#done').hidden = false;
+    $('#dmsg').innerHTML = `Le zip contient ${r.voices} voix.` + (r.missing.length ? `<br><span class="bad">Voix encore manquantes : ${esc(r.missing.join(' · '))}</span>` : '') + (j.errors && j.errors.length ? `<br><span class="bad">${j.errors.length} erreur(s), voir ci-dessus.</span>` : '');
+    $('#dl').href = r.url + '?t=' + Date.now();
+  }
+  loadSite();
+}
+(async () => {
+  let st;
+  try { st = await api('/api/status'); } catch(e) { $('#noserver').hidden = false; return; }
+  $('#voices').hidden = false; $('#site').hidden = false;
+  $('#keyStatus').innerHTML = st.key ? '<span class="ok">Clé ElevenLabs trouvée dans .env ✓</span>' : '<span class="bad">Clé introuvable : ajoute <code>ELEVENLABS_API_KEY=ta_clé</code> dans le fichier .env, puis relance le serveur.</span>';
+  const fill = (sel, cur, voices) => { sel.innerHTML = (voices || []).map(v => `<option value="${esc(v.id)}">${esc(v.name)}${v.lang ? ' · ' + esc(v.lang) : ''}${v.desc ? ' · ' + esc(v.desc) : ''}</option>`).join('');
+    if (cur && ![...sel.options].some(o => o.value === cur)) sel.insertAdjacentHTML('afterbegin', `<option value="${esc(cur)}">Voix du fichier .env (${esc(cur)})</option>`); if (cur) sel.value = cur; };
+  let voices = [];
+  if (st.key){ try { voices = (await api('/api/voices')).voices; } catch(e) { $('#vmsg').textContent = 'Liste des voix indisponible : ' + e.message; } }
+  fill($('#vfr'), st.voice_fr, voices); fill($('#ven'), st.voice_en, voices);
+  document.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => {
+    const l = b.dataset.save; try { await api('/api/settings', {voice_id: $('#v' + l).value}, l); $('#vmsg').textContent = `Voix ${LANG[l]} enregistrée. Les nouvelles voix ${LANG[l]} seront faites avec elle (coche « Tout régénérer » pour refaire les anciennes).`; } catch(e) { $('#vmsg').textContent = e.message; }
+  });
+  $('#start').onclick = async () => {
+    if ($('#force').checked && !confirm('Tout régénérer va consommer des crédits ElevenLabs pour toutes les phrases. Continuer ?')) return;
+    $('#start').disabled = true; $('#done').hidden = true;
+    try { await api('/api/deploy/start', {force: $('#force').checked}); poll(); } catch(e) { $('#start').disabled = false; alert(e.message); }
+  };
+  await loadSite();
+  const j = await api('/api/deploy/status'); if (j.running) { $('#start').disabled = true; poll(); }
+})();
+</script>
+</body>
+</html>

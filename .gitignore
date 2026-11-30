@@ -2,3 +2,7 @@
 settings.json
 dist/
 .DS_Store
+.env
+.arcade-voix.json
+arcade-site.zip
+__pycache__/
