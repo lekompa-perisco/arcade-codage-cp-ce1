@@ -215,7 +215,7 @@ image[href$="professeur.webp"]{image-rendering:auto}
 .entree .ac-input::placeholder{color:#8a8fa8}
 .entree .ac-input:focus{outline:3px solid var(--jaune);outline-offset:2px}
 .en-err{margin:0;color:#fff;background:rgba(227,6,19,.85);border-radius:10px;padding:10px 14px;font-weight:700;font-size:16px}
-.en-aide{margin:clamp(6px,2vh,18px) 0 0;text-align:center;font-weight:600;font-size:clamp(15px,1.5vw,18px);color:#fff}
+.en-aide{margin:-6px 0 0;text-align:left;font-weight:600;font-size:clamp(14px,1.3vw,16px);color:#dfe4ff}
 .en-liens{margin:0;display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center}
 .en-liens a{color:var(--jaune);font-weight:700;font-size:clamp(15px,1.5vw,18px)}
 .shake{animation:enShake .35s}
@@ -227,3 +227,8 @@ image[href$="professeur.webp"]{image-rendering:auto}
 }
 /* lien « J'ai un code secret » sur l'écran sans code */
 #accueil .admin-link #acAvecCode{margin-right:4px}
+
+/* Bouton « Espace admin » bien visible sur l'écran du code secret */
+.en-admin{position:fixed;top:14px;left:16px;z-index:30;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--anthracite);color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 4px 0 #1d1e25}
+.en-admin:hover{background:var(--anthracite-clair)}
+.entree[hidden] .en-admin{display:none}

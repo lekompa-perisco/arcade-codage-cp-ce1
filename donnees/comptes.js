@@ -1,14 +1,13 @@
-/* Comptes des enfants : prénom + code secret à 4 chiffres.
-   Le code n'est pas écrit ici, seulement une empreinte (prénom + code) : le site vérifie l'empreinte.
-   Ajouter un compte : python3 server.py --compte "Prénom" CE1   (le code est affiché une seule fois).
+/* Comptes des enfants : prénom, classe, code secret à 4 chiffres (affiché dans l'espace admin, onglet Élèves).
+   Le site vérifie l'empreinte (prénom + code). Attention : ce fichier est public, le code y est lisible.
+   Ajouter un compte : python3 server.py --compte "Prénom" CE1
    Retirer un compte : supprimer sa ligne. Classes : Maternelle, CP, CE1, CE2, CM1, CM2. */
 window.COMPTES = [
-  {"prenom": "TestMat", "classe": "Maternelle", "empreinte": "73fcc92b04904b08b5deb92c88f348a03926537090d281e96f7cfa0a9d692db0", "test": true},
-  {"prenom": "TestCP", "classe": "CP", "empreinte": "7ec33f43391c779bc4091a32861822711fa55dff93c015fd7818603fe4f61be7", "test": true},
-  {"prenom": "TestCE1", "classe": "CE1", "empreinte": "83750161590f3e5ae7131f659b1a698486c8bd427ba0f79c59ae29458771fbbe", "test": true},
-  {"prenom": "TestCE2", "classe": "CE2", "empreinte": "6728140c771028f90e6b5bb04395d5661fce4b6ce2b2975633faccb60b524822", "test": true},
-  {"prenom": "TestCM1", "classe": "CM1", "empreinte": "a0305d185d964e73ce7ae8399dec68e5a487bcab09e733e51463d8884577ef06", "test": true},
-  {"prenom": "TestCM2", "classe": "CM2", "empreinte": "51fe0292763c52b25f43538f359c64621236ef9c6c00318678081c5a055a00f8", "test": true},
-  {"prenom": "Prénom", "classe": "CE1", "empreinte": "6452878dbb00d185c7af92e1967adab282b613a82797a5431b3ecef27bfdd311"},
-  {"prenom": "Léa", "classe": "CM1", "empreinte": "d6dc5a3558cd3c20ff3187a5690a7f2b2deb6690277e2b600e8ac865b28036af"}
+  {"prenom": "KOMPA", "classe": "CP", "empreinte": "73a75c4fc4f52069d72b5e6c6082ca28fd83fc812b9e0e3dfdf5f56cbeb84605", "code": "1111", "test": true, "permis": true},
+  {"prenom": "KOMPA", "classe": "CE1", "empreinte": "fad66a5333bd9c661fac510dcf1fac5c0aca1fcbf031d996e78267dec3dead81", "code": "2222", "test": true, "permis": true},
+  {"prenom": "KOMPA", "classe": "CE2", "empreinte": "22119e8c606558747145dd0aac89aa2226aa10c188b883e60dfa51ffad76f3d3", "code": "3333", "test": true, "permis": true},
+  {"prenom": "KOMPA", "classe": "CM1", "empreinte": "b40f9ce2bf95b1f2cd8fe7b283460e85406811d042a491282fd8327b8debcd7b", "code": "4444", "test": true, "permis": true},
+  {"prenom": "KOMPA", "classe": "CM2", "empreinte": "5763f04808e86059de2eca1e0d47032222f1f1f6653ddc5aab5c4caa4eda168a", "code": "5555", "test": true, "permis": true},
+  {"prenom": "Néo", "classe": "CP", "empreinte": "503a1097c695787a54a063ab105dcf2b885435f7308d81f16ba8923183263796", "code": "0203"},
+  {"prenom": "Zoé", "classe": "Maternelle", "empreinte": "95f07d5c48261e5f41465e5cb4351b6e647ae81f192bff05a1a7bef1c82f3c99", "code": "2106"}
 ];

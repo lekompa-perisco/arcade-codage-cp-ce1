@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "arcade", "runtimeExecutable": "python3", "runtimeArgs": ["server.py"], "port": 8000 },
+    { "name": "arcade-test", "runtimeExecutable": "env", "runtimeArgs": ["PORT=8001", "python3", "server.py"], "port": 8001 }
+  ]
+}

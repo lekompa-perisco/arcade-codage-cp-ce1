@@ -145,6 +145,15 @@
 <a href="../../index.html" id="arcadeCahier" style="position:fixed;left:14px;bottom:14px;z-index:9999;font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:15px;text-decoration:none;color:#005DA8;background:#fff;border:2px solid #005DA8;border-radius:10px;padding:10px 14px;box-shadow:0 3px 0 #005DA8">◀ Mon cahier</a>
 <script>
 (function(){
+  /* « Mon cahier » : on revient à la page d'avant (la carte, le bloc ou l'espace admin), pas à l'écran du code secret. */
+  var lien = document.getElementById('arcadeCahier');
+  if (lien) lien.addEventListener('click', function(ev){
+    try {
+      var r = document.referrer ? new URL(document.referrer) : null;
+      if (r && r.origin === location.origin && !/\/seances\//.test(r.pathname) && history.length > 1){ ev.preventDefault(); history.back(); return; }
+      if (sessionStorage.getItem('arcade-admin') === '1'){ ev.preventDefault(); location.href = '../../index.html#admin'; }
+    } catch(err) {}
+  });
   try {
     var e = JSON.parse(localStorage.getItem('arcade-enfant') || 'null');
     var p = document.getElementById('pfPrenom');

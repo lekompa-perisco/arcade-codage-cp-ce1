@@ -108,5 +108,6 @@
  "t_miss": "La fusée s'est arrêtée, mais pas sur la planète des Savants. Corrige ton programme.",
  "t_win": "Pile poil ! Atterrissage parfait sur la planète des Savants !",
  "t_final": "Écoute, Kompagnon : les Savants applaudissent ! Ils reconnaissent enfin que les enfants de la Terre sont de vrais programmeurs. Merci, merci, merci !",
- "end_p": "Bravo, Kompagnon ! Tu as réussi le grand examen des Savants !"
+ "end_p": "Bravo, Kompagnon ! Tu as réussi le grand examen des Savants !",
+ "o_rien": "Ne rien faire"
 }

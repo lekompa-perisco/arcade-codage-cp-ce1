@@ -38,14 +38,14 @@ window.PARCOURS_PERSO = {
     "Cap sur la Terre"
    ],
    "notions": [
-    "Algorithme : des instructions dans le bon ordre (comme une recette)",
+    "Algorithme : des instructions dans le bon ordre (comme une recette de cuisine)",
     "Instruction et programme",
-    "Bug : une instruction qui manque",
+    "Bug : instruction manquante",
     "Un robot fait exactement ce qu'on lui dit",
-    "Se déplacer sur un quadrillage : haut, bas, gauche, droite",
-    "Un problème peut avoir plusieurs algorithmes"
+    "Se déplacer sur un quadrillage : haut, bas, gauche, droite"
    ],
    "competences": [
+    "Comprendre ce qu'est un programme simple",
     "Lire un programme de flèches et prévoir où il mène",
     "Repérer qu'un programme est incomplet",
     "Suivre des étapes dans l'ordre pour construire un objet d'après un modèle",
@@ -53,7 +53,23 @@ window.PARCOURS_PERSO = {
     "Reproduire une suite d'instructions à l'identique",
     "Écrire une suite de flèches pour guider la fusée jusqu'à une cible"
    ],
-   "photo": "donnees/images/cpmjny-1.webp"
+   "decorPerso": "fusee"
   }
+ },
+ "cles": {
+  "cp": [
+   2,
+   3,
+   5,
+   7,
+   11,
+   13,
+   15,
+   17,
+   21,
+   23,
+   25,
+   27
+  ]
  }
 };

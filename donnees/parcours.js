@@ -1,43 +1,43 @@
 /* =====================================================================
-   PARCOURS DU CAHIER ARCADE · la liste des séances
+   PARCOURS DU CAHIER ARCADE · la liste des KodeQuests
    ---------------------------------------------------------------------
-   30 séances par parcours : 3 périodes de 10 séances (1 séance = 1 atelier d'une heure).
-   Les séances 9-10, 19-20 et 29-30 forment le grand projet de fin de période.
-   Une séance qui n'est pas encore dans la liste s'affiche « Bientôt » sur la carte.
+   30 KodeQuests par parcours : 3 périodes de 10 KodeQuests (1 KodeQuest = 1 atelier d'une heure).
+   Les KodeQuests 9-10, 19-20 et 29-30 forment le FabriKathon de fin de période.
+   Une KodeQuest qui n'est pas encore dans la liste s'affiche « Bientôt » sur la carte.
 
-   AJOUTER UNE SÉANCE (au fur et à mesure) :
-   1. Mets son dossier à côté des autres : seances/cp/seance-4/ (maternelle → CE2) ou seances/cm/seance-4/ (CM1 · CM2),
+   AJOUTER UNE KODEQUEST (au fur et à mesure) :
+   1. Mets son dossier à côté des autres : seances/<niveau>/seance-4/ (niveau : gs, cp, ce1, ce2, cm = CM1, cm2),
       avec son index.html (SEANCE_N = 4 dedans) et son voix.json.
-   2. Copie le bloc d'une séance ci-dessous dans la bonne liste, puis change n, titre, url, cle,
+   2. Copie le bloc d'une KodeQuest ci-dessous dans la bonne liste, puis change n, titre, url, cle,
       resume, mot, ecrans, etapes (et la partie en: pour l'anglais).
    3. Sur ton ordinateur : menu ⚙ → « Générer les voix et publier ».
-      Les nouveaux dossiers de séance sont trouvés tout seuls pour les voix.
-   La séance s'ouvrira pour l'enfant dès qu'il aura réussi la séance d'avant.
+      Les nouveaux dossiers de KodeQuest sont trouvés tout seuls pour les voix.
+   La KodeQuest s'ouvrira pour l'enfant dès qu'il aura réussi la KodeQuest d'avant.
    ===================================================================== */
 /* =====================================================================
-   LES SÉANCES DU CAHIER
-   Pour ajouter une séance : remplis titre, url (dossier de la séance), cle
-   (la clé de sauvegarde utilisée par la séance), resume, mot et etapes.
-   Une séance sans url s'affiche « Bientôt ».
+   LES KODEQUESTS DU CAHIER
+   Pour ajouter une KodeQuest : remplis titre, url (dossier de la KodeQuest), cle
+   (la clé de sauvegarde utilisée par la KodeQuest), resume, mot et etapes.
+   Une KodeQuest sans url s'affiche « Bientôt ».
    ===================================================================== */
 const TOTAL = 30;
 /* =====================================================================
-   LES NIVEAUX ET LEURS SÉANCES
+   LES NIVEAUX ET LEURS KODEQUESTS
    Le niveau de l'enfant vient de sa classe (page d'accueil) et reste
    mémorisé sur la tablette. Chaque niveau a sa propre sauvegarde.
-   Pour ajouter une séance : remplis titre, url (dossier de la séance), cle
-   (la clé de sauvegarde utilisée par la séance), resume, mot et etapes.
-   Une séance sans url s'affiche « Bientôt ».
+   Pour ajouter une KodeQuest : remplis titre, url (dossier de la KodeQuest), cle
+   (la clé de sauvegarde utilisée par la KodeQuest), resume, mot et etapes.
+   Une KodeQuest sans url s'affiche « Bientôt ».
    ===================================================================== */
 const NIVEAUX = {
   cp: {
-    nom: "CP · CE1",
-    lead: "CP · CE1 — Apprends à coder avec le Professeur Pile Poil, une séance après l'autre.",
-    foot: "Ce cahier d'activités accompagne les enfants de CP et de CE1 pour apprendre à coder et développer leur logique algorithmique. Chaque séance se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    nom: "CP",
+    lead: "CP — Apprends à coder avec le Professeur Pile Poil, une KodeQuest après l'autre.",
+    foot: "Ce cahier d'activités accompagne les enfants de CP pour apprendre à coder et développer leur logique algorithmique. Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
     cahier: "arcade-cahier",
     en: {
-      lead: "CP · CE1 — Learn to code with Professor Pile Poil, one session at a time.",
-      foot: "This activity notebook helps CP and CE1 children learn to code and develop their algorithmic thinking. Each session is validated automatically at the end, on this tablet.",
+      lead: "CP — Learn to code with Professor Pile Poil, one session at a time.",
+      foot: "This activity notebook helps CP children learn to code and develop their algorithmic thinking. Each session is validated automatically at the end, on this tablet.",
     },
     seances: [
   {
@@ -110,13 +110,13 @@ const NIVEAUX = {
     ],
   },
   cm: {
-    nom: "CM1 · CM2",
-    lead: "CM1 · CM2 — Boucles, conditions, variables : programme comme un vrai informaticien avec le Professeur Pile Poil.",
-    foot: "Ce cahier d'activités accompagne les enfants de CM1 et de CM2 pour apprendre les notions clés de la programmation (boucles, conditions, variables, débogage). Chaque séance se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    nom: "CM1",
+    lead: "CM1 — Boucles, conditions, variables : programme comme un vrai informaticien avec le Professeur Pile Poil.",
+    foot: "Ce cahier d'activités accompagne les enfants de CM1 pour apprendre les notions clés de la programmation (boucles, conditions, variables, débogage). Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
     cahier: "arcade-cahier-cm",
     en: {
-      lead: "CM1 · CM2 — Loops, conditions, variables: program like a real computer scientist with Professor Pile Poil.",
-      foot: "This activity notebook helps CM1 and CM2 children learn the key ideas of programming (loops, conditions, variables, debugging). Each session is validated automatically at the end, on this tablet, and opens the next one.",
+      lead: "CM1 — Loops, conditions, variables: program like a real computer scientist with Professor Pile Poil.",
+      foot: "This activity notebook helps CM1 children learn the key ideas of programming (loops, conditions, variables, debugging). Each session is validated automatically at the end, on this tablet, and opens the next one.",
     },
     seances: [
       {
@@ -191,11 +191,48 @@ const NIVEAUX = {
       // { n: 4, titre: "…", url: "seances/cm/seance-4/index.html", cle: "arcade-cm-seance4", max: 30, image: "fusee", resume: "…", mot: "…", ecrans: {}, etapes: [] },
     ],
   },
+  /* Chaque classe a son propre parcours (clé : gs, cp, ce1, ce2, cm = CM1, cm2). Les KodeQuests de jeu s'ajoutent au fur et à mesure. */
+  gs: {
+    nom: "Maternelle",
+    lead: "Maternelle — Joue à coder avec le Professeur Pile Poil, une KodeQuest après l'autre.",
+    foot: "Ce cahier d'activités accompagne les enfants de maternelle (grande section) pour découvrir le codage en jouant : se repérer, suivre et donner des consignes. Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    cahier: "arcade-cahier-gs",
+    en: {lead: "Kindergarten — Play at coding with Professor Pile Poil, one session at a time.",
+      foot: "This activity notebook helps kindergarten children discover coding through play: finding their way, following and giving instructions. Each session is validated automatically at the end, on this tablet."},
+    seances: [],
+  },
+  ce1: {
+    nom: "CE1",
+    lead: "CE1 — Apprends à coder avec le Professeur Pile Poil, une KodeQuest après l'autre.",
+    foot: "Ce cahier d'activités accompagne les enfants de CE1 pour apprendre à coder et développer leur logique algorithmique. Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    cahier: "arcade-cahier-ce1",
+    en: {lead: "CE1 — Learn to code with Professor Pile Poil, one session at a time.",
+      foot: "This activity notebook helps CE1 children learn to code and develop their algorithmic thinking. Each session is validated automatically at the end, on this tablet."},
+    seances: [],
+  },
+  ce2: {
+    nom: "CE2",
+    lead: "CE2 — Des flèches aux blocs : code avec le Professeur Pile Poil, une KodeQuest après l'autre.",
+    foot: "Ce cahier d'activités accompagne les enfants de CE2 pour passer des flèches aux blocs de programmation (boucles, événements, débogage). Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    cahier: "arcade-cahier-ce2",
+    en: {lead: "CE2 — From arrows to blocks: code with Professor Pile Poil, one session at a time.",
+      foot: "This activity notebook helps CE2 children move from arrows to programming blocks (loops, events, debugging). Each session is validated automatically at the end, on this tablet."},
+    seances: [],
+  },
+  cm2: {
+    nom: "CM2",
+    lead: "CM2 — Crée tes propres jeux et programmes avec le Professeur Pile Poil.",
+    foot: "Ce cahier d'activités accompagne les enfants de CM2 pour approfondir la programmation (boucles imbriquées, conditions, variables, débogage) et mener de vrais projets avant le collège. Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    cahier: "arcade-cahier-cm2",
+    en: {lead: "CM2 — Create your own games and programs with Professor Pile Poil.",
+      foot: "This activity notebook helps CM2 children go further in programming (nested loops, conditions, variables, debugging) and lead real projects before secondary school. Each session is validated automatically at the end, on this tablet."},
+    seances: [],
+  },
 };
 
 /* =====================================================================
-   LES BLOCS DE LA CARTE (2 séances par bloc, 5 blocs par période)
-   Le 5e bloc de chaque période est le grand projet (rectangle doré).
+   LES BLOCS DE LA CARTE (2 KodeQuests par bloc, 5 blocs par période)
+   Le 5e bloc de chaque période est le FabriKathon (rectangle doré).
    picto : seq, loop, bug, cond, star, tap, box, radar, msg, puzzle, flow, robot, pad, trophy
    fr / en : titre fun affiché sous le bloc à partir du CE2 (en maternelle → CE1 : pictogramme seul)
    ===================================================================== */
@@ -220,7 +257,7 @@ window.BLOCS = BLOCS;
 
 /* =====================================================================
    LE PERMIS DE LA SOURIS (dossier seances/permis-souris/) : 1er bloc des maternelles et des CP.
-   Il se valide tout seul quand l'enfant réussit les 3 niveaux A, B et C ; la séance 1 s'ouvre ensuite.
+   Il se valide tout seul quand l'enfant réussit les 3 niveaux A, B et C ; la KodeQuest 1 s'ouvre ensuite.
    ===================================================================== */
 const PERMIS = {
   n: 0,
@@ -241,24 +278,28 @@ const PERMIS = {
 window.PERMIS = PERMIS;
 
 /* =====================================================================
-   NOTIONS ET COMPÉTENCES DE CHAQUE SÉANCE (affichées dans l'espace admin)
+   NOTIONS, COMPÉTENCES ET OBJECTIF DE CHAQUE KODEQUEST (espace admin + fiche détaillée d'une KodeQuest)
    Clé : "cp:N" (CP · CE1), "cm:N" (CM1 · CM2) ou "permis".
-   Modifiables aussi depuis l'admin (bouton « ✎ Modifier » de la séance).
+   Modifiables aussi depuis l'admin (bouton « ✎ Modifier » de la KodeQuest).
    ===================================================================== */
 const NOTIONS = {
   "permis": {
+    objectif: "Se servir de la souris en autonomie avant de coder (niveaux A, B et C).",
     notions: ["Le pointeur de la souris", "Le clic gauche", "Maintenir et glisser-déposer", "Le clic droit", "La molette (faire défiler)"],
     competences: ["Déplacer le pointeur avec précision jusqu'à une cible", "Cliquer au bon endroit, au bon moment", "Glisser-déposer un objet à un endroit précis", "Utiliser le clic droit et la molette", "Se servir de l'ordinateur en autonomie pour la suite du parcours"],
   },
   "cp:1": {
+    objectif: "Écrire sa première séquence pour aller de A à B.",
     notions: ["Algorithme : des instructions dans le bon ordre (comme une recette)", "Instruction et programme", "Bug : une instruction qui manque", "Un robot fait exactement ce qu'on lui dit", "Se déplacer sur un quadrillage : haut, bas, gauche, droite", "Un problème peut avoir plusieurs algorithmes"],
     competences: ["Lire un programme de flèches et prévoir où il mène", "Repérer qu'un programme est incomplet", "Suivre des étapes dans l'ordre pour construire un objet d'après un modèle", "Dénombrer une petite collection", "Reproduire une suite d'instructions à l'identique", "Écrire une suite de flèches pour guider la fusée jusqu'à une cible"],
   },
   "cp:2": {
+    objectif: "Écrire un trajet plus long qui évite un obstacle.",
     notions: ["Bug : une flèche oubliée, ou une flèche qui fait marcher sur un obstacle", "Déboguer : trouver l'erreur, puis la réparer", "Obstacle et contournement"],
     competences: ["Écrire un chemin qui contourne un obstacle", "Prévoir le trajet avant de lancer le programme", "Repérer l'instruction qui manque dans un programme", "Corriger un programme en choisissant la bonne flèche", "Écrire un programme plus long sans marcher sur un obstacle"],
   },
   "cp:3": {
+    objectif: "Trouver et réparer un bug simple (un bloc manquant).",
     notions: ["Découper un problème en étapes", "Point de passage : aller d'abord à la pile, ensuite à la fusée", "L'ordre des étapes compte", "Bug : une flèche oubliée"],
     competences: ["Planifier un trajet en plusieurs étapes", "Passer par plusieurs points de passage en évitant les obstacles", "Compléter un programme auquel il manque une flèche", "Écrire un programme long sans se perdre, étape par étape"],
   },
@@ -276,3 +317,58 @@ const NOTIONS = {
   },
 };
 window.NOTIONS = NOTIONS;
+
+/* =====================================================================
+   PROGRAMME CP · CE1 (copié de la feuille Google « CP ») : sujet, titre, notion et objectif de chaque KodeQuest.
+   Affiché dans l'espace admin quand on touche un bloc. À mettre à jour si la feuille change.
+   ===================================================================== */
+const PROGRAMME = { cp: {
+  1: {"sujet": "Séquences", "titre": "Le voyage du Professeur Pile Poil", "notion": "Séquence simple : aller de A à B. Algorithme et programme : des instructions dans le bon ordre.", "objectif": "Écrire sa première séquence. Mots : ALGORITHME, PROGRAMME."},
+  2: {"sujet": "Séquences", "titre": "Les ailerons perdus", "notion": "Séquences multiples avec 1 obstacle : contourner.", "objectif": "Écrire un trajet plus long qui évite un obstacle."},
+  3: {"sujet": "Séquences · Debug", "titre": "Les piles du cockpit", "notion": "Debug d'une séquence simple : 1 bloc manquant.", "objectif": "Trouver et réparer un bug simple. Mot : DEBUG."},
+  4: {"sujet": "Séquences · Debug", "titre": "La pluie de météorites", "notion": "Debug d'une séquence avec 2 obstacles.", "objectif": "Déboguer un programme plus long, avec plusieurs obstacles."},
+  5: {"sujet": "Séquences · Challenge", "titre": "Le chemin le plus court", "notion": "Challenge : atteindre la cible avec le minimum d'instructions.", "objectif": "Optimiser un programme : faire pareil avec moins de blocs."},
+  6: {"sujet": "Séquences · Items", "titre": "Les outils du Professeur", "notion": "Récupérer un item avec un bloc particulier (« ramasser »).", "objectif": "Découvrir un nouveau bloc d'action. Mot : ITEM."},
+  7: {"sujet": "Séquences · Boucle", "titre": "Les escaliers de Mars", "notion": "Introduire la boucle : « répète » (3 fois maximum).", "objectif": "Découvrir la boucle. Mot : BOUCLE."},
+  8: {"sujet": "Séquences · Maze", "titre": "Le grand labyrinthe", "notion": "Maze complet : 10 séquences max, 2 changements de direction, 3 obstacles, items à collecter, boucle x2, minimum d'instructions.", "objectif": "Réinvestir toute la partie Séquences dans un défi complet."},
+  9: {"sujet": "FabriKathon · Période 1", "titre": "FabriKathon (1/2) · à définir", "notion": "À définir. Réinvestir séquences, debug, items et boucle.", "objectif": ""},
+  10: {"sujet": "FabriKathon · Période 1", "titre": "FabriKathon (2/2) · à définir", "notion": "À définir.", "objectif": ""},
+  11: {"sujet": "Boucles", "titre": "La fusée qui se répète", "notion": "Transformer une séquence répétitive en boucle.", "objectif": "Passer naturellement de la séquence à la boucle."},
+  12: {"sujet": "Boucles", "titre": "Pas plus de 4 blocs !", "notion": "Boucles avec contraintes (nombre de blocs limité, blocs imposés).", "objectif": "Utiliser la boucle comme un outil pour respecter une règle."},
+  13: {"sujet": "Boucles · Debug", "titre": "La boucle cassée", "notion": "Debug : boucle ou séquence manquante.", "objectif": "Déboguer un programme qui contient une boucle."},
+  14: {"sujet": "Boucles · Debug", "titre": "Le mauvais compte", "notion": "Debug : corriger une boucle (mauvais nombre de répétitions, mauvais bloc dans la boucle).", "objectif": "Corriger une boucle fausse."},
+  15: {"sujet": "Boucles · Obstacles", "titre": "Slalom dans les astéroïdes", "notion": "Rassembler boucles et obstacles.", "objectif": "Combiner boucles et obstacles dans un même trajet."},
+  16: {"sujet": "Boucles · Items", "titre": "La récolte des étoiles", "notion": "Boucles et items : ramasser dans une boucle.", "objectif": "Réutiliser le bloc « ramasser » avec la boucle."},
+  17: {"sujet": "Boucles · Challenge", "titre": "Le défi des 5 blocs", "notion": "Challenge : minimum d'instructions avec des boucles.", "objectif": "Optimiser un programme avec des boucles."},
+  18: {"sujet": "Boucles · Maze", "titre": "Le labyrinthe des boucles (proposition)", "notion": "Maze complet avec boucles : obstacles, items, debug, minimum d'instructions.", "objectif": "Réinvestir toute la partie Boucles (KodeQuest ajoutée pour compléter la période)."},
+  19: {"sujet": "FabriKathon · Période 2", "titre": "FabriKathon (1/2) · à définir", "notion": "À définir. Réinvestir les boucles.", "objectif": ""},
+  20: {"sujet": "FabriKathon · Période 2", "titre": "FabriKathon (2/2) · à définir", "notion": "À définir.", "objectif": ""},
+  21: {"sujet": "Événements (proposition)", "titre": "Clic, ça bouge !", "notion": "Événement : « quand je clique sur le personnage, il agit ».", "objectif": "Découvrir qu'un programme peut attendre un déclencheur."},
+  22: {"sujet": "Événements (proposition)", "titre": "Le drapeau vert", "notion": "Événement de départ. Plusieurs personnages qui démarrent en même temps.", "objectif": "Comprendre le début d'un programme."},
+  23: {"sujet": "Événements (proposition)", "titre": "Les flèches du clavier", "notion": "Événement touche : diriger un personnage avec les flèches.", "objectif": "Programmer des commandes de jeu."},
+  24: {"sujet": "Événements (proposition)", "titre": "Attention, collision !", "notion": "Événement : quand deux personnages se touchent.", "objectif": "Réagir à ce qui arrive dans le jeu."},
+  25: {"sujet": "Événements (proposition)", "titre": "Message reçu !", "notion": "Envoyer et recevoir un message entre personnages.", "objectif": "Faire communiquer des personnages."},
+  26: {"sujet": "Événements · Debug (proposition)", "titre": "Le mauvais déclencheur", "notion": "Debug d'événements : mauvais déclencheur, action manquante.", "objectif": "Déboguer un programme à événements."},
+  27: {"sujet": "Événements · Boucles (proposition)", "titre": "L'animation sans fin", "notion": "Événements et boucles : une animation qui se répète après un clic.", "objectif": "Combiner événements et boucles."},
+  28: {"sujet": "Événements · Challenge (proposition)", "titre": "Le mini-jeu des étoiles", "notion": "Challenge : un mini-jeu avec clic, flèches, collision et items.", "objectif": "Réinvestir toute la partie Événements."},
+  29: {"sujet": "FabriKathon · Période 3", "titre": "FabriKathon (1/2) · à définir", "notion": "À définir. Réinvestir séquences, boucles et événements.", "objectif": ""},
+  30: {"sujet": "FabriKathon · Période 3", "titre": "FabriKathon (2/2) · à définir", "notion": "À définir.", "objectif": ""}
+} };
+window.PROGRAMME = PROGRAMME;
+
+/* =====================================================================
+   KODEQUESTS CLÉS : celles à valider dans chaque bloc pour ouvrir le FabriKathon de la période.
+   Règles de la carte : tous les blocs d'un cercle (période) sont ouverts en même temps ;
+   dans un bloc, les KodeQuests se suivent ; le FabriKathon s'ouvre quand toutes les KodeQuests clés
+   du cercle sont validées ; le cercle suivant s'ouvre quand le FabriKathon est validé.
+   Par défaut : la 1re KodeQuest de chaque bloc. Modifier les listes ci-dessous pour en changer.
+   ===================================================================== */
+const SEANCES_CLES = {
+  cp: [1, 3, 5, 7,  11, 13, 15, 17,  21, 23, 25, 27],
+  cm: [1, 3, 5, 7,  11, 13, 15, 17,  21, 23, 25, 27],
+  gs: [1, 3, 5, 7,  11, 13, 15, 17,  21, 23, 25, 27],
+  ce1: [1, 3, 5, 7,  11, 13, 15, 17,  21, 23, 25, 27],
+  ce2: [1, 3, 5, 7,  11, 13, 15, 17,  21, 23, 25, 27],
+  cm2: [1, 3, 5, 7,  11, 13, 15, 17,  21, 23, 25, 27],
+};
+window.SEANCES_CLES = SEANCES_CLES;
