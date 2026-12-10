@@ -667,6 +667,13 @@ function expand(lines){
   for (const it of lines){ out.push(it); const key = Array.isArray(it) ? it[0] : it; cu.filter(c => c.after === key).forEach(c => out.push(c.k)); }
   return out;
 }
+/* « Répète avec moi » : on laisse 8 s aux enfants, avec un repère visible (« À toi ! » et une barre qui se vide) */
+function aToi(el, ms){
+  el.querySelectorAll('.atoi').forEach(x => x.remove());
+  const b = document.createElement('div'); b.className = 'atoi';
+  b.innerHTML = `<span>${LANG === 'en' ? 'Your turn! Say it 🗣️' : 'À toi ! Répète 🗣️'}</span><i style="animation-duration:${ms}ms"></i>`;
+  el.appendChild(b); setTimeout(() => b.remove(), ms);
+}
 function dialog(lines, onDone, opts={}){
   lines = expand(lines);
   const el = h(`<div class="dialog">
@@ -689,8 +696,9 @@ function dialog(lines, onDone, opts={}){
       /* Enchaînement automatique (enfants de 6 ans) : phrase suivante, puis étape suivante, sans cliquer */
       const repete = /r[ée]p[èe]te[sz]? avec moi|repeat after me|say it with me/i.test(ids.map(W).join(' '));
       if (item === lines[i]){
-        if (i < lines.length - 1) setTimeout(() => { if (k === pl && my === epoch && lines[i] === item){ i++; show(); } }, repete ? 5000 : (opts.gap ?? 700));   // « Répète avec moi » : on laisse 5 s aux enfants pour répéter
-        else if (onDone && !opts.stay) setTimeout(() => { if (k === pl && my === epoch && onDone){ stopVoice(); onDone(); } }, repete ? 5000 : (opts.auto ?? 1200));
+        if (repete) aToi(el, 8000);
+        if (i < lines.length - 1) setTimeout(() => { if (k === pl && my === epoch && lines[i] === item){ i++; show(); } }, repete ? 8000 : (opts.gap ?? 700));   // « Répète avec moi » : on laisse 5 s aux enfants pour répéter
+        else if (onDone && !opts.stay) setTimeout(() => { if (k === pl && my === epoch && onDone){ stopVoice(); onDone(); } }, repete ? 8000 : (opts.auto ?? 1200));
       }
     }
     return ok;
@@ -720,7 +728,13 @@ function optionsBox(dlg, {options, correct, hints, onRight}){
   preloadVoices([...options.map(o => o.id), ...hints.filter(Boolean)]);
   let first = true, read = false, stopped = false;
   const els = options.map((o,i) => {
-    const e = h(`<div class="opt"><button class="pick" aria-label="Choisir cette réponse"><span class="letter">${'ABC'[i]}</span><span class="picimg">${o.pic}</span><span class="otext">${rich(o.text||'')}</span></button></div>`);
+    // si l'image dit déjà la même chose que le texte (ex. « 23 » et « 23 »), on n'écrit pas le texte une 2e fois
+    const sans = t => String(t||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+    // une « image » qui n'est que du texte (ex. « 23 », « 1 ») : on garde seulement la réponse écrite, une seule fois
+    const picTexte = !/<(svg|img)\b/i.test(String(o.pic||''));
+    const sansImage = sans(o.text) && picTexte;
+    const doublon = !sansImage && sans(o.pic) && sans(o.pic) === sans(rich(o.text||''));
+    const e = h(`<div class="opt"><button class="pick" aria-label="Choisir cette réponse"><span class="letter">${'ABC'[i]}</span>${sansImage ? '' : `<span class="picimg">${o.pic}</span>`}${doublon ? '' : `<span class="otext${sansImage ? ' seule' : ''}">${rich(o.text||'')}</span>`}</button></div>`);
     $('.pick', e).onclick = () => {
       stopped = true;
       if (i === correct){
@@ -1129,11 +1143,13 @@ SCREENS.defi1 = () => {
       const c = tb.dataset.c, w = WRENCH.parts.find(p => p.c === c).w, x0 = e.clientX, y0 = e.clientY; let ghost = null;
       const move = ev => {
         if (!ghost && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8){
-          const cell = bd.getBoundingClientRect().width / WRENCH.w;
-          ghost = h(`<div class="lghost" style="width:${cell*w}px;height:${cell}px">${legoSvg(w,c)}</div>`); document.body.appendChild(ghost);
+          // zoom de la page (réglage « taille » de l'Éditeur) : les mesures écran sont divisées par ce zoom pour placer la brique sous le doigt
+          const z = document.documentElement.currentCSSZoom || parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+          const cell = bd.getBoundingClientRect().width / WRENCH.w / z;
+          ghost = h(`<div class="lghost" style="width:${cell*w}px;height:${cell}px">${legoSvg(w,c)}</div>`); ghost.z = z; document.body.appendChild(ghost);
           slots.forEach(s => s.classList.add('dropping'));
         }
-        if (ghost){ ghost.style.left = (ev.clientX - ghost.offsetWidth/2) + 'px'; ghost.style.top = (ev.clientY - ghost.offsetHeight/2) + 'px'; }
+        if (ghost){ ghost.style.left = (ev.clientX / ghost.z - ghost.offsetWidth/2) + 'px'; ghost.style.top = (ev.clientY / ghost.z - ghost.offsetHeight/2) + 'px'; }
       };
       const up = ev => {
         window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
@@ -1359,6 +1375,8 @@ SCREENS.step4 = () => {
     $('.clear', ed).onclick = () => { if (locked || done) return; prog = []; draw(); };
     const back = () => { if (my!==epoch) return; rocket.classList.remove('land'); rocket.place(...start, 'U'); lock(false); };
     $('.run', ed).onclick = async () => {
+      // programme vide : on ne reste pas sans réaction, les flèches clignotent pour montrer quoi faire
+      if (!locked && !done && !prog.length){ buzz(); const pad = document.querySelector('main .pad'); if (pad){ pad.classList.remove('appel'); void pad.offsetWidth; pad.classList.add('appel'); setTimeout(() => pad.classList.remove('appel'), 1800); } return; }
       if (locked || done || !prog.length) return;
       S.res.landTries++; save(); lock(true); await sleep(250);
       const free = (x,y) => (x<0||y<0||x>=W||y>=H) ? 'out' : true;

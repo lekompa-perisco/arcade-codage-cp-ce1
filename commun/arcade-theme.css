@@ -244,3 +244,19 @@ image[href$="professeur.webp"]{image-rendering:auto}
 .btn.go.start.valide{background:#fff;color:var(--vert);box-shadow:0 5px 0 var(--flanc-blanc);font-size:clamp(16px,2vw,22px)}
 .btn.go.start.valide:hover{box-shadow:0 7px 0 var(--flanc-blanc)}
 .btn.go.start.valide:active{box-shadow:0 0 0 var(--flanc-blanc)}
+/* Mot du jour : les chiffres et flèches des pictogrammes étaient jaunes sur fond jaune (règle « .defcard b »), donc invisibles */
+.defcard .dp b{background:none!important;color:var(--jaune,#ffd23f)!important;padding:0 4px!important}
+.defcard .dp{border-radius:12px;align-items:center}
+.defcard .dp .lbl{display:block;font-size:13px;font-weight:700;color:#fff;margin-top:4px;text-align:center;white-space:nowrap}
+.defcard .dp .pic{display:flex;flex-direction:column;align-items:center}
+/* « Répète avec moi » : repère « À toi ! » pendant le temps laissé aux enfants */
+.dialog{position:relative}
+.atoi{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--jaune,#ffd23f);color:#120a2e;font-family:var(--f-pixel,'Bungee',sans-serif);font-size:18px;padding:10px 22px;border-radius:999px;box-shadow:0 5px 0 #c99a00;animation:atoiPop .35s ease-out}
+.atoi i{display:block;width:160px;height:6px;border-radius:3px;background:#120a2e;transform-origin:left;animation-name:atoiBar;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes atoiBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes atoiPop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+/* réponse écrite seule (sans image) : plus grande */
+.opt .otext.seule{font-size:clamp(24px,2.6vw,34px);font-weight:800}
+/* Go avec un programme vide : les flèches clignotent pour montrer où appuyer */
+.pad.appel .arrow{animation:padAppel .45s ease-in-out 3}
+@keyframes padAppel{0%,100%{transform:none;box-shadow:none}50%{transform:scale(1.12);box-shadow:0 0 0 5px var(--jaune,#ffd23f)}}

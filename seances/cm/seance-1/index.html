@@ -501,12 +501,21 @@ a.btn{text-decoration:none}
 .dtop .dialog .portrait{width:clamp(60px,7vw,90px)}
 
 /* ===== Mini-plateaux des devinettes ===== */
-.miniboard{display:grid;gap:2px;background:var(--ink);border:3px solid var(--ink);width:118px;flex:none}
-.miniboard i{aspect-ratio:1;background:#2e2380;display:grid;place-items:center}
+.miniboard{display:grid;gap:3px;background:var(--ink);border:3px solid var(--ink);border-radius:8px;overflow:hidden;width:150px;flex:none}
+.opt .miniboard{width:min(100%,230px)}
+.miniboard i{aspect-ratio:1;min-width:0;background:#2e2380;display:grid;place-items:center;position:relative;overflow:hidden}
 .miniboard i.g{background:#3f8f3a}
 .miniboard i.p{background:#ffd23f}
 .miniboard i.g.p{background:#ffe680}
-.miniboard i img,.miniboard i svg{width:80%;height:auto}
+.miniboard i>img,.miniboard i>svg{width:78%!important;height:auto!important;max-height:78%;grid-area:1/1}
+.miniboard i .pa{grid-area:1/1;display:grid;place-items:center;width:62%;aspect-ratio:1;color:#120a2e}
+.miniboard i .pa svg{width:100%!important;height:100%!important}
+.miniboard i .pa.coin{position:absolute;right:2px;bottom:2px;width:40%;background:#ffd23f;border-radius:50%;padding:2px;box-sizing:border-box}
+.mbx{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.mprog{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:240px}
+.mprog .card{width:30px!important;height:30px!important;min-width:0}
+.mprog .card svg{width:20px!important;height:20px!important}
+.mprog .card.start{font-size:11px;width:auto!important;padding:0 6px}
 .opt .pick .picimg{display:flex;align-items:center;justify-content:center;min-height:84px}
 /* ===== KodeQuests CP : le parc ===== */
 .cell.grass{background:#3f8f3a}
@@ -762,6 +771,13 @@ function expand(lines){
   for (const it of lines){ out.push(it); const key = Array.isArray(it) ? it[0] : it; cu.filter(c => c.after === key).forEach(c => out.push(c.k)); }
   return out;
 }
+/* « Répète avec moi » : on laisse 8 s aux enfants, avec un repère visible (« À toi ! » et une barre qui se vide) */
+function aToi(el, ms){
+  el.querySelectorAll('.atoi').forEach(x => x.remove());
+  const b = document.createElement('div'); b.className = 'atoi';
+  b.innerHTML = `<span>${LANG === 'en' ? 'Your turn! Say it 🗣️' : 'À toi ! Répète 🗣️'}</span><i style="animation-duration:${ms}ms"></i>`;
+  el.appendChild(b); setTimeout(() => b.remove(), ms);
+}
 function dialog(lines, onDone, opts={}){
   lines = expand(lines);
   const el = h(`<div class="dialog">
@@ -784,8 +800,9 @@ function dialog(lines, onDone, opts={}){
       /* Enchaînement automatique (enfants de 6 ans) : phrase suivante, puis étape suivante, sans cliquer */
       const repete = /r[ée]p[èe]te[sz]? avec moi|repeat after me|say it with me/i.test(ids.map(W).join(' '));
       if (item === lines[i]){
-        if (i < lines.length - 1) setTimeout(() => { if (k === pl && my === epoch && lines[i] === item){ i++; show(); } }, repete ? 5000 : (opts.gap ?? 700));   // « Répète avec moi » : on laisse 5 s aux enfants pour répéter
-        else if (onDone && !opts.stay) setTimeout(() => { if (k === pl && my === epoch && onDone){ stopVoice(); onDone(); } }, repete ? 5000 : (opts.auto ?? 1200));
+        if (repete) aToi(el, 8000);
+        if (i < lines.length - 1) setTimeout(() => { if (k === pl && my === epoch && lines[i] === item){ i++; show(); } }, repete ? 8000 : (opts.gap ?? 700));   // « Répète avec moi » : on laisse 5 s aux enfants pour répéter
+        else if (onDone && !opts.stay) setTimeout(() => { if (k === pl && my === epoch && onDone){ stopVoice(); onDone(); } }, repete ? 8000 : (opts.auto ?? 1200));
       }
     }
     return ok;
@@ -815,7 +832,13 @@ function optionsBox(dlg, {options, correct, hints, onRight}){
   preloadVoices([...options.map(o => o.id), ...hints.filter(Boolean)]);
   let first = true, read = false, stopped = false;
   const els = options.map((o,i) => {
-    const e = h(`<div class="opt"><button class="pick" aria-label="Choisir cette réponse"><span class="letter">${'ABC'[i]}</span><span class="picimg">${o.pic}</span><span class="otext">${rich(o.text||'')}</span></button></div>`);
+    // si l'image dit déjà la même chose que le texte (ex. « 23 » et « 23 »), on n'écrit pas le texte une 2e fois
+    const sans = t => String(t||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+    // une « image » qui n'est que du texte (ex. « 23 », « 1 ») : on garde seulement la réponse écrite, une seule fois
+    const picTexte = !/<(svg|img)\b/i.test(String(o.pic||''));
+    const sansImage = sans(o.text) && picTexte;
+    const doublon = !sansImage && sans(o.pic) && sans(o.pic) === sans(rich(o.text||''));
+    const e = h(`<div class="opt"><button class="pick" aria-label="Choisir cette réponse"><span class="letter">${'ABC'[i]}</span>${sansImage ? '' : `<span class="picimg">${o.pic}</span>`}${doublon ? '' : `<span class="otext${sansImage ? ' seule' : ''}">${rich(o.text||'')}</span>`}</button></div>`);
     $('.pick', e).onclick = () => {
       stopped = true;
       if (i === correct){
@@ -949,18 +972,26 @@ async function run2D(prog, o){
 }
 /* petit plateau dessiné (pour les images des devinettes) */
 function miniBoard(W, H, o={}){
-  const path = new Set(); let [x, y] = o.start || [0,0]; (o.path || []).forEach(d => { x += DIRS[d][0]; y += DIRS[d][1]; path.add(x+','+y); });
+  // Plateau miniature : le chemin du programme est tracé case par case (fond jaune + flèche du déplacement),
+  // et, s'il y a un chemin, le programme lui-même est affiché dessous en cartes-flèches.
+  const path = new Map(); let [x, y] = o.start || [0,0];
+  (o.path || []).forEach(d => { x += DIRS[d][0]; y += DIRS[d][1]; if (x >= 0 && y >= 0 && x < W && y < H) path.set(x+','+y, d); });
   const has = (list, cx, cy) => (list || []).some(p => p[0]===cx && p[1]===cy);
-  let s = `<span class="miniboard" style="grid-template-columns:repeat(${W},1fr)">`;
+  let s = `<span class="miniboard" style="grid-template-columns:repeat(${W},minmax(0,1fr))">`;
   for (let cy = 0; cy < H; cy++) for (let cx = 0; cx < W; cx++){
     let inner = '';
     if (o.start && o.start[0]===cx && o.start[1]===cy) inner = `<img src="${o.who || A.tete}" alt="">`;
     else if (o.goal && o.goal[0]===cx && o.goal[1]===cy) inner = o.goalPix ? PIX[o.goalPix] : `<img src="${o.goalImg || A.fusee}" alt="">`;
     else if (has(o.rocks, cx, cy)) inner = PIX.rock;
     else if (has(o.items, cx, cy)) inner = PIX[o.item || 'pile'];
-    s += `<i class="${path.has(cx+','+cy) ? 'p' : ''} ${o.grass ? 'g' : ''}">${inner}</i>`;
+    const d = path.get(cx+','+cy);
+    const fl = d ? `<b class="pa ${inner ? 'coin' : ''}">${arrowSvg(d)}</b>` : '';
+    s += `<i class="${d ? 'p' : ''} ${o.grass ? 'g' : ''}">${inner}${fl}</i>`;
   }
-  return s + '</span>';
+  s += '</span>';
+  if (!(o.path && o.path.length) || o.noProg) return s;
+  const prog = `<span class="mprog"><span class="card start">GO</span>${o.path.map(d => `<span class="card">${arrowSvg(d)}</span>`).join('')}</span>`;
+  return `<span class="mbx">${s}${prog}</span>`;
 }
 
 /* ---------- Mise en page : bulle en haut, deux colonnes dessous ---------- */
@@ -1458,6 +1489,8 @@ SCREENS.defi3 = () => {
     $('.undo', ed).onclick = () => { if (!locked && !done){ prog.pop(); draw(); } };
     $('.clear', ed).onclick = () => { if (!locked && !done){ prog = []; draw(); } };
     $('.run', ed).onclick = async () => {
+      // programme vide : on ne reste pas sans réaction, les flèches clignotent pour montrer quoi faire
+      if (!locked && !done && !prog.length){ buzz(); const pad = document.querySelector('main .pad'); if (pad){ pad.classList.remove('appel'); void pad.offsetWidth; pad.classList.add('appel'); setTimeout(() => pad.classList.remove('appel'), 1800); } return; }
       if (locked || done || !prog.length) return;
       triesB++; lock(true); vb.set(B.fuel); rocket.place(...B.start, 'R'); await sleep(250);
       const p = prog.map(d => ({t:'mv', d}));
