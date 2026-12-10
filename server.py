@@ -75,9 +75,9 @@ def lire_comptes():
     i, j = txt.find('['), txt.rfind(']')
     return json.loads(txt[i:j + 1]) if i >= 0 and j > i else []
 def ecrire_comptes(lst):
-    head = ("/* Comptes des enfants : prénom + code secret à 4 chiffres.\n"
-            "   Le code n'est pas écrit ici, seulement une empreinte (prénom + code) : le site vérifie l'empreinte.\n"
-            "   Ajouter un compte : python3 server.py --compte \"Prénom\" CE1   (le code est affiché une seule fois).\n"
+    head = ("/* Comptes des enfants : prénom, classe, code secret à 4 chiffres (affiché dans l'espace admin, onglet Élèves).\n"
+            "   Le site vérifie l'empreinte (prénom + code). Attention : ce fichier est public, le code y est lisible.\n"
+            "   Ajouter un compte : python3 server.py --compte \"Prénom\" CE1\n"
             "   Retirer un compte : supprimer sa ligne. Classes : Maternelle, CP, CE1, CE2, CM1, CM2. */\n")
     body = ',\n'.join('  ' + json.dumps(c, ensure_ascii=False) for c in lst)
     tmp = COMPTES_JS + '.tmp'
@@ -98,7 +98,7 @@ def creer_compte(prenom, classe, code=None, test=False):
         while True:
             code = f'{secrets.randbelow(10000):04d}'
             if empreinte(prenom, code) not in pris and len(set(code)) > 1: break
-    c = {'prenom': prenom, 'classe': classe, 'empreinte': empreinte(prenom, code)}
+    c = {'prenom': prenom, 'classe': classe, 'empreinte': empreinte(prenom, code), 'code': code}
     if test: c['test'] = True
     lst.append(c); ecrire_comptes(lst)
     return code, classe
@@ -305,6 +305,30 @@ def deploy_job(mode='zip', force=False, langs=None):
         JOB['running'] = False
 
 # ---------- serveur ----------
+
+def traduire(texte, de='fr', vers='en'):
+    """Traduit un texte court avec MyMemory (gratuit, sans clé). Lève une erreur si le service ne répond pas."""
+    texte = texte.strip()
+    if not texte:
+        return ''
+    morceaux, cur = [], ''
+    for phrase in texte.replace('\n', ' \n ').split('. '):   # MyMemory : 500 caractères max par appel
+        if cur and len(cur) + len(phrase) > 450:
+            morceaux.append(cur); cur = ''
+        cur += (('. ' if cur else '') + phrase)
+    if cur:
+        morceaux.append(cur)
+    sortie = []
+    for m in morceaux:
+        url = 'https://api.mymemory.translated.net/get?' + urllib.parse.urlencode({'q': m, 'langpair': de + '|' + vers})
+        with urllib.request.urlopen(url, timeout=12) as r:
+            d = json.loads(r.read().decode('utf-8'))
+        t = ((d or {}).get('responseData') or {}).get('translatedText') or ''
+        if not t or int(d.get('responseStatus') or 200) != 200:
+            raise RuntimeError('Traduction indisponible pour le moment.')
+        sortie.append(t)
+    return '. '.join(sortie).replace(' \n ', '\n')
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw): super().__init__(*a, directory=ROOT, **kw)
     def log_message(self, fmt, *args):
@@ -451,11 +475,17 @@ class Handler(SimpleHTTPRequestHandler):
                 fh.write("/* Modifications faites dans l'espace admin (écrit par le serveur local). */\nwindow.PARCOURS_PERSO = " + data + ";\n")
             os.replace(tmp, p)
             return self.send_json({'ok': True})
+        if path == '/api/traduire':   # traduction FR -> EN des textes de l'éditeur (service gratuit MyMemory, sans clé)
+            return self.send_json({'texte': traduire(str((body or {}).get('texte', ''))[:2000])})
+        if path == '/api/exercice':   # exercice de rattrapage : « IA de test » gratuite, sans clé (ia_test.py)
+            import ia_test
+            return self.send_json(ia_test.generer(body if isinstance(body, dict) else {}))
         if path == '/api/apparence':   # éditeur en direct : thème, textes et images de tout le site
             if not isinstance(body, dict): raise ValueError('contenu invalide')
             out = {'theme': body.get('theme') if isinstance(body.get('theme'), dict) else {},
                    'textes': {l: v for l, v in (body.get('textes') or {}).items() if l in ('fr', 'en') and isinstance(v, dict)},
-                   'images': body.get('images') if isinstance(body.get('images'), dict) else {}}
+                   'images': body.get('images') if isinstance(body.get('images'), dict) else {},
+                   'masques': {pg: [k for k in l if isinstance(k, str)] for pg, l in (body.get('masques') or {}).items() if isinstance(pg, str) and isinstance(l, list) and l}}
             if len(json.dumps(out, ensure_ascii=False)) > 3_000_000: raise ValueError('contenu trop gros')
             write_json(os.path.join(ROOT, 'donnees', 'apparence.json'), out)
             return self.send_json({'ok': True})
@@ -486,7 +516,7 @@ if __name__ == '__main__':
         try: code, classe = creer_compte(a[0], a[1], a[2] if len(a) > 2 else None)
         except ValueError as e: print('Compte non créé :', e); sys.exit(1)
         print(f"Compte créé : {a[0].strip()} ({classe}) · code secret : {code}")
-        print("  Note-le : il n'est écrit nulle part en clair. Publie le site pour que le compte marche en ligne.")
+        print("  Il est aussi affiché dans l'espace admin (onglet Élèves). Publie le site pour que le compte marche en ligne.")
         sys.exit(0)
     if '--export' in sys.argv[1:]:   # zip du site prêt à déployer, sans lancer le serveur
         r = export_zip()
