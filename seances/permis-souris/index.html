@@ -3,54 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Le Permis de la Souris — Le clic gauche</title>
+<title>Le Permis de la Souris · L'Arcade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap">
+<link rel="icon" href="/commun/marque/borne.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/arcade.css">
 <script src="/commun/editeur.js"></script>
 </head>
 <body>
-<body>
 <div id="app">
   <header>
-    <div class="logo"><svg id="Calque_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464.32 77.02">
-  <defs>
-    <style>
-      .cls-1 {
-        stroke-width: 4px;
-      }
-
-      .cls-1, .cls-2, .cls-3 {
-        fill: none;
-        stroke: #000;
-        stroke-miterlimit: 10;
-      }
-
-      .cls-2 {
-        stroke-width: 3px;
-      }
-
-      .cls-3 {
-        stroke-width: 7px;
-      }
-    </style>
-  </defs>
-  <g id="Calque_1-2" data-name="Calque_1">
-    <g>
-      <path d="M19.67,55.23h18.5v16.49H0V8.21h19.67v47.02Z"></path>
-      <path d="M85.68,24.39h-21.81v7.37h20.6v16.18h-20.6v7.6h21.81v16.18h-41.48V8.21h41.48v16.18Z"></path>
-      <path d="M119.01,8.21h19.67v22.3c1.43-1.28,2.87-2.72,4.3-4.31,1.43-1.59,2.87-3.32,4.3-5.18,1.43-1.86,2.86-3.86,4.28-5.99,1.42-2.13,2.82-4.4,4.19-6.82h19.93c-2.83,5.72-5.71,10.93-8.64,15.62-2.92,4.69-5.79,8.72-8.59,12.09,3.34,5.57,6.54,11.38,9.6,17.43,3.06,6.05,5.9,12.17,8.53,18.37h-21.77c-.96-2.03-1.89-3.99-2.8-5.9-.91-1.91-1.85-3.8-2.82-5.68-.97-1.88-1.97-3.76-3.01-5.65-1.03-1.89-2.13-3.84-3.3-5.83-.75.54-1.46,1.04-2.15,1.5-.69.46-1.37.9-2.06,1.32v20.25h-19.67V8.21Z"></path>
-      <path d="M341.4,8.21c.92,5.78,1.71,11.4,2.37,16.85.66,5.45,1.19,10.8,1.61,16.05.42,5.24.74,10.41.96,15.49.22,5.08.4,10.12.51,15.13h-19.76c-.12-3.81-.26-7.63-.41-11.44-.15-3.81-.32-7.59-.52-11.33-.2-3.74-.43-7.41-.7-11.02-.27-3.61-.59-7.11-.95-10.5l-10.19,44.29h-20.78l-10.15-44.29c-.35,3.4-.66,6.9-.93,10.5-.27,3.61-.5,7.28-.71,11.02-.21,3.74-.38,7.52-.51,11.33-.13,3.81-.26,7.63-.38,11.44h-19.22c.12-5.01.29-10.05.51-15.13.22-5.08.55-10.24.98-15.49.43-5.24.97-10.59,1.61-16.05.64-5.45,1.44-11.07,2.39-16.85h27.78l9.52,41.34,9.43-41.34h27.5Z"></path>
-      <path d="M354.5,8.21c3.28-.21,6.2-.34,8.76-.4,2.56-.06,5.02-.09,7.37-.09,5.42,0,10.26.54,14.5,1.63,4.25,1.09,7.84,2.67,10.77,4.74,2.93,2.07,5.18,4.6,6.73,7.58,1.55,2.98,2.32,6.36,2.32,10.15s-.7,7.07-2.1,10.03c-1.4,2.97-3.42,5.52-6.06,7.67-2.64,2.15-5.85,3.86-9.62,5.14-3.78,1.28-8.02,2.09-12.73,2.41h-.27v14.66h-19.67V8.21ZM374.17,40.8h.63c1.53,0,2.9-.19,4.13-.58,1.23-.39,2.27-.94,3.14-1.65.87-.72,1.54-1.59,2.02-2.64.48-1.04.72-2.23.72-3.58,0-1.25-.21-2.38-.63-3.37-.42-1-1.05-1.85-1.89-2.57-.84-.72-1.88-1.26-3.14-1.63-1.26-.37-2.71-.56-4.35-.56h-.63v16.58Z"></path>
-      <path d="M446.56,8.21c3.91,10.46,7.39,21.04,10.47,31.76,3.07,10.71,5.5,21.3,7.29,31.76h-20.25c-.24-1.61-.49-3.22-.74-4.85-.25-1.62-.53-3.24-.83-4.85h-17.11c-.3,1.67-.57,3.3-.83,4.89-.25,1.59-.5,3.2-.74,4.8h-19.67c1.79-10.46,4.22-21.04,7.3-31.76,3.08-10.71,6.57-21.3,10.47-31.76h24.63ZM439.23,46.74c-.75-3.13-1.57-6.26-2.46-9.39-.9-3.13-1.82-6.23-2.78-9.3-1.02,3.07-1.97,6.17-2.87,9.3-.9,3.13-1.72,6.26-2.46,9.39h10.57Z"></path>
-    </g>
-    <circle class="cls-3" cx="218.01" cy="38.51" r="35.01"></circle>
-    <path class="cls-2" d="M199.96,33.59c.32-.47,2.29-3.29,6.02-3.83,4.6-.67,7.71,2.75,7.93,3.01"></path>
-    <path class="cls-2" d="M224.03,33.59c.32-.47,2.29-3.29,6.02-3.83,4.6-.67,7.71,2.75,7.93,3.01"></path>
-    <path class="cls-1" d="M232.23,51.64c-.71.84-5.37,6.18-13.21,6.38-8.39.22-13.51-5.62-14.15-6.38"></path>
-  </g>
-</svg></div>
+    <a class="logo" id="permisLogo" href="../../index.html" aria-label="Mon KodeBook"><img src="/commun/marque/logo.svg" alt="L'Arcade, par La Classe 17"></a>
     <div class="progress">
       <div class="label" id="progLabel"></div>
       <div class="steps" id="steps">
@@ -63,9 +28,7 @@
       </div>
     </div>
     <div class="tools">
-      <button class="tbtn" id="retourBtn" style="color:#464646; border-width:2px; border-style:solid; border-color:#464646">◀ Retour</button>
-      <button class="tbtn" id="sonBtn" style="color:#C44D59; border-width:2px; border-style:solid; border-color:#C44D59">Son : activé</button>
-      <button class="tbtn" id="pqHomeBtn" style="color:#005DA8; border-width:2px; border-style:solid; border-color:#005DA8">◀ Parcours</button>
+      <button class="tbtn" id="sonBtn">Son : activé</button>
     </div>
   </header>
   <main id="main"></main>
@@ -128,25 +91,19 @@
         </div>
       </div>
     </div>
-    <button class="tbtn" id="pfRetourBtn">◀ Retour au parcours</button>
   </div>
 </div>
 <div id="pq-toast"></div>
-<div class="nb-nav" id="nbNav" style="display:none">
-  <button class="tbtn" id="nbPrecBtn">◀ Préc.</button>
-  <button class="tbtn" id="nbSuivBtn">Suiv. ▶</button>
-</div>
 
 <img id="souris" class="souris-fixe" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjAwIDcwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgoKICAgIDwhLS0gQ2FibGUgc29ydGFudCBhIGwnYXZhbnQgKGRldXggdHJhaXRzICsgZW1ib3V0KSAtLT4KICAgIDxwYXRoIGQ9Ik0yOTMsMTMyIEMyOTEsNzggMzE4LDU4IDM0MiwzMCIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwMywxMzMgQzMwMSw4MiAzMjgsNjYgMzUxLDM4IiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMzQyLDMwIEMzNDYsMjYgMzUxLDI4IDM1MSwzOCIgZmlsbD0ibm9uZSIvPgoKICAgIDwhLS0gQ29ycHMgZGUgbGEgc291cmlzICh2dWUgZGUgZGVzc3VzKSwgcmVtcGxpIGVuIGJsYW5jIC0tPgogICAgPHBhdGggZD0iTTMwMCwxMzAKICAgICAgICAgICAgIEMzNjIsMTMwIDQwNiwxMzYgNDE5LDE2NgogICAgICAgICAgICAgQzQ0MSwyMTIgNDUzLDMzMCA0NTEsNDMyCiAgICAgICAgICAgICBDNDUxLDU0MCAzNjAsNjM2IDMwMCw2MzYKICAgICAgICAgICAgIEMyNDAsNjM2IDE0OSw1NDAgMTQ5LDQzMgogICAgICAgICAgICAgQzE0NywzMzAgMTU5LDIxMiAxODEsMTY2CiAgICAgICAgICAgICBDMTk0LDEzNiAyMzgsMTMwIDMwMCwxMzAgWiIKICAgICAgICAgIGZpbGw9IiNmZmZmZmYiLz4KCiAgICA8IS0tIFNlcGFyYXRpb24gZGVzIGRldXggYm91dG9ucyAoYXZhbnQpIC0tPgogICAgPHBhdGggZD0iTTMwMCwxMzggTDMwMCwzMzAiIGZpbGw9Im5vbmUiLz4KCiAgICA8IS0tIExpbWl0ZSBlbnRyZSBsYSB6b25lIGRlcyBjbGljcyBldCBsJ2FycmllcmUgKHJlcG9zZS1wYXVtZSkgLS0+CiAgICA8cGF0aCBkPSJNMTU2LDM0OCBDMjEyLDM3OCAzODgsMzc4IDQ0NCwzNDgiIGZpbGw9Im5vbmUiLz4KCiAgICA8IS0tIE1vbGV0dGUgZGUgZGVmaWxlbWVudCwgY2VudHJlZSBwcmVzIGRlIGwnYXZhbnQgLS0+CiAgICA8cmVjdCB4PSIyODUiIHk9IjE3NiIgd2lkdGg9IjMwIiBoZWlnaHQ9Ijg0IiByeD0iMTUiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxsaW5lIHgxPSIyODkiIHkxPSIxOTgiIHgyPSIzMTEiIHkyPSIxOTgiLz4KICAgIDxsaW5lIHgxPSIyODgiIHkxPSIyMTgiIHgyPSIzMTIiIHkyPSIyMTgiLz4KICAgIDxsaW5lIHgxPSIyODkiIHkxPSIyMzgiIHgyPSIzMTEiIHkyPSIyMzgiLz4KCiAgPC9nPgo8L3N2Zz4K" alt="souris">
 
 <script src="js/app.js" defer></script>
 
 <!-- Arcade : retour au cahier + prénom déjà rempli (le Permis est le 1er bloc des maternelles et des CP) -->
-<a href="../../index.html" id="arcadeCahier" style="position:fixed;left:14px;bottom:14px;z-index:9999;font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:15px;text-decoration:none;color:#005DA8;background:#fff;border:2px solid #005DA8;border-radius:10px;padding:10px 14px;box-shadow:0 3px 0 #005DA8">◀ Mon cahier</a>
 <script>
 (function(){
   /* « Mon cahier » : on revient à la page d'avant (la carte, le bloc ou l'espace admin), pas à l'écran du code secret. */
-  var lien = document.getElementById('arcadeCahier');
+  var lien = document.getElementById('permisLogo');
   if (lien) lien.addEventListener('click', function(ev){
     try {
       var r = document.referrer ? new URL(document.referrer) : null;

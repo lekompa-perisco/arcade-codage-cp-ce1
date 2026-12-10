@@ -1,0 +1,1744 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le robot reporter · KodeQuest 1 CE1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Mise en page : écran d'arcade sombre et étoilé ; un plateau de jeu à gauche, le Professeur et les commandes à droite ; tout s'empile sur téléphone. */
+:root{
+  --space:#140c3c; --panel:#2a1a78; --panel-hi:#4630b4; --panel-lo:#211563; --ink:#120a2e;
+  --text:#ffffff; --muted:#cfc6ff; --yellow:#ffd23f; --yellow-lo:#e09a1a; --orange:#ff8a2a;
+  --pink:#ff6fb0; --cyan:#7ff7ff; --green:#5fd35a; --green-lo:#2e9a36; --red:#ff5a4a; --cream:#fff1b0;
+  --floor:#3b2a8f; --floor2:#35258a; --wall:#ff8a2a;
+  --f-pixel:"Press Start 2P", ui-monospace, "Courier New", monospace;
+  --f-read:"Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.flag-btn{width:28px;height:20px;padding:0;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:#fff;cursor:pointer;overflow:hidden;flex:none;align-self:center;display:block}
+.gear-btn{min-width:40px;width:40px;height:40px;padding:0;font-size:18px}
+.flag-btn svg{width:100%;height:100%;display:block}
+html,body{height:100%}
+body{margin:0;background:var(--space);color:var(--text);font-family:var(--f-read);font-size:20px;line-height:1.35;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--space) var(--bgimg) center bottom/cover no-repeat;image-rendering:pixelated;opacity:.35}
+img{image-rendering:pixelated}
+#app{max-width:1200px;margin:0 auto;padding-block:12px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px;min-height:100%}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--f-pixel);font-size:14px;color:var(--yellow);text-shadow:3px 3px 0 var(--ink);letter-spacing:1px}
+.brand small{display:block;font-size:9px;color:var(--cyan);margin-top:6px;letter-spacing:.5px}
+.steps{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.step{font-family:var(--f-pixel);font-size:9px;padding:8px 10px;background:var(--panel-lo);border:3px solid var(--ink);color:var(--muted);display:flex;align-items:center;gap:6px}
+.step b{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--ink);color:var(--muted)}
+.step.on{background:var(--yellow);color:var(--ink)}
+.step.on b{background:var(--ink);color:var(--yellow)}
+.step.done{color:var(--green)}
+@media (max-width:640px){.step .lb{display:none}.steps{order:3;flex-basis:100%}}
+.step.done b{background:var(--green);color:var(--ink)}
+.tools{display:flex;gap:8px}
+.icon-btn{width:48px;height:48px;display:grid;place-items:center;background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 0 0 2px var(--panel-hi),3px 3px 0 var(--ink);color:var(--text);cursor:pointer;padding:0}
+.icon-btn svg{width:26px;height:26px}
+.icon-btn[aria-pressed="false"]{opacity:.55}
+.panel{background:var(--panel);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px var(--panel-hi),6px 6px 0 var(--ink);padding:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+h1,h2{font-family:var(--f-pixel);font-weight:400;line-height:1.5;text-wrap:balance;margin:0}
+h1{font-size:clamp(18px,3.2vw,30px);color:var(--yellow);text-shadow:4px 4px 0 var(--ink)}
+h2{font-size:clamp(13px,1.8vw,16px);color:var(--cyan);text-shadow:3px 3px 0 var(--ink)}
+.tag{display:inline-block;font-family:var(--f-pixel);font-size:9px;padding:6px 8px;background:var(--pink);color:var(--ink);border:3px solid var(--ink)}
+.tag.cy{background:var(--cyan)}
+/* Boutons */
+.btn{font-family:var(--f-pixel);font-size:13px;line-height:1.4;padding:16px 18px;min-height:56px;border:4px solid var(--ink);background:var(--yellow);color:var(--ink);
+  box-shadow:inset -4px -4px 0 var(--yellow-lo),inset 4px 4px 0 #fff4b8,4px 4px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.btn:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 var(--yellow-lo),inset 4px 4px 0 #fff4b8,1px 1px 0 var(--ink)}
+.btn.go{background:var(--green);box-shadow:inset -4px -4px 0 var(--green-lo),inset 4px 4px 0 #b6f5a8,4px 4px 0 var(--ink)}
+.btn.ghost{background:var(--panel-lo);color:var(--text);box-shadow:inset 0 0 0 2px var(--panel-hi),4px 4px 0 var(--ink)}
+.btn:disabled{filter:grayscale(.8);opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.icon-btn:focus-visible,.arrow:focus-visible,.choice:focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+/* Dialogue du Professeur */
+.dialog{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:end}
+.dialog .portrait{width:clamp(84px,11vw,128px);height:auto;align-self:end;filter:drop-shadow(4px 4px 0 var(--ink))}
+.bubble{background:var(--cream);color:var(--ink);border:4px solid var(--ink);padding:16px 18px;position:relative;box-shadow:5px 5px 0 var(--ink);min-width:0}
+.bubble::before{content:"";position:absolute;left:-16px;bottom:22px;border:8px solid transparent;border-right-color:var(--ink);border-bottom-color:var(--ink)}
+.bubble .who{font-family:var(--f-pixel);font-size:9px;color:#8a3ccc;margin-bottom:8px}
+.bubble p{margin:0 0 12px;font-size:clamp(19px,2.2vw,24px);font-weight:600;line-height:1.35;min-height:2.7em}
+.bubble .row{justify-content:space-between}
+.speak{width:52px;height:52px;border:3px solid var(--ink);background:var(--cyan);display:grid;place-items:center;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.speak svg{width:26px;height:26px}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;background:#d8cfa0;display:block}
+.dots i.on{background:var(--ink)}
+/* Plateau */
+.board-wrap{position:relative;width:100%;max-width:100%}
+.board{position:relative;display:grid;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--ink);gap:2px;width:100%}
+.cell{aspect-ratio:1;background:var(--floor);position:relative;display:grid;place-items:center;min-width:0}
+.cell:nth-child(odd){background:var(--floor2)}
+.cell.space{background:#1a1050}
+.cell.space:nth-child(odd){background:#1d1256}
+.cell.wall{background:var(--wall);box-shadow:inset -5px -5px 0 #c4501c,inset 5px 5px 0 #ffc070}
+.cell.exit{background:var(--yellow);box-shadow:inset 0 0 0 5px #fff4b8}
+.cell.start{background:#4fa8ff;box-shadow:inset 0 0 0 5px #9ad4ff}
+.cell img{width:92%;height:auto}
+.cell .lbl{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-family:var(--f-pixel);font-size:clamp(6px,.8vw,9px);color:var(--cream);text-shadow:2px 2px 0 var(--ink);pointer-events:none}
+.cell.hint{outline:4px solid var(--cyan);outline-offset:-4px;z-index:1}
+.sprite{position:absolute;display:grid;place-items:center;transition:left .38s steps(4),top .38s steps(4),transform .2s;pointer-events:none;z-index:2}
+.sprite img{width:78%;height:auto;filter:drop-shadow(3px 3px 0 var(--ink));transition:transform .2s}
+.sprite.bump{animation:bump .4s}
+@keyframes bump{25%{transform:translateX(-8%)}50%{transform:translateX(8%)}75%{transform:translateX(-4%)}}
+.sprite.land img{animation:land 1.2s forwards}
+@keyframes land{to{transform:scale(.25) rotate(360deg);opacity:0}}
+/* Programme */
+.prog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.prog-head span{font-family:var(--f-pixel);font-size:10px;color:var(--muted)}
+.strip{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:var(--ink);min-height:74px}
+.card{width:54px;height:54px;display:grid;place-items:center;background:var(--cream);border:3px solid var(--ink);box-shadow:inset -3px -3px 0 #e0c870;position:relative;cursor:pointer;padding:0}
+.card svg{width:34px;height:34px}
+.card.empty{background:transparent;border:3px dashed #5a4aa8;box-shadow:none;cursor:default}
+.card.start{background:var(--green);font-family:var(--f-pixel);font-size:9px;color:var(--ink);cursor:default}
+.card.cur{background:var(--yellow);transform:translateY(-6px);box-shadow:0 6px 0 var(--cyan)}
+.card.err{background:var(--red)}
+.card.ok{background:#b6f5a8}
+.card.missing{border-color:var(--pink);color:var(--pink);font-family:var(--f-pixel);font-size:18px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.card .n{position:absolute;top:-2px;left:2px;font-family:var(--f-pixel);font-size:7px;color:#8a7a40}
+.pad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,72px);gap:8px;justify-content:center}
+.arrow{width:72px;height:72px;border:4px solid var(--ink);background:var(--cyan);box-shadow:inset -4px -4px 0 #34b8c8,inset 4px 4px 0 #d8ffff,4px 4px 0 var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.arrow:active{transform:translate(3px,3px)}
+.arrow svg{width:40px;height:40px}
+.arrow.u{grid-column:2;grid-row:1}.arrow.l{grid-column:1;grid-row:2}.arrow.d{grid-column:2;grid-row:2}.arrow.r{grid-column:3;grid-row:2}
+.msg{font-weight:600;font-size:20px;padding:12px 14px;border:4px solid var(--ink);background:var(--panel-lo);min-height:56px}
+.msg.bad{background:#5a1838;color:#ffd0dc}
+.msg.good{background:#1d5a2a;color:#d8ffd0}
+/* Choix QCM */
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.choice{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 12px;background:var(--panel-lo);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px var(--panel-hi),5px 5px 0 var(--ink);color:var(--text);cursor:pointer;font-family:var(--f-read);font-size:20px;font-weight:600;text-align:center;position:relative}
+.choice .pic{height:84px;display:flex;align-items:center;justify-content:center;gap:6px}
+.choice .pic img{height:100%;width:auto}
+.choice .letter{position:absolute;top:8px;left:8px;font-family:var(--f-pixel);font-size:11px;color:var(--yellow)}
+.choice .mini-speak{position:absolute;top:6px;right:6px;width:36px;height:36px;background:var(--cyan);border:3px solid var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.choice .mini-speak svg{width:20px;height:20px}
+.choice.right{background:#1d5a2a;box-shadow:inset 0 0 0 3px var(--green),5px 5px 0 var(--ink)}
+.choice.wrong{background:#5a1838;box-shadow:inset 0 0 0 3px var(--red),5px 5px 0 var(--ink);opacity:.75}
+/* Fusée à réparer */
+.rocket-svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.voyage{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:14px 10px 30px;background:var(--ink);position:relative;overflow:hidden}
+.voyage .pl{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:1;min-width:0}
+.voyage .pl img{width:clamp(36px,6vw,64px);height:auto}
+.voyage .pl span{font-family:var(--f-pixel);font-size:clamp(6px,.9vw,9px);color:var(--muted);white-space:nowrap}
+.voyage .pl.here span{color:var(--yellow)}
+.voyage .line{position:absolute;left:8%;right:8%;top:42%;border-top:4px dashed #5a4aa8}
+.voyage .ship{position:absolute;bottom:2px;width:clamp(22px,3vw,30px);transition:left 2.2s steps(22);z-index:2}
+.defis{display:grid;gap:12px}
+.defi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;background:var(--panel-lo);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px var(--panel-hi)}
+.defi .num{font-family:var(--f-pixel);font-size:18px;color:var(--yellow);width:44px;height:44px;display:grid;place-items:center;background:var(--ink)}
+.defi h3{margin:0 0 4px;font-size:20px}
+.defi p{margin:0;color:var(--muted);font-size:16px}
+.defi.lock{opacity:.5}
+.defi.done .num{background:var(--green);color:var(--ink)}
+/* Consignes débranchées */
+.howto{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.howto li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--panel-lo);border:3px solid var(--ink);padding:10px 12px;font-size:20px;font-weight:600}
+.howto li::before{content:counter(s);font-family:var(--f-pixel);font-size:14px;width:44px;height:44px;display:grid;place-items:center;background:var(--yellow);color:var(--ink);border:3px solid var(--ink)}
+.howto li .mini-speak{width:40px;height:40px;background:var(--cyan);border:3px solid var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.howto li .mini-speak svg{width:20px;height:20px}
+.howto .ar{display:inline-flex;vertical-align:middle;width:26px;height:26px;background:var(--cyan);border:2px solid var(--ink);margin:0 2px}
+.howto .ar svg{width:100%;height:100%}
+.timer{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;background:var(--ink);border:4px solid var(--ink)}
+.timer .t{font-family:var(--f-pixel);font-size:clamp(28px,5vw,44px);color:var(--yellow);font-variant-numeric:tabular-nums;text-shadow:4px 4px 0 #3a2a8a}
+.timer .t.over{color:var(--pink);animation:blink 1s steps(2) infinite}
+/* Défis 2 et 3 */
+.cans{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:10px;background:var(--ink)}
+.cans .grp{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.can{width:clamp(40px,5vw,56px);position:relative;display:block}
+.can svg{width:100%;height:auto;display:block}
+.can.lit{outline:4px solid var(--yellow);outline-offset:2px}
+.can.lit::after{content:attr(data-c);position:absolute;top:-14px;right:-8px;background:var(--yellow);color:var(--ink);font-family:var(--f-pixel);font-size:11px;padding:3px 5px;border:2px solid var(--ink)}
+.op{font-family:var(--f-pixel);font-size:clamp(18px,3vw,30px);color:var(--yellow)}
+.eq{font-family:var(--f-pixel);font-size:clamp(18px,3vw,28px);text-align:center;color:var(--cream)}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.num-btn{font-family:var(--f-pixel);font-size:clamp(16px,2.4vw,24px);aspect-ratio:1.4;border:4px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:inset -4px -4px 0 #e0c870,4px 4px 0 var(--ink);cursor:pointer}
+.num-btn:active{transform:translate(3px,3px)}
+.num-btn.right{background:var(--green)}
+.num-btn.wrong{background:var(--red);opacity:.6}
+.gauge{display:grid;grid-template-rows:repeat(10,1fr);gap:4px;width:90px;height:260px;padding:6px;background:var(--ink);border:4px solid var(--ink)}
+.gauge i{display:block;background:#2a2060}
+.gauge i.on{background:var(--yellow);box-shadow:inset -4px 0 0 var(--yellow-lo)}
+.cell.build{background:#2e2380}
+.cell.build:nth-child(odd){background:#33288a}
+.placed{width:86%;display:block;animation:popk .25s steps(3)}
+.placed svg{width:100%;height:auto;display:block}
+.cursor{position:absolute;border:5px solid var(--yellow);box-shadow:0 0 0 3px var(--ink);transition:left .25s steps(3),top .25s steps(3);pointer-events:none;z-index:3;animation:blink 1.2s steps(2) infinite}
+.brickbtn{background:var(--cream);box-shadow:inset -4px -4px 0 #e0c870,4px 4px 0 var(--ink)}
+.brickbtn svg{width:46px;height:46px}
+/* Radar */
+.radar{position:absolute;width:0;height:0;z-index:4;pointer-events:none}
+.radar::before{content:"";position:absolute;width:260%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%)}
+.radar .beam{position:absolute;left:0;top:0;width:min(60vw,640px);height:min(60vw,640px);transform:translate(-50%,-50%);border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(95,211,90,.55),rgba(95,211,90,0) 25%);animation:sweep 1.2s linear infinite;border:3px solid rgba(95,211,90,.6)}
+@keyframes sweep{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cell.blip{outline:5px solid var(--green);outline-offset:-5px;animation:blink .5s steps(2) 6}
+/* Défi 3 : modèle + aide */
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.tw-label{color:var(--cyan);font-size:10px}
+.cell.startcell{box-shadow:inset 0 0 0 4px var(--pink)}
+.helpbtn{background:var(--cream)}
+.bulb{display:inline-block;width:26px;height:26px;vertical-align:middle;margin-right:6px}
+.bulb svg{width:100%;height:100%}
+.helpbox{background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:12px;position:relative;animation:popk .3s steps(3)}
+.helpbox::before{content:"";position:absolute;right:28%;top:-20px;border:10px solid transparent;border-bottom-color:var(--ink)}
+.helptitle{font-family:var(--f-pixel);font-size:11px;line-height:1.6;color:#8a3ccc;display:flex;align-items:center}
+.helpbox p{margin:0;font-size:19px;font-weight:600}
+.helpbox .closehelp{min-height:40px;padding:6px 10px;font-size:10px}
+.helpdemo{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.minib{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:2px;width:110px;aspect-ratio:1;background:var(--ink);border:3px solid var(--ink);flex:none}
+.minib i{background:#33288a;display:grid;place-items:center}
+.minib .mcur{position:absolute;width:50%;height:50%;border:4px solid var(--yellow);box-sizing:border-box;transition:left .3s steps(3),top .3s steps(3)}
+.miniseq{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
+.miniseq .card{width:40px;height:40px}
+.miniseq .card svg{width:26px;height:26px}
+.profpos{transition:transform 1.2s steps(8)}
+.rocket-svg{max-width:300px}
+.score{display:flex;align-items:center;gap:6px;font-family:var(--f-pixel);font-size:12px;color:var(--ink);background:var(--yellow);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 12px;height:48px}
+.score b{font-size:16px;font-weight:400;font-variant-numeric:tabular-nums}
+.score .sstar{color:#ff8a2a}
+.score.bump{animation:scorebump .6s steps(3)}
+@keyframes scorebump{40%{transform:scale(1.25)}}
+.ptsfly{position:fixed;right:max(24px,env(safe-area-inset-right,0px));top:calc(70px + env(safe-area-inset-top,0px));z-index:70;font-family:var(--f-pixel);font-size:20px;color:var(--yellow);text-shadow:3px 3px 0 var(--ink);pointer-events:none;animation:flyup 1.6s steps(12) forwards}
+@keyframes flyup{to{transform:translateY(-40px);opacity:0}}
+.bigscore{display:flex;align-items:baseline;gap:10px;font-family:var(--f-pixel);color:var(--ink)}
+.bigscore b{font-size:clamp(44px,8vw,80px);font-weight:400;background:none;padding:0}
+.bigscore small{font-size:clamp(14px,2vw,20px);color:#8a3ccc}
+.bigscore .sstar{font-size:clamp(28px,5vw,48px);color:#ff8a2a}
+.modelbox{display:flex;flex-direction:column;gap:6px;max-width:300px}
+.lboard{position:relative;width:100%;max-width:560px;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background-color:#2e7a3a;background-image:radial-gradient(circle,#3f9a4c 22%,transparent 24%);background-size:calc(100% / 11) calc(100% / 7)}
+.lboard.small{box-shadow:3px 3px 0 var(--ink)}
+.lslot{position:absolute;box-sizing:border-box}
+.lslot svg{position:absolute;left:0;bottom:0;width:100%;height:120%}
+.lslot.todo{border:3px dashed var(--yellow);background:rgba(255,210,63,.22);cursor:pointer;animation:slotpulse 1.4s steps(2) infinite}
+@keyframes slotpulse{50%{background:rgba(255,210,63,.45)}}
+.lslot.later{border:2px dotted rgba(255,255,255,.35)}
+.lslot.dropping.todo{background:rgba(255,210,63,.35)}
+.lslot.pop svg{animation:popk .25s steps(3)}
+.lsteps{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.lsteps li{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--panel-lo);border:3px solid var(--ink);font-weight:600;font-size:17px;color:var(--muted)}
+.lsteps li b{font-family:var(--f-pixel);font-size:11px;width:26px;height:26px;display:grid;place-items:center;background:var(--ink);color:var(--muted)}
+.lsteps li.on{background:var(--yellow);color:var(--ink)}
+.lsteps li.on b{color:var(--yellow)}
+.lsteps li.done{color:var(--green)}
+.tray{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:center;padding:12px;background:var(--ink)}
+.tbrick{width:calc(var(--w) * 34px);height:46px;padding:0;border:0;background:none;cursor:grab;touch-action:none;filter:drop-shadow(3px 3px 0 #000)}
+.tbrick svg{width:100%;height:100%;display:block}
+.tbrick.sel{outline:4px solid var(--cyan);outline-offset:4px}
+.tbrick:disabled{opacity:.4;cursor:default}
+.lghost{position:fixed;z-index:80;pointer-events:none;opacity:.9;filter:drop-shadow(4px 4px 0 #000)}
+.lghost svg{width:100%;height:120%;display:block;margin-top:-20%}
+/* Duel */
+.duel{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);gap:12px;align-items:start}
+.duel .goal{align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--f-pixel);font-size:8px;color:var(--yellow);text-align:center}
+.duel .goal img{width:56px}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px;border:4px solid var(--ink)}
+.side.p1{background:#1f2f8a}
+.side.p2{background:#6a1f6a}
+.side .board-wrap{max-width:min(100%,330px);margin:0 auto}
+.side h3{margin:0;font-family:var(--f-pixel);font-size:11px;font-weight:400}
+.side .pad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px)}
+.side .arrow{width:58px;height:58px}
+.side .arrow svg{width:32px;height:32px}
+.side .card{width:44px;height:44px}.side .card svg{width:28px;height:28px}
+@media (max-width:760px){.duel{grid-template-columns:minmax(0,1fr)}.duel .goal{flex-direction:row}}
+/* Dessin animé */
+.stage{position:relative;aspect-ratio:16/9;width:100%;max-width:100%;overflow:hidden;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:#140c3c}
+.layers{position:absolute;inset:0}
+.layers.sky{background-color:#140c3c;background-image:radial-gradient(circle,#ffffff 1.5px,transparent 2px),radial-gradient(circle,#7ff7ff 1.5px,transparent 2px);background-size:48px 48px,70px 70px;background-position:0 0,24px 30px}
+.ground{position:absolute;left:-15%;right:-15%;top:64%;height:140%;border-radius:50%;background:#9a3ce0 radial-gradient(ellipse 6% 4% at 30% 8%,#3ad0c8 98%,transparent) ,radial-gradient(ellipse 4% 3% at 66% 12%,#3ad0c8 98%,transparent);background-color:#9a3ce0;box-shadow:inset 0 14px 0 #d08aff,0 0 0 6px #120a2e}
+.layers.sky.lab{background-color:#1e1460}
+.layers.saturn{background:#140c3c var(--bgimg) center/cover no-repeat;image-rendering:pixelated}
+.actor{max-width:none;position:absolute;transition:left 1s steps(10),top 1s steps(10);image-rendering:pixelated}
+.actor img,img.actor{filter:drop-shadow(3px 3px 0 #120a2e)}
+.actor .board{box-shadow:4px 4px 0 var(--ink)}
+.laugh{animation:laugh .5s steps(2) infinite}
+@keyframes laugh{50%{transform:translateY(-8%) rotate(-6deg)}}
+.bob{animation:bobk 1.2s steps(2) infinite}
+@keyframes bobk{50%{transform:translateY(-3%)}}
+.shake{animation:shk .25s steps(2) 6}
+@keyframes shk{50%{transform:translateX(6%) rotate(4deg)}}
+.sbub{position:absolute;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--f-pixel);font-size:clamp(7px,1.15vw,12px);line-height:1.6;padding:.7em .9em;animation:popk .3s steps(3)}
+.sbub.big{font-size:clamp(8px,1.4vw,15px);background:var(--cream)}
+.sbub.q{font-size:clamp(10px,2vw,20px);padding:.2em .5em;background:var(--yellow)}
+@keyframes popk{from{transform:scale(.3)}}
+.tiny{font-family:var(--f-pixel);font-size:clamp(6px,.9vw,9px);color:var(--cream);display:block}
+.screenbox{position:absolute;background:var(--ink);border:4px solid #4630b4;padding:2%;display:flex;flex-direction:column;gap:6px}
+.screenbox .cards{display:flex;flex-wrap:wrap;gap:6px}
+.stage .card{width:clamp(28px,4.6vw,54px);height:clamp(28px,4.6vw,54px)}
+.stage .card svg{width:62%;height:62%}
+.stage .card.start{font-size:clamp(6px,.8vw,9px)}
+.sub{position:absolute;left:3%;right:3%;bottom:3%;background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:.5em .8em;font-size:clamp(14px,2.1vw,24px);font-weight:600;line-height:1.3;text-align:center}
+.sub b{color:#8a3ccc}
+.pin{position:absolute;transform:translate(-50%,-160%);background:var(--yellow);color:var(--ink);border:3px solid var(--ink);font-family:var(--f-pixel);font-size:clamp(6px,1vw,11px);padding:.4em .6em;display:flex;gap:.5em;align-items:center;white-space:nowrap;animation:popk .3s steps(3)}
+.pin b{background:var(--ink);color:var(--yellow);padding:.15em .4em}
+.mtitle{position:absolute;left:0;right:0;top:5%;text-align:center;font-family:var(--f-pixel);font-size:clamp(12px,2.4vw,26px);color:var(--yellow);text-shadow:4px 4px 0 var(--ink)}
+.mcard{position:absolute;top:19%;width:28%;background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:2.5% 2%;display:flex;flex-direction:column;gap:8px;text-align:center}
+.mcard .mn{font-family:var(--f-pixel);font-size:clamp(9px,1.4vw,15px);background:var(--ink);color:var(--yellow);align-self:center;padding:.3em .6em}
+.mcard .mt{font-weight:700;font-size:clamp(12px,1.9vw,22px)}
+.pop{animation:popk .35s steps(3)}
+.titlecard{position:absolute;left:30%;right:4%;top:10%;display:flex;flex-direction:column;gap:5%;align-items:flex-start;background:rgba(18,10,46,.78);border:4px solid var(--ink);padding:3%}
+.titlecard .tt{font-family:var(--f-pixel);font-size:clamp(12px,2.6vw,30px);line-height:1.5;color:var(--yellow);text-shadow:4px 4px 0 var(--ink)}
+@media (max-width:640px){.titlecard .btn{font-size:10px;min-height:44px;padding:10px}}
+/* Bulles du dessin animé (sans voix) */
+.sub{display:flex;align-items:center;gap:12px;text-align:left;background:#ffffff;border-radius:0}
+.sub.prof{background:var(--cream)}
+.sub.prof::before{content:"";position:absolute;left:8%;top:-18px;border:9px solid transparent;border-bottom-color:var(--ink)}
+.subhead{width:clamp(30px,4.5vw,56px);height:auto;flex:none}
+.subtxt{flex:1;min-width:0}
+.subnext{flex:none;width:clamp(36px,4vw,48px);height:clamp(36px,4vw,48px);border:3px solid var(--ink);background:var(--yellow);font-size:clamp(12px,1.6vw,18px);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.cell.hint[data-n]::after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-pixel);font-size:clamp(14px,2.4vw,28px);color:var(--yellow);text-shadow:3px 3px 0 var(--ink)}
+.cell.hint2{outline-color:var(--pink)}
+/* Page « Modifier les textes » */
+.textes .chips{gap:8px}
+.chip{font-family:var(--f-pixel);font-size:9px;padding:9px 10px;background:var(--panel-lo);color:var(--text);border:3px solid var(--ink);cursor:pointer}
+.tx-filter{font-family:var(--f-read);font-size:18px;padding:10px 12px;border:3px solid var(--ink);background:var(--cream);color:var(--ink);min-width:0;flex:1;max-width:420px;user-select:text;-webkit-user-select:text}
+.tgroup{gap:12px;scroll-margin-top:12px}
+.titem{display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--panel-lo);border:3px solid var(--ink)}
+.titem.mod{box-shadow:inset 4px 0 0 var(--yellow)}
+.titem label{font-size:16px;color:var(--muted);font-weight:600}
+.titem textarea{font-family:var(--f-read);font-size:19px;line-height:1.35;padding:10px 12px;border:3px solid var(--ink);background:var(--cream);color:var(--ink);resize:vertical;width:100%;overflow:hidden;user-select:text;-webkit-user-select:text}
+.titem textarea:focus{outline:4px solid var(--cyan)}
+.titem .rst{min-height:36px;padding:6px 10px;font-size:9px}
+.badge{font-family:var(--f-pixel);font-size:8px;background:var(--yellow);color:var(--ink);padding:5px 6px;border:2px solid var(--ink)}
+.defcard b{background:var(--yellow);padding:0 4px}
+/* Écrans divers */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero .prof-big{width:clamp(140px,22vw,250px);height:auto;filter:drop-shadow(6px 6px 0 var(--ink))}
+@media (max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.hero .prof-big{justify-self:center}}
+.name-input{font-family:var(--f-read);font-size:28px;font-weight:600;padding:12px 16px;border:4px solid var(--ink);background:var(--cream);color:var(--ink);width:100%;max-width:420px;box-shadow:inset 4px 4px 0 #e0c870;user-select:text;-webkit-user-select:text}
+.name-input:focus{outline:4px solid var(--cyan)}
+label.big{font-family:var(--f-pixel);font-size:11px;color:var(--cyan);display:block;margin-bottom:10px}
+.defcard{background:var(--cream);color:var(--ink);border:6px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:24px;text-align:center}
+.defcard .word{font-family:var(--f-pixel);font-size:clamp(16px,3vw,26px);color:#8a3ccc;margin-bottom:14px}
+.defcard p{font-size:clamp(22px,3vw,32px);font-weight:700;margin:0;line-height:1.35}
+.defcard mark{background:var(--yellow);color:var(--ink);padding:0 4px}
+.stars{display:inline-flex;gap:4px}
+.stars svg{width:30px;height:30px}
+.bilan{width:100%;border-collapse:collapse;font-size:19px}
+.bilan td{padding:10px 8px;border-bottom:3px solid var(--panel-hi)}
+.bilan td:last-child{text-align:right;font-weight:700;color:var(--yellow)}
+.overlay{position:fixed;inset:0;background:rgba(10,5,30,.82);display:grid;place-items:center;z-index:50;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.overlay .panel{max-width:720px;width:100%;max-height:100%;overflow:auto}
+.go-banner{font-family:var(--f-pixel);font-size:clamp(28px,7vw,64px);color:var(--yellow);text-shadow:6px 6px 0 var(--ink);text-align:center}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.menu-grid .btn{font-size:10px;min-height:48px;padding:10px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:12px;animation:fall 2.4s steps(24) forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.small{font-size:16px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== v2 : voix off, sans texte à l'écran ===== */
+.dialog{display:flex;align-items:center;gap:18px;background:var(--cream);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px 16px;position:relative}
+.profbox{position:relative;flex:none}
+.dialog .portrait{width:clamp(72px,10vw,110px);height:auto;filter:drop-shadow(3px 3px 0 var(--ink))}
+.soundwave{position:absolute;right:-24px;top:6px;display:none;gap:3px;align-items:flex-end;height:30px}
+.soundwave i{display:block;width:5px;background:#8a3ccc;height:8px;animation:wave .5s steps(2) infinite}
+.soundwave i:nth-child(2){animation-delay:.12s}.soundwave i:nth-child(3){animation-delay:.24s}
+@keyframes wave{50%{height:26px}}
+.dialog.talking .soundwave{display:flex}
+.dialog.talking .portrait{animation:bobk .5s steps(2) infinite}
+.dlgctl{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.dialog .speak{width:64px;height:64px}
+.dialog .speak svg{width:34px;height:34px}
+.dialog .next{width:84px;min-height:64px;padding:8px}
+.dialog .next svg{width:38px;height:38px;color:var(--ink)}
+.dialog .next.ready{animation:pulse 1s steps(2) infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.btn svg{width:30px;height:30px;color:var(--ink)}
+.btn.big{min-width:110px;min-height:76px}
+.btn.big svg{width:44px;height:44px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;background:var(--panel-lo);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px var(--panel-hi),5px 5px 0 var(--ink)}
+.opt .pick{border:0;background:none;padding:6px;cursor:pointer;min-height:96px;display:flex;align-items:center;justify-content:center;gap:6px;color:inherit;width:100%}
+.opt .pick img{height:84px;width:auto}
+.opt .ospeak{width:56px;height:56px;background:var(--cyan);border:3px solid var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:3px 3px 0 var(--ink);padding:0}
+.opt .ospeak svg{width:30px;height:30px}
+.opt.right{background:#1d5a2a;box-shadow:inset 0 0 0 3px var(--green),5px 5px 0 var(--ink)}
+.opt.wrong{background:#5a1838;box-shadow:inset 0 0 0 3px var(--red),5px 5px 0 var(--ink);opacity:.7}
+.opt.glow{outline:5px solid var(--yellow);outline-offset:3px;animation:pulse .6s steps(2) infinite}
+.defpics{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px;align-items:center}
+.dp{display:flex;gap:6px;align-items:center;padding:10px;background:var(--ink)}
+.dp b{font-family:var(--f-pixel);color:var(--yellow);font-size:22px;padding:0 6px;font-weight:400}
+.dp .card{width:46px;height:46px;cursor:default}
+.dp .card svg{width:30px;height:30px}
+.defi{position:relative}
+.defi.open{margin-bottom:50px}
+.defi .btn{min-width:84px}
+.dicon{display:flex;justify-content:center}
+.dicon svg{width:64px;height:48px}
+.btnwrap{position:relative;display:inline-block}
+.hand{position:absolute;right:8px;top:100%;margin-top:-4px;width:46px;height:62px;pointer-events:none;z-index:5;animation:handtap 1s steps(4) infinite;filter:drop-shadow(3px 3px 0 var(--ink))}
+.hand svg{width:100%;height:100%}
+@keyframes handtap{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.lslot.todo{border:3px dashed var(--sc,#ffd23f);background:color-mix(in srgb,var(--sc,#ffd23f) 28%,transparent)}
+.lslot.later{border:2px dotted rgba(255,255,255,.3)}
+.tray{gap:10px}
+.lsteps li{font-size:17px}
+#screen.quake{animation:quake .6s steps(6)}
+@keyframes quake{0%,100%{transform:translate(0)}20%{transform:translate(-16px,6px)}40%{transform:translate(14px,-8px)}60%{transform:translate(-12px,-6px)}80%{transform:translate(10px,8px)}}
+.can.empty{opacity:.35;filter:grayscale(1)}
+/* Soustraction : 10 bidons − 8 bidons, une ligne par nombre */
+.cans.subcalc{flex-direction:column;align-items:stretch;gap:10px}
+.cans.subcalc .subl{display:grid;grid-template-columns:2ch 1fr 3ch;align-items:center;gap:10px}
+.cans.subcalc .grp{justify-content:flex-start;flex-wrap:nowrap}
+.cans.subcalc .can{width:clamp(26px,3.4vw,42px)}
+.cans.subcalc .subl > .op:last-child{text-align:right}
+.cans.subcalc .subl:last-child{border-top:3px solid var(--yellow);padding-top:6px}
+.can.empty svg{outline:3px dashed var(--muted);outline-offset:2px}
+.pin img{width:clamp(14px,2vw,24px);height:auto}
+.helpbox{padding:12px}
+.helpbox::before{right:20%}
+.rowbtn{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.strip.cons .card{cursor:pointer}
+
+.icon-btn{width:auto;min-width:48px;padding:0 14px;font-family:var(--f-pixel);font-size:10px;line-height:1;color:var(--text)}
+.custombanner{background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px 16px;font-weight:700;font-size:clamp(18px,2.2vw,26px)}
+.opt .pick{flex-direction:column;gap:8px}
+.opt .otext{font-size:clamp(16px,1.8vw,22px);font-weight:700;text-align:center;color:var(--text);line-height:1.25}
+.opt .letter{font-family:var(--f-pixel);font-size:14px;color:var(--yellow)}
+.badge.ok{background:#1d5a2a;color:#fff}.badge.wait{background:#8a5a00;color:#fff}.badge.bad{background:#7a1f1f;color:#fff}
+.vprog,.vstatus{color:var(--text)}
+select.tx-filter{background:var(--panel-lo);color:var(--text);border:3px solid var(--ink);padding:10px;font-size:16px}
+.can.lit{outline:3px solid var(--yellow)}
+.dialog .next{white-space:nowrap;width:auto;min-width:120px;padding:10px 16px;font-size:clamp(9px,1.1vw,12px)}
+.btn{white-space:nowrap}
+
+/* v4 : logo, boutons mini, scène centrée */
+.brand{font-size:0;text-shadow:none}
+.cahier-btn{text-decoration:none;margin-right:8px;height:48px}
+a.btn{text-decoration:none}
+.logo-btn{background:none;border:0;padding:0;cursor:pointer;display:block;line-height:0}
+.logo-btn .logo-svg{height:clamp(44px,7vh,64px);width:auto;display:block}
+.logo-btn:focus-visible{outline:4px solid var(--cyan);outline-offset:4px}
+.btn.mini{font-size:9px;min-height:34px;padding:6px 10px;gap:8px}
+.btn .sym{width:11px;height:12px;fill:currentColor;flex:none}
+.ctrl{gap:8px}
+.scene-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.scene-wrap .stage{width:min(100%, calc((100vh - 300px) * 16 / 9));margin-inline:auto}
+.scene-wrap .scene-bar{width:min(100%, calc((100vh - 300px) * 16 / 9));display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.scene-wrap .endrow{width:100%;justify-content:center}
+.scene-wrap .endrow{padding-bottom:72px}
+.endrow .btnwrap .hand{right:auto;left:50%;margin-left:-23px}
+
+/* v5 : texte parlé dans le cadre jaune */
+.dialog .dtext{flex:1;min-width:0;font-family:inherit;font-weight:700;font-size:clamp(20px,2.6vw,34px);line-height:1.3;color:var(--ink);padding:4px 8px}
+.dialog .dtext b{color:#8a3ccc}
+.soundwave{display:none!important}
+
+/* ===== CM1 · CM2 : blocs de code, cases à remplir, variable ===== */
+.code{display:flex;flex-direction:column;gap:6px;padding:12px;background:var(--ink);border:4px solid var(--ink);box-shadow:5px 5px 0 #000;min-width:0}
+.ln{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border:3px solid var(--ink);font-weight:700;font-size:clamp(16px,1.8vw,20px);color:var(--ink);background:#7ff7ff;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18);line-height:1.2;min-height:48px;position:relative}
+.ln.k-rep{background:#ffb35a}
+.ln.k-if{background:#ff9ccc}
+.ln.k-var{background:#ffd23f}
+.ln .no{font-family:var(--f-pixel);font-size:9px;color:rgba(18,10,46,.55);min-width:18px}
+.ln b.nv{font-family:var(--f-pixel);font-size:14px;font-weight:400;background:#fff;border:2px solid var(--ink);padding:4px 7px}
+.ln b.vn{background:#a45cff;color:#fff;border:2px solid var(--ink);padding:2px 8px}
+.ln b.cv{background:#fff;border:2px solid var(--ink);padding:2px 8px}
+.ln .it{margin-left:auto;font-family:var(--f-pixel);font-size:11px;color:var(--ink)}
+.ln.cur{outline:4px solid #fff;outline-offset:2px;z-index:1;transform:translateX(6px)}
+.ln.sel{box-shadow:inset 6px 0 0 var(--ink)}
+.ln.bad{background:var(--red);color:#fff}
+.ln.good{background:var(--green)}
+.ln.pick{cursor:pointer}
+.ln.wrongline{animation:bump .4s}
+.card.mini{width:34px;height:34px;flex:none;cursor:default;box-shadow:inset -2px -2px 0 #e0c870}
+.card.mini svg{width:22px;height:22px}
+.card.mini.empty{background:rgba(255,255,255,.35);border-style:dashed;box-shadow:none}
+.card.mini.curb{background:var(--yellow);outline:3px solid #fff}
+.slot{min-width:56px;min-height:42px;border:3px dashed var(--ink);background:rgba(255,255,255,.55);font-family:var(--f-pixel);font-size:14px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 10px;animation:slotpulse2 1.2s steps(2) infinite}
+.slot.full{border-style:solid;background:#fff;animation:none;font-family:var(--f-read);font-weight:700;font-size:17px}
+.slot.s-num.full{font-family:var(--f-pixel);font-size:15px}
+.slot.on{outline:4px solid var(--yellow);outline-offset:2px;animation:none;background:#fff}
+.slot svg{width:26px;height:26px}
+.slot:disabled{cursor:default}
+@keyframes slotpulse2{50%{background:rgba(255,210,63,.75)}}
+.palette{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px;background:var(--panel-lo);border:4px solid var(--ink)}
+.tile{font-family:var(--f-read);font-weight:700;font-size:18px;padding:8px 14px;min-height:54px;border:4px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tile:active{transform:translate(3px,3px)}
+.tile.t-num{min-width:58px;justify-content:center;font-family:var(--f-pixel);font-size:16px}
+.tile.t-dir{width:64px;height:64px;justify-content:center;background:var(--cyan);padding:0}
+.tile.t-dir svg{width:36px;height:36px}
+.tile.ln{min-height:54px}
+.tile:disabled{opacity:.5;cursor:default}
+.varbox{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px;background:#a45cff;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);color:#fff;flex:none}
+.varbox .vn{font-family:var(--f-pixel);font-size:9px}
+.varbox .vv{font-family:var(--f-pixel);font-size:28px;background:#fff;color:var(--ink);border:3px solid var(--ink);min-width:84px;text-align:center;padding:8px 6px}
+.varbox.low .vv{color:var(--red)}
+.varbox.flash{animation:scorebump .5s steps(3)}
+.cell.trail{background:#3d2f9a}
+.cell.trail::after{content:"";width:22%;aspect-ratio:1;background:#7a6ae0;position:absolute}
+.cell.crash{background:var(--red)!important}
+.cell.zap{animation:zap .25s steps(2) 3}
+@keyframes zap{50%{background:#fff4b8}}
+.cell.hidden-ast > *{opacity:0}
+.cell .ast{width:86%}
+.tools3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.tools3{grid-template-columns:minmax(0,1fr)}}
+.defcard.tool{padding:16px;display:flex;flex-direction:column;gap:12px;align-items:stretch;opacity:.55;transition:opacity .3s}
+.defcard.tool.lit{opacity:1}
+.defcard.tool p{font-size:clamp(17px,1.9vw,22px)}
+.defcard.tool .word{margin:0}
+.radar-svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.prog .ln.open{outline:4px solid var(--yellow);outline-offset:2px}
+.prog .ln .body{display:inline-flex;gap:4px;flex-wrap:wrap;padding:4px;background:rgba(18,10,46,.18);min-height:42px;align-items:center}
+.prog .ln .step{width:36px;height:36px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--f-read);font-weight:700;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.prog .ln .x{margin-left:auto;width:34px;height:34px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:14px;cursor:pointer;padding:0}
+.prog .ln.k-rep .it{margin-left:0}
+.voyage .pl img{width:clamp(30px,5vw,56px)}
+.dialog .dtext{font-size:clamp(18px,2.1vw,27px)}
+.dtop .dialog .portrait{width:clamp(60px,7vw,90px)}
+
+/* ===== Mini-plateaux des devinettes ===== */
+.miniboard{display:grid;gap:2px;background:var(--ink);border:3px solid var(--ink);width:118px;flex:none}
+.miniboard i{aspect-ratio:1;background:#2e2380;display:grid;place-items:center}
+.miniboard i.g{background:#3f8f3a}
+.miniboard i.p{background:#ffd23f}
+.miniboard i.g.p{background:#ffe680}
+.miniboard i img,.miniboard i svg{width:80%;height:auto}
+.opt .pick .picimg{display:flex;align-items:center;justify-content:center;min-height:84px}
+/* ===== KodeQuests CP : le parc ===== */
+.cell.grass{background:#3f8f3a}
+.cell.grass:nth-child(odd){background:#46993f}
+.cell.grass.trail{background:#57a94e}
+.cell .rock,.cell .item,.cell .goalimg{width:78%;display:block}
+.cell .rock svg,.cell .item svg{width:100%;height:auto;display:block}
+.cell.got .item{opacity:0;transform:scale(1.6);transition:all .3s}
+.counter{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-family:var(--f-pixel);font-size:14px}
+.counter .ic{width:30px;display:inline-block}
+.counter .ic svg{width:100%;height:auto;display:block}
+.counter i{display:inline-block;width:22px;height:22px;border:3px solid var(--ink);background:#d8cfa0}
+.counter i.on{background:var(--green)}
+.pz-tag{font-family:var(--f-pixel);font-size:10px;color:var(--yellow)}
+.choice4{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.choice4 .arrow{width:86px;height:86px}
+.choice4 .arrow svg{width:48px;height:48px}
+.card.q{background:var(--yellow);border-color:var(--pink)}
+.sprite.walker img{width:70%}
+
+.actor svg{width:100%;height:auto;display:block}
+.layers.night{background-color:#0a0626}
+.cell.got .item.goal{opacity:1;transform:none}
+/* Vidéo de l'histoire */
+.vstage{background:#000}
+.vplayer{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:block}
+.videopanel .vprev:empty{display:none}
+</style>
+<link rel="icon" href="/commun/marque/borne.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/commun/arcade-theme.css">
+<script src="/commun/prof-anime.js"></script>
+<script src="/commun/editeur.js"></script>
+</head>
+<body>
+
+
+<div id="app">
+  <header>
+    <div class="brand">ARCADE<small>KodeQuest 3 · Codage</small></div>
+    <div style="flex:1"></div>
+    <div class="score" id="scoreBox" aria-live="polite"><span class="sstar">★</span><b>0</b><span>KodXP</span></div>
+    <div class="tools">
+      <button class="icon-btn" id="voiceBtn" aria-pressed="true" aria-label="Effets sonores"></button>
+      <button class="icon-btn" id="menuBtn" aria-label="Menu intervenant"></button>
+    </div>
+  </header>
+  <main id="screen" aria-live="polite"></main>
+</div>
+
+<script id="texts" type="application/json">{}</script>
+<script id="texts-en" type="application/json">{}</script>
+<script>
+const BOOT_HTML = document.documentElement.outerHTML;
+const A = {"bg": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAACHCAIAAACnEEO8AAAO6UlEQVR42u3df2xVVx0A8HO7RwKtocVBBrazjaghJRaSus1U04JMJcSkkMX9MwkgQoxE1wS3CTWBJhaSgglqWJah8rD/SUxp4hQVpW0cKWSdb2hJg4O82rdQpNiWBNBs8/nHedx3e9+9554f3/Pj3nu+f7DH7f15zud87/ee+8qchrqtSHJMzQ48uWwb0hq7bw38fJXmc7ChIKoUHEO7ZoQQt+ap7AmrxII2K3bfGuAfjTu7rJIYhaOg5LBhw8QMrezma+/yNmyGNusZ1EYaa+ip2QFJ+5Sx5+QM+Hxzgp+CdIKWkUfxPm2GJjVR0zWboWMwst1BbDWjZM1Q7b41cHhx6UPk+hmNNz7YVGHfm2jvAiTvBQL1e7Eqyiufyjej2t7SBwk3PvD0b6dK0ll7MMxyyB7QU9kT9i2GjeS8KbSabSgFneynY9lRRO+lZ5ZNY2RsE8gWKbiHhqbSVg6qt71gQQObK/x+hfqzavjKHfK5Wev2y0mhPrSQFeeuTLnhz+60oOP+BYlAvrGzK6g8DYk8sRm6UjAI39tjc3wbPtFaJ7KtDOLJ8O37XaTkgAYUHCgPRBX4WOI+q6T6NhQ0ZaHmQ8wquJKIdrVQ1lkvxOc7vrjhQct+aBBB7O34mNpVcLHm4Ob41ebYlBxex5SIfXkLUHDYxAJ4AD628rWG90qNTdveHBoNWuN3sjiSMVQOZiVbmOwGGCeNvcq4szYUOW2bMwlmYoZmTcZu33AIjoQLIhU2It1zQGdqQ5PTtkGgmRxzIw4TbCBcKOjcz8qRbWugbP2g6R1zIE4wXzXEKdvcHNll0IpfabI6FkQsXfDSztKHe4Oad8LomxW34bJVZ2hKx6zJuBJxSnIwrG/W6SNC7+iSrQ60SxnKsQ8xv2CRvDjxupTGWrNXNM2zX4vPN9TjuNtNaliHgob65zppUjLfU4iKNCzJqwLxSztF6hZW3JE9qCxhS8zQ9ClZv2M6uNzfLhIP2kcIkdQOJxskYfM91PlBL61eE7bq+HtH19YfiNzj/IM/UaZk+scLYMREviJqWw++z7fh2JFFsqzDEWfCTe5ib+fWVm8SPLF7DybKoJs/9n2oC3Ypq3YceXsNEUxvl1sqbNC7D21kCN8yZIuzBis5llavEafMmY8JD0BBiCMFk+FCNbpIsuCDHtzyBNx0T5b0sulZe9MtMGhC+UGZlVlTslBdwSg4zK5GtZEx/uq31n77NUrrBOW0vqmfLL2yuRM2U7YOc89fcuB2BEnJ/I5ZEAcKNpkvbDoP882cvCFk0yRsvq7hAS1CWZLjQMSVghPJl494oO+AXpMpWwZrNtAEytJTMhfi1Apm8i0Pt3jCZmVNC5qbMqxjcxCHVa6xG0I8uOXIBmEdDVoP5SjHfIi/duPo2dUHQAQUzn0+4Ed/f3vtDx7G984QiVtQtgLWJNDilEmOA79BweJYPRoCZRc0/hBr1pW45ckGZx0MmjAZB0A5KiWb4Hj8WtXa5v/52uRG9rnIDfOjI+7nTa/dSUARzyBbFWvCBJ8fNB9l/urCMMeETqXR7AOdGNNSZUfWIUysy6CVUiaWFiY4ftzzUunmzElKzZWgR67mey7VFLJn2783BH6Sd8VeqsmQzV2KQLEugQ4rl6VS5nb8OMUrTMC4OXOykD9FufKDf+a8f516O7ep681PLN8X06xMHjO0slWxrq3e5NTXPUXYGIwyhGNd2civuXYdQgjNv0MJGiG0qevNZM+Iw8qmYR0m06mveyowMaukzNrZlF9kBcnoAem5dl2YZgJokSQ9cnwDoWL54t92/PkzZwypUlzZulg7xctbWGsMQcrelGz4vfjmzEnCJB1h2s6N3Fsz+MML52r4Lnbk+AbU2YgGJ2VU4fLaLTBhi7CmrEDKoGVQDkvJcakpTQAdmaFjITs0YUOzLoGOrDHSRpkDNEGzIOi4hzLWT7TWZSJnQ0Qox8txYDH637mVlJtPFz7iW3L9XzPIhqf3Ww8ukF22h/FEscYUGxp7MU4fa/xPyvtr6HRSJqQWvvcp7iS0+7nnUnIyNNNjKGXChsrWftBsmpNLmQl0pGajQI+8db39s582sw5hYh1ougzaUuZ7peKbp0Oe2TpvxPr1SoxYZyzlSK/VH1+/YFHXYfzfydx1/GHFL1+2NEXK65szJzEhjtraV1iX3hRSaU4ZZTeFXB/ZVzbdddhL2Q2vaUPSsyGlhbJsjVN1xlJm+obGnQrKkcWGroiXZvFsjRk7xflzrJq5KccuZ7iZY/yHS9y/zv3MPxlX983lqGLiGXHNQMf3HYrsbE2ZqomgwxNzqp5vfKADI5ByOl+pjPxjR/unzoBkOsyaqQIJAQ1EubGmKRmddHHyJYJpsuaNjce8S/qH/7C948veJcezeYTQ+cGhzZ0bzg8OXRjYmXj0k/fzrNmaknUQaGKNkRijHKYPtd1vb2kKm2mujJ5Lfs2B8ey2LEKo+8R4b9fa7hPjYxf3Yd9e2cez+ZRYD9RPX4EsBA1XLicyW1+cfAkhdKjtfuSaPZdqEEI0mgm+3c2xZrwkvrKZsjJ3Yf0INHuNkeZUTWAtQjksGT+7LevV7LUeGatHO258bjhJZQm5AnGK8+fCErNIr5gQUvsSs64M8UZz+VL+KJ3VCG7/ylRd/vqoLzEXsme3H8qnB3GMMplPsFc5K27vsIxd/vKZxqyd4uUtlYm5v6cJ/5aEAtP9PU1xHDkagzKFk3FjDYXZK+6ShmVPJ4C1M/1qm/fhz70e6ywuEQaX4B47KMxeQcfK/1+o25febR1aAg66P9exff2w1Nuve58ZO7KoypuYvRdjNbvTxoafIX5MxDnIN7dN0nyw3qcZIfSjlbfCng24g1tzZcuH1YQu3daD71cl4/nPlxIg+2PhSxAD48LATtx93hzkKk9P4EZwvr5uyKZhlL6Zx8LBel96RggNTcztn16lPbuVcnNtL5rvZs0pGdu7KQ+vZkNOCQvuH+7muD1KBN1SU2e5mBktzacajuwZ2/DQXYI1759e9WLzKTXncPW+lPGTsUZTG61DS8Y2PHQT8/7pVSJ7+/G1Pe5nmlERaenYludbapj1S6yhrX7zg1UhYSfbz5entPs3Px25Q0kZmg20NWqjUrOXMo7f/XYeITTzky9BFTD0+jPWqA3xOPoMOnAZmfA8VmU7w4Z4esaaFzftWty068LcxkVtWxFCH67v9pY0asKCtgETi5t2mXAaFrQNyPhNLo8/3B4Z0nIC9sWKDZj4T/70hbmN2k/D6WvLJaZN2z9atLD4YuTfDncZvfy7f/QtxOn5sVyvstc0yczQ3L1i2hBSfyGAoavYSE6GtolZ71jCUxkfri//+1uP5XqRwJsaRaCtGxuEeO4v5X9O4NdfeD1shcAfAY40p68tZ6XaUMC9MHtlePidF7bu4TZNW0NH2rfibYjH3bv3kfyKyBn96l9tW9tQVpNITc8WtI2khX1TaMOCtmHDgrZhA6XzTeEzqyeT19ANZ3oLO7qTd12XbzSmCLRKmg1nek3u+ELupw3rv2P0GXKNN74uljcMTJnl8L5n4hZjb7hCGUF4vMmektOWoTl0Wo4m3EOEh8Re7WPAKb54DvyGbnUGxPQEWrnGNoPIbYGmKCr/jzdjb3R6AlWfRg92oZE+1P5y6Gfvn3g5ec2wdchLZKxJ3pa8DrlN8GfjxxuNfqeYHzXiZO+9gh48+qU03MqVn3G7863jXQ61TtyXs24buY4BQ0LOPPSvvoGmJ9C9V9D0ROmz90/vcvczzha4pXBGcT9Xny61Gs49lcvdz27W8S3H27r7DNtP4Dpuhgvc1j0W5fLAY0UuD7su8nLy+ZDPgb6dvfsn9G+YAfBZDtoMPT1BO15ZxzfN+rLztII8h1DpRyqPq+s+ANXmvnWe/wUF6L5m2toOqiqlr/yYqls3Nq9YcInn7yz4q8hPOVaIPATIUaCuEaovBPudvCbx6E5xNCs0/lhzKmH8Bba4t7nDluMfha0JQgpwHcWHo9fsa0OOjnBtwdpg+cySoWmelN1t3Wt2L5jcOngJubll504Rf4GryVhT3ghhWiHwR96uJHS61wblDAz1HJFTHM1SjaHq035zgefNdGHgt06aXlTJUd7K4GtWth5UGcOUyMioKOoIp3i1I2D0BKZVwlBjqg0Iu+KoDURWC1sTZGXC+hybSDp5qBYmsxGpZGgEev76CHTk+GA6FQ7Q8nSC0IHVqXEMSMru3M+sBC2Ry4MWOsW+Ziq+UDcjcMQ09TfNTvgwxXorQh0sD7e4HyJxp9jXzJaMQQRTVsCAeVcGFPKG3EcUOSjsNbK2PE1OAfRNytAigsGfzwzJr/I0azy01BwP/iTK7rvioVCkMygRsz7imJZcaTY3YQ8mpHl6AEz5Ltz3o5JD6qyt4iJBkDKIRXN2Yk6mF8xudCBDSg6pk1+S0mrgsGT1AcKdEqtR50NuPfBkL23CceG0nVTE9N2s5fatWGFMx4aMHgTF7RSvdgAgpn8XaGAlCu4m7ntTWecQpiK4NHpKDvJmgI9xctp0/t2AtWo7o39pcn7wA8osQ7M3pn2C71Dkkms/aVIFz0uRMUNLexrDHAH9UVrRqFmvadiWxLsKGBJSn005MzTHYJqaZWo49R0gT7M80LG4mTD39ZPLYGe9Kh4KQ3ZdeUOPvEKaljK8JOAwF9OdKyhpxP0suAOE4HaKVzuYEqoyx3HMoKw7N23AaKlqBEX5NneKb7SII4Z1bAjlZICOUWEjzqy2M+PM7W1WUA+Ap2QzqSXpKDL6AvwxNKDkqASt3jFI84nfZMTRxPpAHK1qwpOob1dl0Focl2d8JKRw7o5XiUz94eS1IVNXSpJdqqFhiyrYejoumtWDNtA0X90MWLWTQHsPQ96R1NrX/ASmEbT5tyBAGzQgneIbLb5DSip8zaesS3PsBpKCfuRGyFZDm09ZEFbaQCtuZ6lsGGpolY51URYkldqjq+li+qPQgjacsnZPKT8Bc1hHgFY2sZByzak1DW4sGHR6HsVAGJkDWnuDaH889YOOEWVzNBsF2oRm0cia6stJps0nJFJzwkxr4VHbmcmkk7IN8Hd4IG/CBY8+P/jB/wGnxk64yDWE8AAAAABJRU5ErkJggg==", "prof": "/commun/marque/professeur.webp", "profPixel": "/commun/marque/prof-pixel.png", "saturne": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYCAYAAACSuF9OAAABmklEQVR42u2Wv0/CQBTHv9fgQKpJNxIh1sVVEwkuDv4BzE78Af4FMtTJgQ71n3DhT2BnlmAMgyEyCEkZSExkAQcHHMyVa+/ae1eUie/0cnm9+/T9yHvATtlim3xcdmor1fl03mNbBeIgYfcydj57egYAVJtfucFYHpgkiAqKg5lCWX8JAwCli/PI7gfF1LRuHKGyU1uFL9ck3+WwG9mjwRh13yZHyqKASDDurVGaO94iukfnW9B1T9/fkx0mD8aNwO+peuu7VVFjKhARotRoAu9d8sNiUQPA8PUjsq/ufczawbrovW8JrCDCSCAAKm4LukKmquK2EE7ufsHbQSxqHMrSwZgoGZ00KPENnhGenQLpJeeQ1FkHR/uxs9FgTPlU7rLpvMd4Pnk4AUThNWlzncSUibXEU0Yraq7PNzLMaDCO7LMbX/rZtKJmedo+BplVU8LjSQhS22fB9YMiCUJsc1GNR5s0cI1GRxZUGgiHoY4OZjpcO94CJ6fHylpRyWSO5V4/Ot6C5GsKs/GClgZW9+3tLWj/vcLupNMPyqnQvbHT5qEAAAAASUVORK5CYII=", "jupiter": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAYAAACpSkzOAAABjElEQVR42mNgoBNgJFahtIDpf2ziTz+cZqTYImTDn2ywRpH7eOUcAwMDA4N2zXeiLGXEZwm64egAZhkDAwPDhTNvGKI3cOO0jJFcS7BZBvMhNssYsVlyd0Ew0ZH84MQhFP6hSw8YGo9h+oyJEkuwATs9BYZ6q68YiYcRJbgezCbZ4G+PLmCIPT4HEXMuOAr3GRNBk/j1qZKPCFv08SL1MiwpqYxQqoMldRiAJXkmSlxJyBJkwAJj/PwgQZIlkGTNgyF+69UbMuOIBHDo0gOcciykGoaeQYkFcIv+KkkwcMkZYFdV0MDAwMDA8PDCLQbZRWVYlTw+d4HBTkMNU+LYUcwMe+tQNqplSBYgA1E0y2AZFB0gZ1gWfDn9NZoFcPG4LrhluCzBG0e/D81DkRRIEWH4MAczFQmkiDD8PjQPZ1JGAG7spbe0gOn/qy2cRLmQkCXodRPWamJvhihZSRgGsFUTOCu+equvZCVjbJbgzLBPP5xmbDzGTTVLSGqc7J1gjTMJU9Q4oXZzi24AALwFvmKx0IOeAAAAAElFTkSuQmCC", "mars": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAxUlEQVR42mNgoDJgxCcpLWD6H5v40w+nGUkyEGbQk/ensGqSETQjaDCKYcQCXD4gyzBchjIiG/akSpqogH957A6cfeDGB4biF5Jw7zPh1FW6nqBh2AATTtd1BxKdVHolnsMjkomSNHfgxgfsLiQWEPIuSQYSYxiKgfg0YJPD5l0GBgYGFnJchcswjHR41uE7WRFBXDok0WVYCwdpAdP/vRLPGRw0BIg2CNl1WEsbmKHEAHTDCBZfuAwufiGJs/iiegFLdQAAcm67ZGTTdckAAAAASUVORK5CYII=", "terre": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAABF0lEQVR42mNgoBFgJKRAWsD0Pzbxpx9O49XLQsjA2B2nUMS3b/sIYUxy/Y/PAkZchqIbiNVwBgaGN5NcsRrORKqhDAwMDJ5e/HC2SN5urMHFRKqh2MBfg2oMw5lwGdpuTpnhTLgUVp7EFONQSGTgUEgkyiImYoMA2cA9HxwZWK0C8LqaiRjbcbkSm+EEgwKXoVsuPCA+KIgF2Ax9eegAeQb/eDCfJJdiGIycm9DB+mkTsIo/6SggXAhJC5j+F8nbjdcVsMj6fWwD1iBgvtAKz94spHjv97ENeMMVZyFEyNX4DER2LdbSTVrA9P9fg2oGcTsHogzEZijeYvOvQTVRwYPNULw1CCxr4rKA+UIrA8kFPTWqJpoBAJjvgTRLuapBAAAAAElFTkSuQmCC", "lune": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAA4UlEQVR42mNgoBJgxCUhLWD6H5v40w+nGYk2SFrA9P/pa7tRxA4dusDAwMDAUJxRitUwJmIMYWBgYLCzM2BgYGBg6J3RjdW1TMQYgg6wGcaEzRBJSX6ChvlH+aMYxoTNJc+ff2TYtesEw65dJ4g2jIla0c+CS8LNzQJrrEHYR4g3CN2QS5eu4FXDhM1GfIZcu3YFv0GYzr8A5+vp6cDFpaRk8GcRaQHT/70zuvF4DzNcNi7bCE/lTMh5qDijlCxDsOY1aQHT//5R/ngDFt0QrOno6YfTjBuXbSTJEKoWI1QDANBadNAci6TAAAAAAElFTkSuQmCC", "savants": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYCAYAAACSuF9OAAABt0lEQVR42u2WP0wCMRTGvxIGg4ujxME/iXG5BBdxhEEd3BjcTTSSGBlvcSEOToy4YBjc2UxcxEQYgQWSWxgkYSC6yQLrOWBrKW2vvZtM+KZe79r+7r3vtQWW0otEGbyxduDL+kfjTuh541FAXm7bc/3XJ61ZI1vww4KRMDAiCAB03QkA4LHnAQDOb9Zx551ZQ8VsYe6/37XfXKUc1i46NWVaIwNRmP3SqvS9qj+TyFtBkTB+SblAr6Qe034esnZj8AYAaE4rRoaPB1XPZqM8a7z+vdfBqMTm+TW8Co7IQNhgAMd7h8iVzRfmo8NHCAB2Py5Q77fY8zBbWACL8zAiCABUk2nkJFUVRtVkGpefs7nq/dZc1ChULAjGRmJ0VFD8GjQjNDvGVdZ1J2yv0cE8PXxJ02VV9qNxh9B80nACYOHlQWRQIgwPJYpPGe8lmjIjU1Ntr0wW9hxZZABg69SbM7P4sypTE+Oy58RD6sQvLkIYlb0OrujUjCBUvjHdGInN0aGD0hm4Oa0YH7LE9nDNJPLI7hwZV5INjPV9aDTukCbgY2D2vS1M6Bsj9VUmkY/kl39xhV0qSD+HnecMIJ80cgAAAABJRU5ErkJggg==", "asteroides": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAYAAABB7B6eAAABEUlEQVR42r1UKxKDMBBdOnEYPIIDoBksN+AIHKAGH43PFXoEHHJNRcHU1LczRReDTgUTJpAPoTN0ZxBhsm/fvpddgIPD25sQBgmXz/3QWTHIXvBrc57P2CBQBtxW5KQDkb81eJQWi/t55itdGTtwYfi6XXZJejKBi6jKWMsQG3QqQNbgUVooLPPMhxpHBbS9P90KyGGTgLIH5Jm/+FfjCP3QeabXZXxFgq3Msh86r0YVKAwS/v60MznZO2LTdC2BbQZMnRNxkTLgVRlrwWscAQDAZQawwUUukdlQBlynsQBfP4DJ/KkrnaSKBzaNbTIIck4mb+0Wk1+mPOdd9MsM7NqmYZDwqowV87c69o5c1X+JL7H9yHyojXQxAAAAAElFTkSuQmCC", "fusee": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAOCAYAAAAWo42rAAAAiUlEQVR42mNgQAPSAqb/pQVM/zPgA9ICpv9hAKdimKL67xCMrpiJgUjAgi7QwIFdIYaJLw21GV4aahM2Ufz8Vdwm4gsOmByTtIDp/7MKX3F64qzCVwZpAdP/pPv6rMJXBhlBM5ymMiK75ckhLhQFMnbfGJ5+OM2IEjxPP5xmlLH7hlURTl9iCwUA9qxDALxectQAAAAASUVORK5CYII=", "tete": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAARCAYAAAA7bUf6AAAAyklEQVR42mNkQAPSAqb/Yewn70/BxWUEzeDspx9OMzLgAtICpv+JAcgWkWUANoNYcDrr8kpMMd1wrEqZYK5A9j9WA9DEn7w/BQ8/JqJcQECeEcUVhAzA4jUZQTMGlqcfTjPKCJqheEfGrhfh7EPFGHzkaH/64TQjEy6L1j44hWIgjI8zYKGuQZEIVjBDsRnGR3cFzihGdjI2Pl4gLWD6//+lFRCMDUDl0FMsIzaD8NksY9eLP++gu0hawBSOsbkAp0uw5Waicu+gAABqEdK/yQvngwAAAABJRU5ErkJggg=="};
+document.documentElement.style.setProperty('--bgimg', `url(${A.bg})`);
+const LOGO_SVG = "<img class=\"logo-svg\" src=\"/commun/marque/logo.svg\" alt=\"L'Arcade, par La Classe 17\">";
+
+/* ---------- Icônes pixel ---------- */
+const ICON = {
+  arrow: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1035" d="M7 1h2v1h1v1h1v1h1v1h1v1h1v3h-4v6h-6v-6h-4v-3h1v-1h1v-1h1v-1h1v-1h1z"/><path fill="#ffffff" d="M7 3h2v1h1v1h1v1h1v1h1v1h-4v6h-2v-6h-4v-1h1v-1h1v-1h1v-1h1z"/></svg>`,
+  hand: `<svg viewBox="0 0 24 32" shape-rendering="crispEdges" aria-hidden="true"><g fill="#ffd9a8" stroke="#120a2e" stroke-width="2"><rect x="9" y="1" width="6" height="18"/><rect x="2" y="17" width="6" height="9"/><rect x="6" y="14" width="16" height="16"/></g><path d="M10.5 3v10" stroke="#fff4e0" stroke-width="2" fill="none"/></svg>`
+};
+const U = k => rich(T(k));
+const UP = k => plain(T(k));
+const UE = k => esc(plain(T(k)));
+const ROT = {U:0, R:90, D:180, L:-90};
+const NAME = {U:'Haut', D:'Bas', L:'Gauche', R:'Droite'};
+const DIRS = {U:[0,-1], D:[0,1], L:[-1,0], R:[1,0]};
+const arrowSvg = d => `<span style="display:grid;place-items:center;transform:rotate(${ROT[d]}deg)">${ICON.arrow}</span>`;
+
+/* ---------- État et sauvegarde (une tablette = un enfant) ---------- */
+const KEY = 'arcade-ce1-seance1';
+/* ---------- Langue (choisie sur la page d'accueil du cahier) ---------- */
+const LANGS = ["fr", "en"];
+let LANG = 'fr';
+try { const l = localStorage.getItem('arcade-langue'); if (LANGS.includes(l)) LANG = l; } catch(e) {}
+document.documentElement.lang = LANG;
+const SEANCE_DIR = location.pathname.replace(/\/[^\/]*$/, '').replace(/^\//, '');   // ex. seance-2 ou cm/seance-1
+const fresh = () => ({name:'', screen:'intro', repaired:Array(3).fill(false),
+  res:{q1:null, q2:null, tries:0, bugs:0}, pts:{}, t0:Date.now()});
+let S = fresh();
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.res && s.repaired && s.repaired.length === 3) S = Object.assign(fresh(), s); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+
+/* ---------- Cahier d'activités (page d'accueil commune à toutes les KodeQuests) ---------- */
+const SEANCE_N = 1, CAHIER_KEY = 'arcade-cahier-ce1', CAHIER_URL = '../../../index.html';
+function cahier(fn){ try { const c = JSON.parse(localStorage.getItem(CAHIER_KEY) || '{}') || {}; c.seances = c.seances || {}; fn(c); localStorage.setItem(CAHIER_KEY, JSON.stringify(c)); } catch(e) {} }
+/* Journal d'activité de l'enfant (lu dans l'espace admin, page de l'élève) : écrans ouverts, défis réussis, erreurs, fin de KodeQuest */
+function journal(e, d){ cahier(c => { const j = c.journal = c.journal || []; j.push({t:Date.now(), n:SEANCE_N, e, s:S.screen, d}); if (j.length > 1500) j.splice(0, j.length - 1500); }); }
+
+/* ---------- Ordre des KodeQuests : on n'ouvre une KodeQuest que si le cahier l'a ouverte (liste « ouvertes », règles des cercles) ----------
+   Les raccourcis de test (sauter une étape, débloquer les défis) n'existent qu'en local. */
+const LOCAL_TEST = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const ADMIN_TEST = (() => { try { return sessionStorage.getItem('arcade-admin') === '1'; } catch(e) { return false; } })();   // admin connecté : toutes les KodeQuests s'ouvrent
+if (SEANCE_N > 1 && !(LOCAL_TEST || ADMIN_TEST)){
+  let prevOk = false;
+  try { const c = JSON.parse(localStorage.getItem(CAHIER_KEY) || '{}') || {}; prevOk = Array.isArray(c.ouvertes) ? c.ouvertes.includes(SEANCE_N) : !!(c.seances && c.seances[SEANCE_N - 1] && c.seances[SEANCE_N - 1].done); } catch(e) { prevOk = true; }
+  if (!prevOk){ location.replace(CAHIER_URL); throw new Error('KodeQuest pas encore ouverte'); }
+}
+if (false && SEANCE_N === 1 && !(LOCAL_TEST || ADMIN_TEST)){   // VERSION DE TEST : pas besoin du Permis pour la KodeQuest 1   // maternelles et CP : le Permis de la Souris d'abord
+  let needP = false;
+  try { const e = JSON.parse(localStorage.getItem('arcade-enfant') || 'null'), f = JSON.parse(localStorage.getItem('permisNiveauxFaits') || '[]') || [];
+        needP = !!e && ['Maternelle', 'CP'].includes(e.classe) && !['A', 'B', 'C'].every(x => f.includes(x)); } catch(e) {}
+  if (needP){ location.replace(CAHIER_URL); throw new Error('Permis de la Souris pas encore réussi'); }
+}
+
+/* ---------- Effets sonores ---------- */
+let soundOn = true;
+try { soundOn = localStorage.getItem(KEY+'-sons') !== 'off'; } catch(e) {}
+let actx = null;
+function beep(f=660, ms=120, type='square'){
+  if (!soundOn) return;
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f;
+    g.gain.value = .06; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + ms/1000);
+  } catch(e) {}
+}
+const jingle = () => [523,659,784,1046].forEach((f,i) => setTimeout(() => beep(f,140), i*130));
+const buzz = () => { beep(160,220,'sawtooth'); };
+
+/* ---------- Voix off : audio/<id>.mp3 (ElevenLabs), sinon voix du navigateur ---------- */
+const AUDIO_DIR = LANG === 'en' ? 'audio/en/' : 'audio/';
+let vAudio = null, vEnd = null, vSrc = null;
+const vMissing = new Set(), AUDIO_BUST = {}, AUDIO_VER = {};
+function stopVoice(){
+  const f = vEnd; vEnd = null;
+  if (f) f(false);
+  if (vSrc){ vSrc.onended = null; try { vSrc.stop(); } catch(e) {} vSrc = null; }
+  if (vAudio){ vAudio.onended = vAudio.onerror = vAudio.onplaying = null; try { vAudio.pause(); } catch(e) {} vAudio = null; }
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e) {}
+}
+const audioUrl = id => AUDIO_DIR + id + '.mp3' + ((AUDIO_BUST[id] || AUDIO_VER[id]) ? '?v=' + (AUDIO_BUST[id] || AUDIO_VER[id]) : '');
+const AUDIO_CACHE = {};
+function getAudio(id){            // un seul objet Audio par fichier, chargé à l'avance
+  const url = audioUrl(id); let a = AUDIO_CACHE[url];
+  if (!a){ try { a = new Audio(); a.preload = 'auto'; a.addEventListener('error', () => vMissing.add(id)); a.src = url; AUDIO_CACHE[url] = a; } catch(e) { vMissing.add(id); return null; } }
+  return a;
+}
+function preloadVoices(ids){ (ids || []).flat().forEach(id => { if (!id || vMissing.has(id)) return; if (USE_WA) loadBuf(id).catch(() => vMissing.add(id)); else getAudio(id); }); }
+const USE_WA = /^https?:/.test(location.protocol) && !!(window.AudioContext || window.webkitAudioContext);
+const WA = {buf:{}, loading:{}};
+const audioCtx = () => { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); return actx; };
+function trimBounds(buf){        // coupe le silence au début et à la fin du fichier (ElevenLabs en laisse un peu)
+  const d = buf.getChannelData(0), sr = buf.sampleRate, thr = 0.015; let a = 0, b = d.length - 1;
+  while (a < d.length && Math.abs(d[a]) < thr) a++;
+  while (b > a && Math.abs(d[b]) < thr) b--;
+  return [Math.max(0, a / sr - 0.03), Math.min(buf.duration, b / sr + 0.12)];
+}
+function loadBuf(id){
+  const url = audioUrl(id);
+  if (WA.buf[url]) return Promise.resolve(WA.buf[url]);
+  return WA.loading[url] || (WA.loading[url] = (async () => {
+    const r = await fetch(url); if (!r.ok) throw new Error('absent');
+    const buf = await audioCtx().decodeAudioData(await r.arrayBuffer());
+    const [s0, e0] = trimBounds(buf); return (WA.buf[url] = {buf, s:s0, e:Math.max(e0, s0 + 0.2)});
+  })());
+}
+const pauseVoice = () => { try { if (vSrc) audioCtx().suspend(); else vAudio && vAudio.pause(); 'speechSynthesis' in window && speechSynthesis.pause(); } catch(e) {} };
+const resumeVoice = () => { try { if (vSrc) audioCtx().resume(); else vAudio && vAudio.play().catch(() => {}); 'speechSynthesis' in window && speechSynthesis.resume(); } catch(e) {} };
+function voice(id, onStart){
+  stopVoice();
+  return new Promise(res => {
+    let fin = false, st = onStart;
+    const started = () => { const f = st; st = null; if (f) f(); };
+    const finish = ok => { if (fin) return; fin = true; started(); if (vEnd === finish) vEnd = null; res(ok); };
+    vEnd = finish;
+    const text = plain(T(id)).replace(/\n/g, ' ');
+    const timed = () => { started(); setTimeout(() => finish(true), Math.max(1500, text.length * 70)); };
+    const tts = () => {
+      try {
+        if (!('speechSynthesis' in window)) return timed();
+        const u = new SpeechSynthesisUtterance(text); u.lang = LANG === 'en' ? 'en-GB' : 'fr-FR'; u.rate = .9; u.pitch = 1.1;
+        u.onstart = started; u.onend = () => finish(true); u.onerror = () => finish(true); speechSynthesis.speak(u);
+      } catch(e) { timed(); }
+    };
+    if (vMissing.has(id)) return tts();
+    if (USE_WA){
+      loadBuf(id).then(b => {
+        if (fin) return;
+        const ctx = audioCtx(); try { ctx.resume(); } catch(e) {}
+        const src = ctx.createBufferSource(); src.buffer = b.buf; src.connect(ctx.destination);
+        vSrc = src; src.onended = () => { if (vSrc === src) vSrc = null; finish(true); };
+        src.start(0, b.s, b.e - b.s); started();
+      }).catch(() => { vMissing.add(id); if (!fin) tts(); });
+      return;
+    }
+    const a = getAudio(id); if (!a) return tts();
+    vAudio = a;
+    try { a.currentTime = 0; } catch(e) {}
+    a.onplaying = started;
+    a.onended = () => finish(true);
+    a.onerror = () => { vMissing.add(id); if (!fin) tts(); };
+    try {
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(err => { if (fin) return; if (err && err.name === 'NotAllowedError') timed(); else { vMissing.add(id); tts(); } });
+    } catch(e) { vMissing.add(id); tts(); }
+  });
+}
+
+/* ---------- Outils ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = t => String(t||'').replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const screen = $('#screen');
+let epoch = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function h(html){ const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function confetti(){
+  const c = h('<div class="confetti"></div>'); const cols = ['#ffd23f','#ff6fb0','#7ff7ff','#5fd35a','#ff8a2a'];
+  for (let i=0;i<60;i++){ const p = document.createElement('i'); p.style.left = Math.random()*100+'%'; p.style.background = cols[i%5]; p.style.animationDelay = (Math.random()*.8)+'s'; c.appendChild(p); }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 3600);
+}
+const par = p => { p.catch(() => {}); return p; };
+
+/* ---------- En-tête ---------- */
+/* ---------- Petit drapeau en haut à droite : change la langue (la page se recharge dans l'autre langue) ---------- */
+const FLAG_SVG = {
+  fr: '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>',
+  en: '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>'};
+function flagBtn(){
+  if (LANGS.length < 2) return null;
+  const other = LANGS.find(l => l !== LANG) || 'fr';
+  const b = h(`<button class="flag-btn" aria-label="${LANG === 'en' ? 'Passer en français' : 'Switch to English'}" title="${LANG === 'en' ? 'Français' : 'English'}">${FLAG_SVG[LANG] || FLAG_SVG.fr}</button>`);
+  b.onclick = () => { try { localStorage.setItem('arcade-langue', other); } catch(e) {} stopVoice(); location.reload(); };
+  return b;
+}
+
+function renderHeader(){
+  document.querySelectorAll('.tools').forEach(e => e.remove());
+  $('.brand').innerHTML = `<a class="logo-btn" href="${CAHIER_URL}" aria-label="Mon KodeBook">${LOGO_SVG}</a>`;   // le logo ramène à la carte du cahier
+  const adminOK = (() => { try { return sessionStorage.getItem('arcade-admin') === '1'; } catch(e) { return false; } })();   // le menu ⚙ (script oral, vidéo…) est réservé à l'admin
+  if (adminOK){
+    if (!$('#menuBtn')) $('#scoreBox').after(h(`<button class="icon-btn gear-btn" id="menuBtn" aria-label="Menu intervenant">⚙</button>`));
+    $('#menuBtn').onclick = openMenu;
+  } else if ($('#menuBtn')) $('#menuBtn').remove();
+  const sp = $('#scoreBox span:last-child'); if (sp) sp.textContent = UP('ui_pts');
+  document.querySelectorAll('#scoreBox .sstar').forEach(e => e.remove());
+  document.querySelectorAll('.tools').forEach(e => e.remove());
+  if (!$('.cahier-btn')) $('#scoreBox').before(h(`<a class="icon-btn cahier-btn" href="${CAHIER_URL}" aria-label="Retour au cahier d'activités">◀ ${UE('ui_cahier')}</a>`));
+  else $('.cahier-btn').innerHTML = `◀ ${UE('ui_cahier')}`;
+  if (!$('.flag-btn')){ const fb = flagBtn(); if (fb) ($('#menuBtn') || $('#scoreBox')).after(fb); }
+}
+
+function go(name){
+  epoch++; stopVoice();
+  if (name !== 'textes'){ if (S.screen !== name) journal('ecran', name); S.screen = name; S.lastScreen = name; save(); cahier(c => c.last = {n:SEANCE_N, screen:name, t:Date.now()}); } else S.screen = name;
+  screen.innerHTML = ''; screen.classList.remove('quake'); SCREENS[name](); addBanners(name); window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------- Le Professeur parle (aucun texte à l'écran) ---------- */
+function expand(lines){
+  const cu = CUSTOM().filter(c => c.type === 'dit'); if (!cu.length) return lines;
+  const out = [];
+  for (const it of lines){ out.push(it); const key = Array.isArray(it) ? it[0] : it; cu.filter(c => c.after === key).forEach(c => out.push(c.k)); }
+  return out;
+}
+function dialog(lines, onDone, opts={}){
+  lines = expand(lines);
+  const el = h(`<div class="dialog">
+    <div class="profbox"><img class="portrait" src="${A.prof}" alt="Le Professeur Pile Poil"></div>
+    <div class="dtext" aria-live="polite"></div>
+    <div class="dlgctl"><div class="dots"></div>
+      <button class="btn go next" aria-label="Suivant"></button></div></div>`);
+  const my = epoch; let i = 0, pl = 0, cur = null;
+  const next = $('.next', el), dots = $('.dots', el), dtext = $('.dtext', el);
+  preloadVoices(lines);
+  async function play(item){
+    const k = ++pl; cur = item; el.classList.add('talking'); next.classList.remove('ready');
+    const ids = Array.isArray(item) ? item : [item];   // plusieurs phrases ensemble : une par ligne (sauf « Tu as utilisé N boutons »)
+    dtext.innerHTML = rich(ids.map(W).join(ids.some(k => k.startsWith('num_')) ? ' ' : '\n'));
+    let ok = true;
+    for (const id of (Array.isArray(item) ? item : [item])){ ok = await voice(id); if (!ok) break; }
+    if (k !== pl || my !== epoch) return false;
+    el.classList.remove('talking');
+    if (ok){ next.classList.add('ready'); if (el.afterLine) el.afterLine(item);
+      /* Enchaînement automatique (enfants de 6 ans) : phrase suivante, puis étape suivante, sans cliquer */
+      const repete = /r[ée]p[èe]te[sz]? avec moi|repeat after me|say it with me/i.test(ids.map(W).join(' '));
+      if (item === lines[i]){
+        if (i < lines.length - 1) setTimeout(() => { if (k === pl && my === epoch && lines[i] === item){ i++; show(); } }, repete ? 5000 : (opts.gap ?? 700));   // « Répète avec moi » : on laisse 5 s aux enfants pour répéter
+        else if (onDone && !opts.stay) setTimeout(() => { if (k === pl && my === epoch && onDone){ stopVoice(); onDone(); } }, repete ? 5000 : (opts.auto ?? 1200));
+      }
+    }
+    return ok;
+  }
+  function show(){
+    const last = i === lines.length - 1;
+    [...dots.children].forEach((d,k) => d.classList.toggle('on', k === i));
+    dots.style.visibility = lines.length > 1 ? 'visible' : 'hidden';
+    next.hidden = !(last && opts.stay);   // plus de « Suivant » : seul un bouton d'action du jeu reste (ex. Allumer le radar)
+    next.textContent = ((last && opts.last) ? opts.last : UP('ui_next')) + ' ▶';
+    if (lines.length) play(lines[i]);
+  }
+  next.onclick = () => {
+    if (my !== epoch) return;
+    if (i < lines.length - 1){ i++; show(); } else { stopVoice(); onDone && onDone(); }
+  };
+  el.setLines = (ls, done, o={}) => { lines = expand(ls); preloadVoices(lines); onDone = done; opts = o; i = 0; dots.innerHTML = lines.map(() => '<i></i>').join(''); show(); };
+  el.say = id => { next.hidden = true; dots.style.visibility = 'hidden'; return play(id); };
+  dots.innerHTML = lines.map(() => '<i></i>').join('');
+  setTimeout(show, 0);
+  return el;
+}
+
+/* Choix en images : le Professeur lit chaque réponse, chacune a aussi son bouton « écouter » */
+function optionsBox(dlg, {options, correct, hints, onRight}){
+  const box = h(`<div class="choices"></div>`);
+  preloadVoices([...options.map(o => o.id), ...hints.filter(Boolean)]);
+  let first = true, read = false, stopped = false;
+  const els = options.map((o,i) => {
+    const e = h(`<div class="opt"><button class="pick" aria-label="Choisir cette réponse"><span class="letter">${'ABC'[i]}</span><span class="picimg">${o.pic}</span><span class="otext">${rich(o.text||'')}</span></button></div>`);
+    $('.pick', e).onclick = () => {
+      stopped = true;
+      if (i === correct){
+        e.classList.add('right'); box.querySelectorAll('button').forEach(b => b.disabled = true); jingle(); confetti(); onRight(first);
+      } else {
+        first = false; e.classList.add('wrong'); $('.pick', e).disabled = true; buzz();
+        dlg.setLines([hints[i] || hints.find(Boolean)], null, {hideLast:true});
+      }
+    };
+    box.appendChild(e); return e;
+  });
+  dlg.afterLine = async () => {
+    if (read) return; read = true;
+    for (let k = 0; k < els.length; k++){
+      if (stopped) return;
+      const ok = await voice(options[k].id, () => els[k].classList.add('glow')); els[k].classList.remove('glow');
+      if (!ok) return; await sleep(100);
+    }
+  };
+  return box;
+}
+
+/* ---------- Plateau générique ---------- */
+function board(w, hgt, cellFn){
+  const wrap = h(`<div class="board-wrap"><div class="board" style="grid-template-columns:repeat(${w},minmax(0,1fr))"></div></div>`);
+  const b = $('.board', wrap); const cells = [];
+  for (let y=0;y<hgt;y++) for (let x=0;x<w;x++){ const c = document.createElement('div'); c.className = 'cell'; cellFn && cellFn(c,x,y); b.appendChild(c); cells.push(c); }
+  wrap.cell = (x,y) => cells[y*w+x];
+  wrap.sprite = (src, x, y, alt) => {
+    const s = h(`<div class="sprite"><img src="${src}" alt="${alt||''}"></div>`);
+    s.style.width = `calc((100% - ${(w-1)*2}px)/${w})`; s.style.height = `calc((100% - ${(hgt-1)*2}px)/${hgt})`;
+    s.place = (px,py,dir) => { s.style.left = `calc(${px} * ((100% - ${(w-1)*2}px)/${w} + 2px))`; s.style.top = `calc(${py} * ((100% - ${(hgt-1)*2}px)/${hgt} + 2px))`; if (dir) $('img', s).style.transform = `rotate(${ROT[dir]}deg)`; s.x = px; s.y = py; };
+    s.place(x,y); b.appendChild(s); return s;
+  };
+  return wrap;
+}
+
+/* Exécute un programme pas à pas. Renvoie {ok, x, y, fail, why}. */
+async function execute(prog, start, isFree, step, ms=430){
+  let x = start[0], y = start[1]; const my = epoch;
+  for (let i=0;i<prog.length;i++){
+    if (my !== epoch) return {ok:false, abort:true};
+    const [dx,dy] = DIRS[prog[i]]; const nx = x+dx, ny = y+dy; const f = isFree(nx,ny);
+    if (f !== true){ await step(i, x, y, prog[i], f); return {ok:false, x, y, fail:i, why:f}; }
+    x = nx; y = ny; await step(i, x, y, prog[i], true); await sleep(ms);
+  }
+  return {ok:true, x, y};
+}
+
+/* ---------- Points (20 pour toute la KodeQuest) ---------- */
+const PTS_MAX = 20;
+const total = () => Object.values(S.pts || {}).reduce((a,b) => a + b, 0);
+function renderScore(){ const b = $('#scoreBox b'); if (b) b.textContent = total(); }
+function award(key, n){
+  S.pts = S.pts || {};
+  if (key in S.pts) return;
+  S.pts[key] = n; save(); renderScore(); journal('points', {k:key, pts:n});
+  if (!n) return;
+  const box = $('#scoreBox'); box.classList.remove('bump'); void box.offsetWidth; box.classList.add('bump');
+  const f = h(`<div class="ptsfly">+${n} KodXP</div>`); document.body.appendChild(f); setTimeout(() => f.remove(), 1600);
+  [880,1175].forEach((fq,i) => setTimeout(() => beep(fq,90), 250 + i*90));
+}
+
+/* ================= TEXTES PARLÉS (modifiables dans « Modifier les textes ») ================= */
+const TEXT_GROUPS = [{"g": "L'histoire (dessin animé)", "items": [["s1_a", "Scène 1 · le village", "Bonjour les Kompagnons ! Moi, c'est le Professeur Pile Poil. Ma fusée s'est posée à côté d'un joli village de France."], ["s1_b", "Scène 1 · la mairie", "Regarde ce grand bâtiment avec un drapeau bleu, blanc, rouge : c'est la mairie. C'est là que travaille le maire du village."], ["s2_a", "Scène 2 · l'idée", "J'ai une idée ! Je vais devenir reporter, et écrire un article pour le journal de la planète des Savants."], ["s2_b", "Scène 2 · les photos", "Il me faut trois photos : la mairie, l'école et la boulangerie. Clic, clic, clic !"], ["s3_a", "Scène 3 · la séquence", "Mais attention : pour aller prendre une photo, puis l'apporter au journal, il faut faire les choses dans le bon ordre. C'est une séquence !"], ["s3_b", "Scène 3 · appel à l'aide", "Kompagnon, aide-moi à programmer mes trajets de reporter !"]]}, {"g": "La devinette et le mot du jour", "items": [["q1_q", "Question 1", "Je veux aller jusqu'à la photo. Quel programme est le bon ?"], ["q1_oa", "Question 1 · réponse A", "Tout droit ?"], ["q1_ob", "Question 1 · réponse B (la bonne)", "En passant sous le rocher ?"], ["q1_oc", "Question 1 · réponse C", "En montant, puis tout droit ?"], ["q1_ha", "Question 1 · si A", "Aïe ! Tout droit, je marche sur le rocher. Essaie encore."], ["q1_hc", "Question 1 · si C", "Je m'arrête trop tôt, et pas au bon endroit ! Essaie encore."], ["q1_good", "Question 1 · bravo", "Bravo ! On passe sous le rocher, puis on remonte jusqu'à la photo."], ["q2_q", "Question 2 · maths", "Ce matin, j'ai pris vingt photos. Cet après-midi, trente photos. Combien de photos en tout ?"], ["q2_oa", "Question 2 · réponse A", "Vingt-trois ?"], ["q2_ob", "Question 2 · réponse B", "Quarante ?"], ["q2_oc", "Question 2 · réponse C (la bonne)", "Cinquante ?"], ["q2_ha", "Question 2 · si A", "Attention : vingt, c'est deux dizaines, et trente, trois dizaines. Compte les dizaines !"], ["q2_hb", "Question 2 · si B", "Presque ! Deux dizaines plus trois dizaines, ça fait combien de dizaines ?"], ["q2_good", "Question 2 · bravo", "Exact ! Deux dizaines plus trois dizaines, ça fait cinq dizaines : cinquante photos !"], ["q3_q", "Question 3 · anglais", "Un enfant anglais me dit : « Hello, I'm seven! ». Qu'est-ce qu'il veut dire ?"], ["q3_oa", "Question 3 · réponse A (la bonne)", "Bonjour, j'ai sept ans ?"], ["q3_ob", "Question 3 · réponse B", "Il est sept heures ?"], ["q3_oc", "Question 3 · réponse C", "Ça coûte sept euros ?"], ["q3_hb", "Question 3 · si B", "Non ! Pour l'heure, on dirait : « It's seven o'clock ». Essaie encore."], ["q3_hc", "Question 3 · si C", "Non ! Il ne parle pas d'argent. « I'm seven », ça parle de lui. Essaie encore."], ["q3_good", "Question 3 · bravo", "Yes ! « Hello, I'm seven », ça veut dire : bonjour, j'ai sept ans !"], ["q4_q", "Question 4 · culture", "Sur la mairie, il y a le drapeau de la France. Lequel est-ce ?"], ["q4_oa", "Question 4 · réponse A", "Vert, blanc, rouge ?"], ["q4_ob", "Question 4 · réponse B (la bonne)", "Bleu, blanc, rouge ?"], ["q4_oc", "Question 4 · réponse C", "Noir, jaune, rouge ?"], ["q4_ha", "Question 4 · si A", "Celui-là, c'est le drapeau de l'Italie ! Essaie encore."], ["q4_hc", "Question 4 · si C", "Celui-là, c'est le drapeau de la Belgique ! Essaie encore."], ["q4_good", "Question 4 · bravo", "Bravo ! Le drapeau français est bleu, blanc, rouge."], ["def_1", "Mot du jour · la séquence", "Une séquence, c'est une suite d'instructions, dans le bon ordre."], ["def_2", "Mot du jour · l'ordre", "Si on change l'ordre, le robot ne fait plus la même chose : d'abord la photo, ensuite le journal !"], ["def_3", "Mot du jour · répète avec moi", "Répète avec moi : une séquence, c'est des instructions dans le bon ordre !"], ["def_4", "Transition", "Allez, en route pour mon premier reportage !"]]}, {"g": "L'album photo (écran des défis)", "items": [["hub_0", "Avant le défi 1", "Appuie sur le bouton vert, pour jouer au défi numéro un !"], ["hub_1", "Avant le défi 2", "Bravo ! Appuie sur le bouton vert, pour jouer au défi numéro deux !"], ["hub_2", "Avant le défi 3", "Bravo ! Appuie sur le bouton vert, pour jouer au dernier défi !"], ["hub_done", "Après les 3 défis", "Mon album est plein ! Appuie sur le bouton pour le grand reportage."], ["ok_1", "Défi 1 réussi", "Clic ! Voilà la photo de la mairie !"], ["ok_2", "Défi 2 réussi", "Clic ! Voilà la photo de l'école !"], ["ok_3", "Défi 3 réussi", "Clic ! Voilà la photo de la boulangerie !"]]}, {"g": "Défis · phrases communes", "items": [["p_next", "Plateau suivant (programme libre)", "Encore un ! Va prendre la photo, puis apporte-la au journal."], ["p_win", "Plateau réussi", "Pile poil ! Photo prise, et article livré !"], ["p_rock", "Bug : rocher", "Aïe ! Je ne peux pas marcher sur le rocher. Change tes flèches pour passer à côté !"], ["p_out", "Bug : sortie du village", "Oups ! Je suis sorti du village. Change tes flèches, et réessaie !"], ["p_miss", "Bug : pas arrivé", "Oups ! Je ne suis pas arrivé au journal. Regarde où je suis, et change tes flèches !"], ["p_forgot", "Bug : photo oubliée", "Je suis au journal, mais j'ai oublié de prendre la photo en chemin ! L'ordre compte !"], ["m_next", "Plateau suivant (bloc manquant)", "Encore un ! Quelle flèche manque, cette fois ?"], ["m_win", "Bloc manquant trouvé", "Pile poil ! Tu as trouvé la flèche qui manquait !"], ["m_miss", "Mauvaise flèche", "Ce n'est pas la bonne flèche : je ne suis pas arrivé au bon endroit. Essaie une autre flèche !"]]}, {"g": "Défi 1 · La photo de la mairie", "items": [["d1_intro", "Introduction", "Défi numéro un ! D'abord, je vais prendre la photo. Ensuite, je l'apporte au journal."], ["d1_rule", "Règle", "Écris tout mon chemin avec les flèches, en passant par la photo. Puis appuie sur le bouton vert !"], ["d1_end", "Fin", "Bravo ! Tu as écrit des séquences dans le bon ordre !"]]}, {"g": "Défi 2 · Deux photos", "items": [["d2_intro", "Introduction", "Défi numéro deux ! Cette fois, il y a deux photos à prendre avant d'aller au journal."], ["d2_rule", "Règle", "Passe par les deux photos, évite le rocher, et finis au journal !"], ["d2_end", "Fin", "Génial ! Tes programmes sont de plus en plus longs !"]]}, {"g": "Défi 3 · La flèche oubliée", "items": [["d3_intro", "Introduction", "Dernier défi ! J'ai écrit mes programmes, mais j'ai oublié une flèche."], ["d3_rule", "Règle", "Trouve la flèche qui manque, pour passer par la photo et arriver au journal !"], ["d3_end", "Fin", "Bravo ! Tu as réparé tous les bugs !"]]}, {"g": "Défi final · Le grand reportage", "items": [["t_1", "Début", "Pour mon grand reportage, il me faut les trois photos du village, puis je rentre à ma fusée."], ["t_code", "À toi d'écrire le programme", "Écris tout le chemin : les trois photos, puis la fusée. Attention aux rochers ! Puis appuie sur le bouton vert."], ["t_rock", "Bug : rocher", "Aïe ! Un rocher ! Je ne peux pas marcher dessus. Change ton programme !"], ["t_out", "Bug : sortie du village", "Oups ! Je suis sorti du village. Change ton programme !"], ["t_miss", "Bug : pas arrivé", "Je ne suis pas arrivé à la fusée. Regarde où je suis, et change ton programme !"], ["t_forgot", "Bug : photo oubliée", "Je suis à la fusée, mais il me manque une photo ! Passe par les trois."], ["t_win", "Réussite", "Pile poil ! Les trois photos sont dans mon album !"], ["t_final", "Conclusion", "Mon article est prêt : « Le village des Terriens ». Merci, Kompagnon reporter !"]]}, {"g": "Fin", "items": [["end_p", "Écran des points", "Bravo, Kompagnon ! Tu sais écrire des séquences dans le bon ordre !"]]}, {"g": "Écran · général", "items": [["ui_pts", "Mot « points »", "pts"], ["ui_next", "Bouton suivant", "Suivant"], ["ui_mission", "Bandeau de réussite", "MISSION RÉUSSIE !"], ["ui_continue", "Bouton continuer", "Continuer"], ["ui_cahier", "Bouton retour au cahier", "Mon KodeBook"], ["ui_undo", "Bouton effacer la dernière flèche", "Effacer la dernière"], ["ui_clear", "Bouton tout effacer", "Tout effacer"], ["ui_run", "Bouton lancer", "Go"], ["ui_prog", "Étiquette programme", "Le programme"], ["ui_pick", "Étiquette des flèches à choisir", "Quelle flèche manque ?"]], "ui": true}, {"g": "Écran · l'histoire", "items": [["ui_i_h", "Titre", "L'HISTOIRE DU PROFESSEUR"], ["ui_tag", "Écran-titre : petite ligne", "ARCADE · KODEQUEST 1 · CE1"], ["ui_title", "Écran-titre : titre", "Le robot\nreporter"], ["ui_watch", "Bouton lancer l'histoire", "Regarder l'histoire"], ["ui_pause", "Bouton pause", "Pause"], ["ui_resume", "Bouton reprendre", "Reprendre"], ["ui_replay", "Bouton revoir", "Revoir"], ["ui_helpprof", "Bouton de fin d'histoire", "Aider le Professeur"], ["ui_i_clic", "Bulle « clic »", "CLIC !"]], "ui": true}, {"g": "Écran · les devinettes", "items": [["ui_q_h1", "Titre devinette 1", "LA DEVINETTE (1/4)"], ["ui_q_h2", "Titre devinette 2", "LES MATHS (2/4)"], ["ui_q1a", "Devinette 1 · réponse A", "Tout droit"], ["ui_q1b", "Devinette 1 · réponse B", "Sous le rocher"], ["ui_q1c", "Devinette 1 · réponse C", "En montant"], ["ui_q2a", "Devinette 2 · réponse A", "23"], ["ui_q2b", "Devinette 2 · réponse B", "40"], ["ui_algo_h", "Titre mot du jour", "LE MOT DU JOUR"], ["ui_algo_w", "Le mot", "SÉQUENCE"], ["ui_algo_d", "Définition (les ** mettent en couleur)", "Une **séquence**, c'est une suite d'**instructions** dans le **bon ordre** : d'abord la photo, ensuite le journal !"], ["ui_algo_btn", "Bouton de fin", "Commencer le reportage"], ["ui_q_h3", "Titre devinette 3", "L'ANGLAIS (3/4)"], ["ui_q_h4", "Titre devinette 4", "LA CULTURE (4/4)"], ["ui_q3a", "Devinette 3 · réponse A", "J'ai 7 ans"], ["ui_q3b", "Devinette 3 · réponse B", "Il est 7 heures"], ["ui_q3c", "Devinette 3 · réponse C", "Ça coûte 7 euros"], ["ui_q4a", "Devinette 4 · réponse A", "Vert, blanc, rouge"], ["ui_q4b", "Devinette 4 · réponse B", "Bleu, blanc, rouge"], ["ui_q4c", "Devinette 4 · réponse C", "Noir, jaune, rouge"], ["ui_q2c", "Devinette 2 · réponse C", "50"]], "ui": true}, {"g": "Écran · la fusée", "items": [["ui_hub_h", "Titre", "L'ALBUM PHOTO"], ["ui_hub_note", "Note", "Chaque défi réussi rapporte une photo."], ["ui_lv1", "Pièce 1", "La mairie"], ["ui_lv2", "Pièce 2", "L'école"], ["ui_lv3", "Pièce 3", "La boulangerie"], ["ui_d1_t", "Défi 1 · titre", "Défi 1 · La mairie"], ["ui_d1_s", "Défi 1 · sous-titre", "Une photo, puis le journal"], ["ui_d2_t", "Défi 2 · titre", "Défi 2 · L'école"], ["ui_d2_s", "Défi 2 · sous-titre", "Deux photos et un rocher"], ["ui_d3_t", "Défi 3 · titre", "Défi 3 · La boulangerie"], ["ui_d3_s", "Défi 3 · sous-titre", "La flèche oubliée"], ["ui_play", "Bouton jouer", "Start"], ["ui_replay2", "Bouton rejouer", "Start"], ["ui_locked", "Défi pas encore disponible", "Bientôt"], ["ui_done_btn", "Bouton après les 3 défis", "Le grand reportage"], ["ui_d1_h", "Titre écran défi 1", "DÉFI 1 · LA MAIRIE"], ["ui_d2_h", "Titre écran défi 2", "DÉFI 2 · L'ÉCOLE"], ["ui_d3_h", "Titre écran défi 3", "DÉFI 3 · LA BOULANGERIE"], ["ui_s4_h", "Titre défi final", "LE GRAND REPORTAGE"]], "ui": true}, {"g": "Écran · bilan", "items": [["ui_b_h", "Titre", "BRAVO !"], ["ui_b_title", "Titre du tableau", "RÉCAPITULATIF"], ["ui_b_q1", "Ligne devinette 1", "Devinette : le bon chemin"], ["ui_b_q2", "Ligne devinette 2", "Maths : 20 + 30"], ["ui_b_d1", "Ligne défi 1", "Défi 1 : la mairie"], ["ui_b_d2", "Ligne défi 2", "Défi 2 : l'école"], ["ui_b_d3", "Ligne défi 3", "Défi 3 : la boulangerie"], ["ui_b_trip", "Ligne défi final", "Le grand reportage"], ["ui_b_total", "Ligne total", "Total"], ["ui_b_bugs", "Ligne bugs", "Bugs trouvés et corrigés"], ["ui_b_tries", "Ligne essais", "Essais pour le défi final"], ["ui_b_dur", "Ligne durée", "Durée"], ["ui_b_note", "Note", "Ces KodXP restent sur cette tablette jusqu'à ce que la KodeQuest soit réinitialisée (menu intervenant)."], ["ui_b_q3", "Ligne devinette 3", "Anglais : Hello, I'm 7!"], ["ui_b_q4", "Ligne devinette 4", "Culture : le drapeau"]], "ui": true}];
+const TEXT_EN = {"s1_a": "Hello, Kompanions! I'm Professor Pile Poil. My rocket has landed next to a pretty village in France.", "s1_b": "Look at that big building with a blue, white and red flag: it's the town hall. That's where the mayor of the village works.", "s2_a": "I have an idea! I'm going to be a reporter, and write an article for the newspaper of the planet of the Scientists.", "s2_b": "I need three photos: the town hall, the school and the bakery. Click, click, click!", "s3_a": "But careful: to go and take a photo, then bring it to the newspaper, you have to do things in the right order. It's a sequence!", "s3_b": "Kompanion, help me program my reporter trips!", "q1_q": "I want to get to the photo. Which program is the right one?", "q1_oa": "Straight ahead?", "q1_ob": "Going under the rock?", "q1_oc": "Going up, then straight ahead?", "q1_ha": "Ouch! Straight ahead, I walk onto the rock. Try again.", "q1_hc": "I stop too early, and not in the right place! Try again.", "q1_good": "Well done! We go under the rock, then back up to the photo.", "q2_q": "This morning I took twenty photos. This afternoon, thirty photos. How many photos altogether?", "q2_oa": "Twenty-three?", "q2_ob": "Forty?", "q2_oc": "Fifty?", "q2_ha": "Careful: twenty is two tens, and thirty is three tens. Count the tens!", "q2_hb": "Almost! Two tens plus three tens, how many tens is that?", "q2_good": "Right! Two tens plus three tens makes five tens: fifty photos!", "q3_q": "An English child says to me: \"Hello, I'm seven!\". What does he mean?", "q3_oa": "Hello, I'm seven years old?", "q3_ob": "It's seven o'clock?", "q3_oc": "It costs seven euros?", "q3_hb": "No! For the time, you'd say: \"It's seven o'clock\". Try again.", "q3_hc": "No! He isn't talking about money. \"I'm seven\" is about him. Try again.", "q3_good": "Yes! \"Hello, I'm seven\" means: hello, I'm seven years old!", "q4_q": "On the town hall, there is the flag of France. Which one is it?", "q4_oa": "Green, white, red?", "q4_ob": "Blue, white, red?", "q4_oc": "Black, yellow, red?", "q4_ha": "That one is the flag of Italy! Try again.", "q4_hc": "That one is the flag of Belgium! Try again.", "q4_good": "Well done! The French flag is blue, white and red.", "def_1": "A sequence is a list of instructions, in the right order.", "def_2": "If you change the order, the robot doesn't do the same thing: first the photo, then the newspaper!", "def_3": "Say it with me: a sequence is instructions in the right order!", "def_4": "Come on, off we go for my first report!", "hub_0": "Press the green button to play challenge number one!", "hub_1": "Well done! Press the green button to play challenge number two!", "hub_2": "Well done! Press the green button to play the last challenge!", "hub_done": "My album is full! Press the button for the big report.", "ok_1": "Click! Here's the photo of the town hall!", "ok_2": "Click! Here's the photo of the school!", "ok_3": "Click! Here's the photo of the bakery!", "p_next": "Another one! Go and take the photo, then bring it to the newspaper.", "p_win": "Spot on! Photo taken, and article delivered!", "p_rock": "Ouch! I can't walk on the rock. Change your arrows to go around it!", "p_out": "Oops! I've left the village. Change your arrows and try again!", "p_miss": "Oops! I didn't reach the newspaper. Look where I am and change your arrows!", "p_forgot": "I'm at the newspaper, but I forgot to take the photo on the way! The order matters!", "m_next": "Another one! Which arrow is missing this time?", "m_win": "Spot on! You found the missing arrow!", "m_miss": "That's not the right arrow: I didn't get to the right place. Try another arrow!", "d1_intro": "Challenge number one! First, I take the photo. Then, I bring it to the newspaper.", "d1_rule": "Write my whole path with the arrows, going through the photo. Then press the green button!", "d1_end": "Well done! You wrote sequences in the right order!", "d2_intro": "Challenge number two! This time, there are two photos to take before going to the newspaper.", "d2_rule": "Go through both photos, avoid the rock, and finish at the newspaper!", "d2_end": "Great! Your programs are getting longer and longer!", "d3_intro": "Last challenge! I wrote my programs, but I forgot an arrow.", "d3_rule": "Find the missing arrow, so I go through the photo and reach the newspaper!", "d3_end": "Well done! You fixed all the bugs!", "t_1": "For my big report, I need the three photos of the village, then I go back to my rocket.", "t_code": "Write the whole path: the three photos, then the rocket. Watch out for the rocks! Then press the green button.", "t_rock": "Ouch! A rock! I can't walk on it. Change your program!", "t_out": "Oops! I've left the village. Change your program!", "t_miss": "I didn't reach the rocket. Look where I am and change your program!", "t_forgot": "I'm at the rocket, but a photo is missing! Go through all three.", "t_win": "Spot on! All three photos are in my album!", "t_final": "My article is ready: \"The village of the Earthlings\". Thank you, reporter Kompanion!", "end_p": "Well done, Kompanion! You can write sequences in the right order!", "ui_pts": "KodXP", "ui_next": "Next", "ui_mission": "MISSION COMPLETE!", "ui_continue": "Continue", "ui_cahier": "My KodeBook", "ui_undo": "Delete the last one", "ui_clear": "Delete all", "ui_run": "Go", "ui_prog": "The program", "ui_pick": "Which arrow is missing?", "ui_i_h": "THE PROFESSOR'S STORY", "ui_tag": "ARCADE · KODEQUEST 1 · CE1", "ui_title": "The robot\nreporter", "ui_watch": "Watch the story", "ui_pause": "Pause", "ui_resume": "Resume", "ui_replay": "Watch again", "ui_helpprof": "Help the Professor", "ui_i_clic": "CLICK!", "ui_q_h1": "THE RIDDLE (1/4)", "ui_q_h2": "MATHS (2/4)", "ui_q1a": "Straight ahead", "ui_q1b": "Under the rock", "ui_q1c": "Going up", "ui_q2a": "23", "ui_q2b": "40", "ui_algo_h": "WORD OF THE DAY", "ui_algo_w": "SEQUENCE", "ui_algo_d": "A **sequence** is a list of **instructions** in the **right order**: first the photo, then the newspaper!", "ui_algo_btn": "Start the report", "ui_q_h3": "ENGLISH (3/4)", "ui_q_h4": "CULTURE (4/4)", "ui_q3a": "I'm 7 years old", "ui_q3b": "It's 7 o'clock", "ui_q3c": "It costs 7 euros", "ui_q4a": "Green, white, red", "ui_q4b": "Blue, white, red", "ui_q4c": "Black, yellow, red", "ui_q2c": "50", "ui_hub_h": "THE PHOTO ALBUM", "ui_hub_note": "Each challenge you win gives you a photo.", "ui_lv1": "Town hall", "ui_lv2": "School", "ui_lv3": "Bakery", "ui_d1_t": "Challenge 1 · The town hall", "ui_d1_s": "One photo, then the newspaper", "ui_d2_t": "Challenge 2 · The school", "ui_d2_s": "Two photos and a rock", "ui_d3_t": "Challenge 3 · The bakery", "ui_d3_s": "The forgotten arrow", "ui_play": "Start", "ui_replay2": "Start", "ui_locked": "Soon", "ui_done_btn": "The big report", "ui_d1_h": "CHALLENGE 1 · THE TOWN HALL", "ui_d2_h": "CHALLENGE 2 · THE SCHOOL", "ui_d3_h": "CHALLENGE 3 · THE BAKERY", "ui_s4_h": "THE BIG REPORT", "ui_b_h": "WELL DONE!", "ui_b_title": "SUMMARY", "ui_b_q1": "Riddle: the right path", "ui_b_q2": "Maths: 20 + 30", "ui_b_d1": "Challenge 1: the town hall", "ui_b_d2": "Challenge 2: the school", "ui_b_d3": "Challenge 3: the bakery", "ui_b_trip": "The big report", "ui_b_total": "Total", "ui_b_bugs": "Bugs found and fixed", "ui_b_tries": "Tries for the final challenge", "ui_b_dur": "Time", "ui_b_note": "These KodXP stay on this tablet until the KodeQuest is reset (helper menu).", "ui_b_q3": "English: Hello, I'm 7!", "ui_b_q4": "Culture: the flag"};
+const TEXT_FR = {}; TEXT_GROUPS.forEach(g => g.items.forEach(([k,,v]) => TEXT_FR[k] = v));
+const TEXT_DEFAULTS = LANG === 'en' ? Object.assign({}, TEXT_FR, TEXT_EN) : TEXT_FR;
+let TX_PUB = {}, TX_LOCAL = {};
+try { TX_PUB = JSON.parse(document.getElementById(LANG === 'en' ? 'texts-en' : 'texts').textContent || '{}') || {}; } catch(e) {}
+try { TX_LOCAL = JSON.parse(localStorage.getItem('arcade-ce1-seance1-textes' + (LANG === 'en' ? '-en' : '')) || '{}') || {}; } catch(e) {}
+function T(k){ return (k in TX_LOCAL ? TX_LOCAL[k] : k in TX_PUB ? TX_PUB[k] : TEXT_DEFAULTS[k]) ?? ''; }
+/* Texte écrit dans la bulle : version courte (ui_w_…) si elle existe, sinon la phrase dite */
+const W = k => T('ui_w_' + k) || T(k);
+const rich = (s, tag='b') => esc(s).replace(/\*\*(.+?)\*\*/g, `<${tag}>$1</${tag}>`).replace(/\n/g, '<br>');
+const plain = s => String(s||'').replace(/\*\*/g, '');
+
+
+const CFG_NDEFIS = 3;
+/* ================= MOTEUR COMMUN DES NOUVELLES KODEQUESTS ================= */
+const SCREENS = {};
+const SYM = {
+  pause: '<svg class="sym" viewBox="0 0 10 12" aria-hidden="true"><rect x="1" y="0" width="3" height="12"/><rect x="6" y="0" width="3" height="12"/></svg>',
+  play: '<svg class="sym" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 0l9 6-9 6z"/></svg>',
+  replay: '<svg class="sym" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2a5 5 0 1 0 5 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 0v5h5z"/></svg>'
+};
+const pzHtml = isPaused => UE(isPaused ? 'ui_resume' : 'ui_pause') + (isPaused ? SYM.play : SYM.pause);
+const STOP = Symbol('stop');
+let paused = false;
+async function wait(ms, my){ let t = 0; while (t < ms){ await sleep(100); if (my !== epoch) throw STOP; if (!paused) t += 100; } }
+
+/* ---------- Icônes ---------- */
+const PIX = {
+  antenna: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2v5M14 2v5M4 3v3M12 3v3" stroke="#7ff7ff" stroke-width="1.5"/><rect x="7" y="5" width="2" height="8" fill="#cfc6ff" stroke="#120a2e" stroke-width="1"/><rect x="6" y="1" width="4" height="4" fill="#ff5a4a" stroke="#120a2e" stroke-width="1"/><rect x="4" y="13" width="8" height="2" fill="#8a8aa8" stroke="#120a2e" stroke-width="1"/></svg>`,
+  station: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="3" width="8" height="12" fill="#5fd35a" stroke="#120a2e" stroke-width="1.5"/><rect x="5" y="5" width="4" height="3" fill="#fff4b8" stroke="#120a2e" stroke-width="1"/><path d="M11 6h2v6h1" stroke="#120a2e" stroke-width="1.5" fill="none"/><text x="7" y="13.5" font-size="4" font-family="monospace" text-anchor="middle" fill="#120a2e">+5</text></svg>`,
+  gear: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#120a2e" d="M6 1h4v2h2v2h2v4h-2v2h-2v2h-4v-2h-2v-2h-2v-4h2v-2h2z"/><path fill="#ffd23f" d="M7 2h2v2h2v2h2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h2v-2h2z"/><rect x="7" y="6" width="2" height="2" fill="#120a2e"/></svg>`,
+  laser: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="5" width="6" height="6" fill="#8a8aa8" stroke="#120a2e" stroke-width="1"/><rect x="7" y="7" width="8" height="2" fill="#ff5a4a"/><rect x="8" y="7.5" width="7" height="1" fill="#fff4b8"/></svg>`,
+  star: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd23f" d="M7 1h2v4h4v2h-2v2h1v5h-2v-2h-4v2h-2v-5h1v-2h-2v-2h4z"/></svg>`,
+  rock: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#120a2e" d="M5 3h6v1h2v2h1v6h-1v1h-1v1h-8v-1h-1v-1h-1v-5h1v-2h1v-1h1z"/><path fill="#8a8aa8" d="M5 4h6v1h2v2h1v4h-1v1h-1v1h-8v-1h-1v-4h1v-2h1v-1h1z"/><path fill="#b8b0d8" d="M5 5h3v1h-2v2h-1z"/><path fill="#5a5470" d="M8 10h4v1h-1v1h-4v-1h1z"/></svg>`,
+  pile: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="1" width="4" height="2" fill="#8a8aa8" stroke="#120a2e" stroke-width="1"/><rect x="4" y="3" width="8" height="12" fill="#5fd35a" stroke="#120a2e" stroke-width="1.5"/><rect x="4.8" y="3.8" width="6.4" height="4" fill="#ffd23f"/><path d="M8 9v4M6 11h4" stroke="#120a2e" stroke-width="1.5"/></svg>`,
+  aileron: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#120a2e" d="M4 1h3v1h1v2h1v2h1v2h1v2h1v2h1v3h-9z"/><path fill="#ff5a4a" d="M5 2h2v2h1v2h1v2h1v2h1v2h1v2h-7z"/><path fill="#ff9a8c" d="M5 3h1v10h-1z"/></svg>`,
+  photo: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="2" width="4" height="2" fill="#4a4470" stroke="#120a2e" stroke-width="1"/><rect x="1" y="4" width="14" height="10" fill="#4a4470" stroke="#120a2e" stroke-width="1"/><rect x="5" y="6" width="6" height="6" fill="#7ff7ff" stroke="#120a2e" stroke-width="1"/><rect x="7" y="8" width="2" height="2" fill="#120a2e"/><rect x="12" y="5" width="2" height="2" fill="#ffd23f"/></svg>`,
+  journal: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#ffffff" stroke="#120a2e" stroke-width="1"/><rect x="4" y="4" width="8" height="2" fill="#120a2e"/><rect x="4" y="7" width="3" height="4" fill="#ff5a4a"/><rect x="8" y="7" width="4" height="1" fill="#8a8aa8"/><rect x="8" y="9" width="4" height="1" fill="#8a8aa8"/><rect x="4" y="12" width="8" height="1" fill="#8a8aa8"/></svg>`,
+  boussole: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="10" height="14" fill="#ffd23f" stroke="#120a2e" stroke-width="1"/><rect x="1" y="3" width="14" height="10" fill="#ffd23f" stroke="#120a2e" stroke-width="1"/><rect x="3" y="3" width="10" height="10" fill="#ffffff"/><rect x="7" y="3" width="2" height="5" fill="#ff5a4a"/><rect x="7" y="8" width="2" height="5" fill="#4a4470"/></svg>`,
+  phare: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="4" height="3" fill="#ffd23f" stroke="#120a2e" stroke-width="1"/><rect x="5" y="3" width="6" height="11" fill="#ffffff" stroke="#120a2e" stroke-width="1"/><rect x="5" y="5" width="6" height="2" fill="#ff5a4a"/><rect x="5" y="9" width="6" height="2" fill="#ff5a4a"/><rect x="2" y="14" width="12" height="2" fill="#120a2e"/></svg>`,
+  lettre: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="4" width="14" height="9" fill="#ffffff" stroke="#120a2e" stroke-width="1"/><path d="M1 4 L8 9 L15 4" fill="none" stroke="#120a2e" stroke-width="1"/><rect x="11" y="5" width="3" height="3" fill="#ff5a4a"/></svg>`,
+  poste: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="10" height="10" fill="#ffd23f" stroke="#120a2e" stroke-width="1"/><rect x="5" y="4" width="6" height="2" fill="#120a2e"/><rect x="5" y="8" width="6" height="1" fill="#1f4fbf"/><rect x="7" y="12" width="2" height="4" fill="#4a4470"/></svg>`,
+  maison: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 8 L8 1 L15 8 Z" fill="#ff5a4a" stroke="#120a2e" stroke-width="1"/><rect x="3" y="8" width="10" height="7" fill="#fff4d6" stroke="#120a2e" stroke-width="1"/><rect x="7" y="11" width="2" height="4" fill="#4a4470"/><rect x="4" y="9" width="2" height="2" fill="#7ff7ff"/><rect x="10" y="9" width="2" height="2" fill="#7ff7ff"/></svg>`,
+  mairie: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="1" height="5" fill="#120a2e"/><rect x="9" y="0" width="2" height="3" fill="#1f4fbf"/><rect x="11" y="0" width="2" height="3" fill="#ffffff"/><rect x="13" y="0" width="2" height="3" fill="#ff5a4a"/><rect x="2" y="5" width="12" height="2" fill="#8a8aa8" stroke="#120a2e" stroke-width="1"/><rect x="2" y="7" width="12" height="8" fill="#fff4d6" stroke="#120a2e" stroke-width="1"/><rect x="4" y="9" width="2" height="3" fill="#7ff7ff"/><rect x="10" y="9" width="2" height="3" fill="#7ff7ff"/><rect x="7" y="10" width="2" height="5" fill="#4a4470"/></svg>`
+};
+const pixImg = (k, w='80%') => `<span style="display:block;width:${w}">${PIX[k]}</span>`;
+const astImg = (w='86%') => `<img class="ast" src="${A.asteroides}" alt="Astéroïde" style="width:${w}">`;
+const miniArrow = d => `<span class="card mini">${arrowSvg(d)}</span>`;
+const arrowsRow = (list, size=22) => `<span style="display:flex;gap:2px;flex-wrap:wrap;justify-content:center;max-width:170px">${list.map(d => `<span class="card" style="width:${size}px;height:${size}px">${arrowSvg(d)}</span>`).join('')}</span>`;
+
+/* exécution d'un programme de flèches sur un plateau (boucles déroulées) */
+function flat2D(prog){ const out = []; (function w(ns, pid){ for (const n of ns){ if (n.t === 'mv') out.push({d:n.d, id:n.id, pid}); else if (n.t === 'rep') for (let k = 0; k < n.n; k++) w(n.body, pid || n.id); } })(prog, null); return out; }
+async function run2D(prog, o){
+  const steps = flat2D(prog); let [x, y] = o.start, fuel = o.fuel ?? null; const my = epoch; const used = new Set();
+  const stations = o.stations || (o.station ? [o.station] : []);
+  for (let i = 0; i < steps.length; i++){
+    if (my !== epoch) return {abort:true};
+    const s = steps[i]; o.onStep && o.onStep(s, i);
+    const nx = x + DIRS[s.d][0], ny = y + DIRS[s.d][1];
+    if (nx < 0 || ny < 0 || nx >= o.W || ny >= o.H){ await sleep(200); return {ok:false, fail:'out', x, y, i}; }
+    if (o.blocked && o.blocked(nx, ny)){ await sleep(200); return {ok:false, fail:'ast', x, y, nx, ny, i}; }
+    if (fuel !== null && fuel <= 0){ await sleep(200); return {ok:false, fail:'panne', x, y, i}; }
+    x = nx; y = ny; o.sprite.place(x, y, o.noRotate ? undefined : s.d); beep(500 + i*25, 60);
+    o.onMove && o.onMove(x, y);
+    if (fuel !== null){
+      fuel--;
+      const st = stations.findIndex(p => p[0] === x && p[1] === y);
+      if (st >= 0 && !used.has(st)){ used.add(st); fuel += 5; beep(1200, 120, 'sine'); o.onStation && o.onStation(st); }
+      o.onFuel && o.onFuel(fuel);
+    }
+    await sleep(o.ms ?? 380);
+  }
+  return {ok:true, x, y, fuel, n:steps.length};
+}
+/* petit plateau dessiné (pour les images des devinettes) */
+function miniBoard(W, H, o={}){
+  const path = new Set(); let [x, y] = o.start || [0,0]; (o.path || []).forEach(d => { x += DIRS[d][0]; y += DIRS[d][1]; path.add(x+','+y); });
+  const has = (list, cx, cy) => (list || []).some(p => p[0]===cx && p[1]===cy);
+  let s = `<span class="miniboard" style="grid-template-columns:repeat(${W},1fr)">`;
+  for (let cy = 0; cy < H; cy++) for (let cx = 0; cx < W; cx++){
+    let inner = '';
+    if (o.start && o.start[0]===cx && o.start[1]===cy) inner = `<img src="${o.who || A.tete}" alt="">`;
+    else if (o.goal && o.goal[0]===cx && o.goal[1]===cy) inner = o.goalPix ? PIX[o.goalPix] : `<img src="${o.goalImg || A.fusee}" alt="">`;
+    else if (has(o.rocks, cx, cy)) inner = PIX.rock;
+    else if (has(o.items, cx, cy)) inner = PIX[o.item || 'pile'];
+    s += `<i class="${path.has(cx+','+cy) ? 'p' : ''} ${o.grass ? 'g' : ''}">${inner}</i>`;
+  }
+  return s + '</span>';
+}
+
+/* ---------- Mise en page : bulle en haut, deux colonnes dessous ---------- */
+function layout(title){
+  const wrap = h(`<section class="stack"><h2>${title}</h2><div class="dtop"></div><div class="grid2"></div></section>`);
+  const left = h(`<div class="stack"></div>`), right = h(`<div class="stack"></div>`);
+  $('.grid2', wrap).append(left, right); screen.appendChild(wrap);
+  queueMicrotask(() => { const d = right.querySelector(':scope > .dialog'); if (d) $('.dtop', wrap).appendChild(d); });
+  return {left, right, lay:wrap};
+}
+function qcm({title, question, options, correct, hints, good, onDone, auto, before}){
+  const wrap = h(`<section class="stack"><h2>${title}</h2></section>`);
+  const dlg = dialog([question], null, {hideLast:true});
+  const box = optionsBox(dlg, {options, correct, hints, onRight: first => { dlg.setLines([good], () => onDone(first), auto != null ? {hideLast:true, auto} : {}); }});
+  wrap.append(dlg); if (before) wrap.append(before); wrap.append(box);
+  return wrap;
+}
+/* enchaîne les devinettes de CFG.quiz, puis appelle then() */
+function runQuiz(list, then){
+  const step = k => {
+    if (k >= list.length){ then(); return; }
+    const q = list[k];
+    epoch++; stopVoice(); screen.innerHTML = '';
+    screen.appendChild(qcm({
+      title:UE(q.title), question:q.q, correct:q.correct, hints:q.hints, good:q.good, auto:q.auto, before:q.before ? (b => typeof b === 'string' ? h(b) : b)(q.before()) : null,
+      options:q.opts.map(o => ({id:o.id, text:UP(o.text || o.id), pic:typeof o.pic === 'function' ? o.pic() : o.pic})),
+      onDone: first => { S.res[q.key] = first ? 'premier coup' : 'avec un indice'; award(q.key, first ? 2 : 1); step(k+1); }
+    }));
+  };
+  step(0);
+}
+/* score d'un défi selon le nombre d'erreurs */
+const scoreFrom = (full, err) => err === 0 ? full : err <= 2 ? full - 1 : Math.max(1, full - 2);
+
+/* ---------- Le dessin animé (scènes décrites dans CFG.intro) ---------- */
+SCREENS.intro = () => {
+  const sec = h(`<section class="stack scene-wrap">
+    <div class="scene-bar"><h2>${UE('ui_i_h')}</h2>
+    <div class="row ctrl">
+      <button class="btn ghost mini pz" hidden>${pzHtml(false)}</button>
+      <button class="btn ghost mini rw" hidden>${UE('ui_replay')}${SYM.replay}</button>
+    </div></div>
+    <div class="stage" aria-label="Dessin animé"><div class="layers"></div></div>
+    <div class="row endrow" hidden><span class="btnwrap"><button class="btn go nx">${UE('ui_helpprof')} ▶</button></span></div>
+  </section>`);
+  screen.appendChild(sec);
+  const L = $('.layers', sec), pz = $('.pz', sec), rw = $('.rw', sec), endrow = $('.endrow', sec);
+  $('.nx', sec).onclick = () => go('step2');
+  const put = html => { const e = h(html); L.appendChild(e); return e; };
+  const clear = cls => { L.innerHTML = ''; L.className = 'layers ' + (cls || ''); };
+  let sub = null;
+  async function talk(id, my){
+    if (CFG.intro.subtitles){ if (sub) sub.remove(); sub = put(`<div class="sub prof"><img class="subhead" src="${A.tete}" alt=""><div class="subtxt">${U(id)}</div></div>`); }
+    await voice(id); if (my !== epoch) throw STOP; await wait(250, my);
+  }
+  const ctx = {put, clear, talk, wait, L,
+    ground: (c1, c2) => `<div class="ground" style="background:${c1};box-shadow:inset 0 14px 0 ${c2},0 0 0 6px #120a2e"></div>`};
+  const scenes = CFG.intro.scenes(ctx);
+  let hintT = null;
+  const clearHint = () => { clearTimeout(hintT); sec.querySelectorAll('.hand').forEach(e => e.remove()); };
+  const hintHand = () => { clearHint(); const my = epoch; hintT = setTimeout(() => { if (my !== epoch || endrow.hidden) return; $('.btnwrap', endrow).insertAdjacentHTML('beforeend', `<span class="hand" aria-hidden="true">${ICON.hand}</span>`); }, 3000); };
+  async function play(from){
+    clearHint(); epoch++; const my = epoch; paused = false; stopVoice();
+    pz.hidden = false; rw.hidden = false; endrow.hidden = true; pz.innerHTML = pzHtml(false);
+    try {
+      for (let i = from; i < scenes.length; i++){ sub = null; await scenes[i](my); }
+      pz.hidden = true; endrow.hidden = false; CFG.intro.final(ctx); $('.nx', sec).focus(); hintHand();
+    } catch(e) { if (e !== STOP) throw e; }
+  }
+  pz.onclick = () => { paused = !paused; pz.innerHTML = pzHtml(paused); try { if (paused) pauseVoice(); else resumeVoice(); } catch(e) {} };
+  rw.onclick = () => play(0);
+  clear('saturn');
+  put(`<div class="titlecard"><div class="tiny" style="color:var(--cyan)">${UE('ui_tag')}</div><div class="tt">${U('ui_title')}</div>
+    <button class="btn go playbtn">${UE('ui_watch')} ▶</button></div>`);
+  put(`<img class="actor bob" src="${A.profPixel}" alt="Le Professeur Pile Poil" style="left:8%;top:22%;width:14%">`);
+  $('.playbtn', sec).onclick = () => play(0);
+};
+
+/* ---------- Écran des défis (CFG.hub) ---------- */
+const DEFIS = Array.from({length: CFG_NDEFIS}, (_,i) => ({id:'defi'+(i+1), n:i+1}));
+SCREENS.hub = () => {
+  const n = DEFIS.length, done = S.repaired.filter(Boolean).length;
+  const left = h(`<div class="panel stack"><h2>${UE('ui_hub_h')}</h2>${CFG.hub.svg(done)}<div class="small" style="text-align:center">${UE('ui_hub_note')}</div></div>`);
+  const right = h(`<div class="stack"></div>`);
+  if (CFG.hub.voyage) right.appendChild(h(`<div class="voyage"><div class="line"></div>${CFG.hub.voyage.map(([k,l],i) => `<div class="pl ${i===CFG.hub.here?'here':''}"><img src="${A[k]}" alt=""><span>${UE(l)}</span></div>`).join('')}</div>`));
+  const all = done >= n;
+  right.appendChild(dialog([all ? 'hub_done' : 'hub_' + done], all ? () => go('final') : null, all ? {last:UP('ui_done_btn'), stay:true} : {hideLast:true}));
+  const list = h(`<div class="defis"></div>`);
+  DEFIS.forEach((d,i) => {
+    const st = S.repaired[i] ? 'done' : (i === done ? 'open' : 'lock');
+    const it = h(`<div class="defi ${st}"><div class="num">${d.n}</div>
+      <div><h3>${UE('ui_d' + d.n + '_t')}</h3><p>${UE('ui_d' + d.n + '_s')}</p></div>
+      ${st === 'lock' ? `<span class="small">${UE('ui_locked')}</span>` : `<span class="btnwrap"><button class="btn startbtn ${st==='open'?'go':'ghost'}">${UE(st==='done' ? 'ui_replay2' : 'ui_play')} ▶</button>${st==='open' ? `<span class="hand" aria-hidden="true">${ICON.hand}</span>` : ''}</span>`}</div>`);
+    const b = $('button', it); if (b) b.onclick = () => go(d.id);
+    list.appendChild(it);
+  });
+  right.appendChild(list);
+  const lay = h(`<section class="grid2" style="grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)"></section>`);
+  lay.append(left, right); screen.appendChild(lay);
+};
+function missionDone(idx){
+  S.repaired[idx] = true; save(); jingle(); confetti();
+  const n = S.repaired.filter(Boolean).length;
+  const ov = h(`<div class="overlay"><div class="panel stack" role="dialog" aria-label="Mission réussie">
+    <div class="go-banner" style="font-size:clamp(20px,4vw,34px)">${UE('ui_mission')}</div>
+    <div class="grid2" style="grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);align-items:center">${CFG.hub.svg(n)}<div class="stack"></div></div></div></div>`);
+  ov.querySelector('.grid2 .stack').appendChild(dialog(['ok_' + (idx+1)], () => { ov.remove(); go('hub'); }, {last:UP('ui_continue'), stay:true}));
+  document.body.appendChild(ov);
+}
+/* le dessin d'un objet en N pièces (radar, ordinateur, fusée…) : pièces vertes une fois réparées */
+function partsSvg(done, parts, draw){
+  const C = i => i < done ? '#5fd35a' : i === done ? '#ffd23f' : '#4a4470';
+  const Y = parts.map((_, i) => 30 + i * Math.min(56, 190 / Math.max(1, parts.length - 1)));
+  const tick = (i, y) => i < done
+    ? `<rect x="168" y="${y-9}" width="18" height="18" fill="#5fd35a" stroke="#120a2e" stroke-width="2"/><path d="M171 ${y} l3 4 l8 -9" stroke="#120a2e" stroke-width="2.5" fill="none"/>`
+    : `<rect x="168" y="${y-9}" width="18" height="18" fill="${i === done ? '#ffd23f' : '#3a2f80'}" stroke="#120a2e" stroke-width="2"/>`;
+  return `<svg class="radar-svg" viewBox="0 0 280 240" shape-rendering="crispEdges" role="img" aria-label="${esc(UP('ui_hub_h'))}">
+    ${draw(C, done)}
+    ${parts.map((l,i) => `${tick(i, Y[i])}<text x="192" y="${Y[i]+3}" font-family="Press Start 2P, monospace" font-size="7" fill="${i === done ? '#ffd23f' : '#ffffff'}">${esc(UP(l))}</text>`).join('')}
+  </svg>`;
+}
+
+/* ---------- Bilan (lignes décrites dans CFG.bilan) ---------- */
+SCREENS.bilan = () => {
+  const r = S.res, P = S.pts || {}, tot = total(), mins = Math.max(1, Math.round((Date.now() - S.t0)/60000));
+  const sum = keys => keys.some(x => x in P) ? keys.reduce((a,x) => a + (P[x] || 0), 0) : '–';
+  const el = h(`<section class="grid2">
+    <div class="defcard stack endcard" style="gap:16px;align-items:center">
+      <div class="word">${UE('ui_b_h')}</div>
+      <div class="bigscore"><b>${tot}</b><small>/ ${PTS_MAX} KodXP</small></div>
+    </div>
+    <div class="panel stack"><h2>${UE('ui_b_title')}</h2>
+      <table class="bilan"><tbody>
+        ${CFG.bilan.map(([lab, keys, max]) => `<tr><td>${UE(lab)}</td><td>${sum(keys)} / ${max}</td></tr>`).join('')}
+        <tr><td><b>${UE('ui_b_total')}</b></td><td><b>${tot} / ${PTS_MAX}</b></td></tr>
+        <tr><td>${UE('ui_b_bugs')}</td><td>${r.bugs}</td></tr>
+        <tr><td>${UE('ui_b_tries')}</td><td>${r.tries || '–'}</td></tr>
+        <tr><td>${UE('ui_b_dur')}</td><td>${mins} min</td></tr>
+      </tbody></table>
+      <p class="small" style="margin:0">${UE('ui_b_note')}</p>
+    </div></section>`);
+  $('.endcard', el).appendChild(dialog(['end_p'], null, {hideLast:true}));
+  if ('trip' in P){ let deja = false; cahier(c => { deja = !!(c.seances[SEANCE_N] && c.seances[SEANCE_N].done); c.seances[SEANCE_N] = {done:true, pts:tot, max:PTS_MAX, t:Date.now()}; }); if (!deja) journal('fin', {pts:tot, max:PTS_MAX}); }
+  $('.endcard', el).appendChild(h(`<a class="btn go" href="${CAHIER_URL}">${UE('ui_cahier')} ▶</a>`));
+  screen.appendChild(el);
+};
+
+/* ================= MOTEUR CP · CE1 : chemins, obstacles, objets à ramasser ================= */
+const has = (list, x, y) => (list || []).some(p => p[0] === x && p[1] === y);
+/* plateau du parc : herbe, rochers, objets, arrivée */
+function cpBoard(P){
+  const bd = board(P.W, P.H, (c,x,y) => {
+    c.classList.add('grass');
+    if (has(P.rocks, x, y)) c.innerHTML = `<span class="rock">${PIX.rock}</span>`;
+    if (has(P.items, x, y)) c.innerHTML = `<span class="item">${PIX[CFG.item]}</span>`;
+    const gp = 'goalPix' in P ? P.goalPix : CFG.goalPix;
+    if (P.goal && P.goal[0] === x && P.goal[1] === y) c.innerHTML = gp ? `<span class="item goal">${PIX[gp]}</span>` : `<img class="goalimg" src="${A[P.goalImg || CFG.goalImg || 'fusee']}" alt="Arrivée">`;
+  });
+  bd.walker = bd.sprite(A.tete, ...P.start, 'Le Professeur'); bd.walker.classList.add('walker');
+  bd.reset = () => { bd.walker.place(...P.start); bd.walker.classList.remove('bump','land'); bd.querySelectorAll('.cell.got').forEach(c => c.classList.remove('got')); };
+  return bd;
+}
+function itemCounter(n){
+  const e = h(`<span class="counter"><span class="ic">${PIX[CFG.item]}</span><span class="bx">${'<i></i>'.repeat(n)}</span></span>`);
+  e.set = k => e.querySelectorAll('.bx i').forEach((b,i) => b.classList.toggle('on', i < k));
+  return e;
+}
+/* exécute une suite de flèches sur le plateau : rochers interdits, objets ramassés en passant */
+async function walk(bd, P, prog, onStep){
+  const got = new Set();
+  const r = await run2D(prog.map(d => ({t:'mv', d})), {W:P.W, H:P.H, start:P.start, sprite:bd.walker, noRotate:true, ms:420,
+    blocked:(x,y) => has(P.rocks, x, y),
+    onStep:(s,i) => onStep && onStep(i),
+    onMove:(x,y) => { if (has(P.items, x, y) && !got.has(x+','+y)){ got.add(x+','+y); bd.cell(x,y).classList.add('got'); [880,1175,1568].forEach((f,i) => setTimeout(() => beep(f,70), i*70)); bd.counter && bd.counter.set(got.size); } }});
+  r.got = got.size; r.need = (P.items || []).length;
+  if (!r.abort && r.ok) r.result = (r.x === P.goal[0] && r.y === P.goal[1]) ? (r.got >= r.need ? 'win' : 'forgot') : 'miss';
+  else if (!r.abort) r.result = r.fail === 'ast' ? 'rock' : 'out';
+  return r;
+}
+const FAIL_KEY = {rock:'p_rock', out:'p_out', miss:'p_miss', forgot:'p_forgot'};
+
+/* ---------- Écran « programme libre » : l'enfant écrit tout le chemin ---------- */
+function freePuzzle({P, dlg, right, onWin, onFail, failKeys}){
+  const bd = P.bd; let prog = [], locked = false, done = false;
+  const ed = h(`<div class="stack">
+    <div class="strip cons" aria-label="Mon programme"></div>
+    <div class="pad">${['U','L','D','R'].map(d => `<button class="arrow ${d.toLowerCase()}" data-d="${d}" aria-label="${NAME[d]}">${arrowSvg(d)}</button>`).join('')}</div>
+    <div class="rowbtn"><button class="btn ghost undo">${UE('ui_undo')}</button><button class="btn ghost clear">${UE('ui_clear')}</button><button class="btn go run big">${UE('ui_run')} ▶</button></div></div>`);
+  const strip = $('.strip', ed), MAXP = P.maxp || 14;
+  const draw = (cur=-1, err=-1) => { strip.innerHTML = prog.map((d,i) => `<button class="card ${i===err?'err':i===cur?'cur':''}" data-i="${i}" ${locked?'disabled':''} aria-label="Flèche ${i+1} : ${NAME[d]}, toucher pour enlever"><span class="n">${i+1}</span>${arrowSvg(d)}</button>`).join('') + Array.from({length: Math.max(0, Math.min(3, MAXP - prog.length))}, () => '<div class="card empty"></div>').join(''); };
+  const lock = v => { locked = v; ed.querySelectorAll('.pad button,.rowbtn button').forEach(b => b.disabled = v); draw(); };
+  ed.querySelectorAll('.arrow').forEach(b => b.onclick = () => { if (locked || done || prog.length >= MAXP) return; prog.push(b.dataset.d); beep(520 + prog.length*20, 60); draw(); });
+  strip.onclick = e => { const c = e.target.closest('.card[data-i]'); if (!c || locked || done) return; prog.splice(+c.dataset.i, 1); draw(); };
+  $('.undo', ed).onclick = () => { if (!locked && !done){ prog.pop(); draw(); } };
+  $('.clear', ed).onclick = () => { if (!locked && !done){ prog = []; draw(); } };
+  const my = epoch;
+  $('.run', ed).onclick = async () => {
+    if (locked || done || !prog.length) return;
+    lock(true); bd.reset(); bd.counter && bd.counter.set(0); await sleep(250);
+    const r = await walk(bd, P, prog, i => draw(i));
+    if (r.abort) return;
+    if (r.result === 'win'){ done = true; jingle(); confetti(); onWin(prog); return; }
+    onFail(r); buzz(); bd.walker.classList.add('bump'); if (r.result === 'rock' || r.result === 'out') draw(-1, r.i);
+    await dlg.say((failKeys || FAIL_KEY)[r.result]); if (my !== epoch) return;
+    await sleep(600); bd.reset(); bd.counter && bd.counter.set(0); lock(false);
+  };
+  draw(); right.appendChild(ed);
+}
+
+/* ---------- Écran « bloc manquant » : choisir la flèche qui manque ---------- */
+function missingPuzzle({P, dlg, right, onWin, onFail}){
+  const bd = P.bd; const hole = P.prog.indexOf(null); let busy = false, done = false;
+  const box = h(`<div class="stack" style="gap:12px">
+    <div class="small">${UE('ui_prog')}</div><div class="strip"></div>
+    <div class="small">${UE('ui_pick')}</div>
+    <div class="choice4">${['U','L','D','R'].map(d => `<button class="arrow" data-d="${d}" aria-label="${NAME[d]}">${arrowSvg(d)}</button>`).join('')}</div></div>`);
+  const strip = $('.strip', box);
+  const draw = (fill, cur=-1, err=-1) => { strip.innerHTML = `<div class="card start">GO</div>` + P.prog.map((d,i) => i === hole
+    ? (fill ? `<div class="card ${i===err?'err':i===cur?'cur':'ok'}"><span class="n">${i+1}</span>${arrowSvg(fill)}</div>` : `<div class="card empty missing">?</div>`)
+    : `<div class="card ${i===err?'err':i===cur?'cur':''}"><span class="n">${i+1}</span>${arrowSvg(d)}</div>`).join(''); };
+  draw(null);
+  const my = epoch;
+  box.querySelectorAll('.choice4 .arrow').forEach(b => b.onclick = async () => {
+    if (busy || done) return; busy = true; const d = b.dataset.d;
+    box.querySelectorAll('.choice4 .arrow').forEach(x => x.disabled = true);
+    draw(d); beep(700, 70); await sleep(500); bd.reset(); bd.counter && bd.counter.set(0);
+    const prog = P.prog.map(x => x === null ? d : x);
+    const r = await walk(bd, P, prog, i => draw(d, i));
+    if (r.abort) return;
+    if (r.result === 'win'){ done = true; jingle(); confetti(); onWin(); return; }
+    onFail(r); buzz(); bd.walker.classList.add('bump'); draw(d, -1, hole);
+    await dlg.say(r.result === 'miss' || r.result === 'forgot' ? 'm_miss' : FAIL_KEY[r.result]); if (my !== epoch) return;
+    await sleep(500); bd.reset(); bd.counter && bd.counter.set(0); draw(null); busy = false;
+    box.querySelectorAll('.choice4 .arrow').forEach(x => x.disabled = false);
+  });
+  right.appendChild(box);
+}
+
+/* ---------- Un défi = une suite de petits plateaux ---------- */
+function puzzleDefi(idx){
+  const D = CFG.defis[idx], n = idx + 1; let errors = 0;
+  const show = k => {
+    epoch++; stopVoice(); screen.innerHTML = '';
+    const P = Object.assign({}, D.puzzles[k]);
+    const {left, right} = layout(`${UE('ui_d' + n + '_h')} · ${k+1}/${D.puzzles.length}`);
+    P.bd = cpBoard(P); left.appendChild(P.bd);
+    if ((P.items || []).length){ P.bd.counter = itemCounter(P.items.length); left.appendChild(h(`<div class="row"></div>`)); left.lastElementChild.appendChild(P.bd.counter); }
+    const lines = k === 0 ? [['d' + n + '_intro', 'd' + n + '_rule']] : [P.say || (D.type === 'missing' ? 'm_next' : 'p_next')];
+    const dlg = dialog(lines, null, {hideLast:true}); right.appendChild(dlg);
+    const win = () => {
+      if (k < D.puzzles.length - 1) dlg.setLines([D.type === 'missing' ? 'm_win' : 'p_win'], () => show(k+1), {});
+      else { award('d' + n, scoreFrom(D.pts, errors)); S.res['d' + n] = errors ? `${errors} erreur(s) corrigée(s)` : 'sans erreur'; save(); dlg.setLines([D.type === 'missing' ? 'm_win' : 'p_win', 'd' + n + '_end'], () => missionDone(idx), {}); }
+    };
+    const fail = () => { errors++; S.res.bugs++; journal('erreur'); save(); };
+    (D.type === 'missing' ? missingPuzzle : freePuzzle)({P, dlg, right, onWin:win, onFail:fail});
+  };
+  show(0);
+}
+SCREENS.defi1 = () => puzzleDefi(0);
+SCREENS.defi2 = () => puzzleDefi(1);
+SCREENS.defi3 = () => puzzleDefi(2);
+
+/* ---------- Devinette + mot du jour ---------- */
+SCREENS.step2 = () => runQuiz(CFG.quiz, () => {
+  epoch++; stopVoice(); screen.innerHTML = '';
+  const el = h(`<section class="stack"><h2>${UE('ui_algo_h')}</h2>
+    <div class="defcard"><div class="word">${UE('ui_algo_w')}</div><p>${rich(T('ui_algo_d'), 'mark')}</p><div class="defpics">${CFG.defPics()}</div></div></section>`);
+  el.appendChild(dialog(CFG.defLines, () => go('hub'), {last:UP('ui_algo_btn'), stay:true}));
+  screen.appendChild(el);
+});
+
+/* ---------- Défi final ---------- */
+SCREENS.final = () => {
+  const P = Object.assign({}, CFG.fin); let tries = 0;
+  const {left, right} = layout(UE('ui_s4_h'));
+  P.bd = cpBoard(P); left.appendChild(P.bd);
+  if ((P.items || []).length){ P.bd.counter = itemCounter(P.items.length); left.appendChild(h(`<div class="row"></div>`)); left.lastElementChild.appendChild(P.bd.counter); }
+  const dlg = dialog(['t_1', 't_code'], null, {hideLast:true}); right.appendChild(dlg);
+  const my = epoch;
+  freePuzzle({P, dlg, right, failKeys:{rock:'t_rock', out:'t_out', miss:'t_miss', forgot:'t_forgot'},
+    onFail: () => { tries++; S.res.tries = tries; S.res.bugs++; journal('erreur'); save(); },
+    onWin: async () => {
+      tries++; S.res.tries = tries; save();
+      award('trip', tries <= 2 ? 5 : tries === 3 ? 3 : 2);
+      P.bd.walker.classList.add('land'); await sleep(1300); if (my !== epoch) return;
+      dlg.setLines(['t_win', 't_final'], () => go('bilan'), {last:UP('ui_continue'), stay:true});
+    }});
+};
+
+/* ================= KODEQUEST 1 CE1 : LE ROBOT REPORTER ================= */
+const big = (t, c='var(--yellow)') => `<span style="font-family:var(--f-pixel);font-size:24px;color:${c}">${t}</span>`;
+const flagSvg = cols => `<svg viewBox="0 0 30 20" width="64" shape-rendering="crispEdges" aria-hidden="true">${cols.map((c,i) => `<rect x="${i*10}" y="0" width="10" height="20" fill="${c}"/>`).join('')}<rect x="0" y="0" width="30" height="20" fill="none" stroke="#120a2e" stroke-width="2"/></svg>`;
+function albumSvg(done){
+  return partsSvg(done, ['ui_lv1','ui_lv2','ui_lv3'], C => [0,1,2].map(i => `
+    <g stroke="#120a2e" stroke-width="4"><rect x="22" y="${14 + i*74}" width="128" height="62" fill="${C(i)}" ${done > i ? '' : 'stroke-dasharray="6 5"'}/></g>
+    ${done > i ? `<rect x="34" y="${24 + i*74}" width="104" height="42" fill="#7ff7ff" stroke="#120a2e" stroke-width="3"/><rect x="34" y="${52 + i*74}" width="104" height="14" fill="#5fd35a"/><rect x="${70 + i*6}" y="${34 + i*74}" width="26" height="20" fill="#fff4d6" stroke="#120a2e" stroke-width="2"/>` : ''}`).join(''));
+}
+const CFG = {
+  item: 'photo', goalPix: 'journal',
+  intro: {
+    subtitles: false,
+    scenes: ({put, clear, talk, wait, ground}) => [
+      async my => {
+        clear('sky'); put(ground('#3a9a4a', '#7ad86a'));
+        put(`<span class="actor" style="left:4%;top:34%;width:9%">${PIX.maison}</span>`);
+        put(`<span class="actor" style="left:74%;top:28%;width:12%">${PIX.mairie}</span>`);
+        put(`<span class="actor" style="left:88%;top:38%;width:8%">${PIX.maison}</span>`);
+        put(`<img class="actor" src="${A.fusee}" alt="La fusée" style="left:58%;top:42%;width:7%">`);
+        const p = put(`<img class="actor" src="${A.profPixel}" alt="Le Professeur Pile Poil" style="left:-20%;top:22%;width:14%">`);
+        await wait(100, my); p.style.left = '30%'; beep(500,100);
+        await wait(1000, my); p.classList.add('bob');
+        await talk('s1_a', my); await talk('s1_b', my);
+      },
+      async my => {
+        put(`<span class="actor pop" style="left:44%;top:20%;width:6%">${PIX.photo}</span>`);
+        put(`<div class="sbub big pop" style="left:46%;top:6%">${UE('ui_i_clic')}</div>`);
+        beep(1200,60); setTimeout(() => beep(1500,60), 90);
+        await talk('s2_a', my); await talk('s2_b', my);
+      },
+      async my => {
+        put(`<span class="actor pop" style="left:20%;top:66%;width:5%">${PIX.journal}</span>`);
+        await talk('s3_a', my); await talk('s3_b', my);
+      },
+    ],
+    final: ({put, clear, ground}) => { clear('sky'); put(ground('#3a9a4a', '#7ad86a')); put(`<span class="actor" style="left:74%;top:28%;width:12%">${PIX.mairie}</span>`); put(`<img class="actor bob" src="${A.profPixel}" alt="Le Professeur Pile Poil" style="left:30%;top:22%;width:14%">`); put(`<img class="actor" src="${A.fusee}" alt="" style="left:58%;top:42%;width:7%">`); },
+  },
+  quiz: [
+    {title:'ui_q_h1', q:'q1_q', key:'q1', correct:1, hints:['q1_ha', null, 'q1_hc'], good:'q1_good', auto:2000, opts:[
+      {id:'q1_oa', text:'ui_q1a', pic:() => miniBoard(5, 3, {start:[0,1], goal:[4,1], goalPix:'photo', rocks:[[2,1]], path:['R','R','R','R'], grass:true})},
+      {id:'q1_ob', text:'ui_q1b', pic:() => miniBoard(5, 3, {start:[0,1], goal:[4,1], goalPix:'photo', rocks:[[2,1]], path:['R','D','R','R','R','U'], grass:true})},
+      {id:'q1_oc', text:'ui_q1c', pic:() => miniBoard(5, 3, {start:[0,1], goal:[4,1], goalPix:'photo', rocks:[[2,1]], path:['U','R','R'], grass:true})}]},
+    {title:'ui_q_h2', q:'q2_q', key:'q2', correct:2, hints:['q2_ha', 'q2_hb', null], good:'q2_good',
+      before:() => `<div class="row" style="justify-content:center;gap:14px">${pixImg('photo','52px')}${big('20')}${big('+')}${pixImg('photo','52px')}${big('30')}</div>`,
+      opts:[{id:'q2_oa', text:'ui_q2a', pic:() => big('23')}, {id:'q2_ob', text:'ui_q2b', pic:() => big('40')}, {id:'q2_oc', text:'ui_q2c', pic:() => big('50')}]},
+    {title:'ui_q_h3', q:'q3_q', key:'q3', correct:0, hints:[null, 'q3_hb', 'q3_hc'], good:'q3_good',
+      before:() => `<div class="row" style="justify-content:center">${big('« Hello, I\'m 7! »', 'var(--cyan)')}</div>`,
+      opts:[{id:'q3_oa', text:'ui_q3a', pic:() => big('7 ans')}, {id:'q3_ob', text:'ui_q3b', pic:() => big('7 h')}, {id:'q3_oc', text:'ui_q3c', pic:() => big('7 €')}]},
+    {title:'ui_q_h4', q:'q4_q', key:'q4', correct:1, hints:['q4_ha', null, 'q4_hc'], good:'q4_good',
+      opts:[{id:'q4_oa', text:'ui_q4a', pic:() => flagSvg(['#1a7a3a','#ffffff','#e0303a'])}, {id:'q4_ob', text:'ui_q4b', pic:() => flagSvg(['#1f4fbf','#ffffff','#e0303a'])}, {id:'q4_oc', text:'ui_q4c', pic:() => flagSvg(['#120a2e','#ffd23f','#e0303a'])}]},
+  ],
+  defLines: ['def_1','def_2','def_3','def_4'],
+  defPics: () => `<div class="dp"><b>1</b><span style="width:42px;display:block">${PIX.photo}</span></div><div class="dp"><b>→</b></div><div class="dp"><b>2</b><span style="width:42px;display:block">${PIX.photo}</span></div><div class="dp"><b>→</b></div><div class="dp"><b>3</b><span style="width:42px;display:block">${PIX.journal}</span></div>`,
+  hub: {svg: albumSvg},
+  defis: [
+    {type:'free', pts:3, puzzles:[
+      {W:5, H:3, start:[0,2], goal:[4,2], items:[[2,0]], maxp:12},
+      {W:6, H:4, start:[0,0], goal:[5,3], items:[[3,1]], rocks:[[1,1],[4,2]], maxp:14},
+      {W:6, H:4, start:[5,0], goal:[0,3], items:[[2,0]], rocks:[[3,0],[1,2]], maxp:14}]},
+    {type:'free', pts:2, puzzles:[
+      {W:6, H:4, start:[0,3], goal:[5,3], items:[[1,0],[4,0]], rocks:[[3,1]], maxp:16},
+      {W:6, H:5, start:[0,0], goal:[5,4], items:[[4,0],[1,4]], rocks:[[2,2]], maxp:18}]},
+    {type:'missing', pts:2, puzzles:[
+      {W:6, H:4, start:[0,3], goal:[5,0], items:[[2,1]], prog:['U','U','R','R',null,'R','R','R']},
+      {W:6, H:4, start:[5,3], goal:[0,0], items:[[3,3]], rocks:[[1,2]], prog:['L','L',null,'U','U','U','L','L']},
+      {W:6, H:5, start:[0,0], goal:[5,4], items:[[2,2]], rocks:[[3,2]], prog:['D','D','R','R','D','D','R',null,'R']}]},
+  ],
+  fin: {W:7, H:5, start:[0,4], goal:[6,4], items:[[0,0],[3,2],[6,0]], rocks:[[3,4],[2,0],[5,2]], maxp:24, goalPix:null, goalImg:'fusee'},
+  bilan: [['ui_b_q1',['q1'],2], ['ui_b_q2',['q2'],2], ['ui_b_q3',['q3'],2], ['ui_b_q4',['q4'],2], ['ui_b_d1',['d1'],3], ['ui_b_d2',['d2'],2], ['ui_b_d3',['d3'],2], ['ui_b_trip',['trip'],5]],
+};
+
+/* ---------- Textes ajoutés (phrases dites ou textes affichés) ---------- */
+function CUSTOM(){ const c = ('_custom' in TX_LOCAL) ? TX_LOCAL._custom : TX_PUB._custom; return Array.isArray(c) ? c : []; }
+const SCREEN_NAMES = {"intro": "L'histoire", "step2": "Devinette", "hub": "L'album photo", "defi1": "Défi 1", "defi2": "Défi 2", "defi3": "Défi 3", "final": "Défi final", "bilan": "Points de l'enfant"};
+function addBanners(name){
+  CUSTOM().filter(c => c.type === 'ecran' && c.screen === name).forEach(c => screen.insertBefore(h(`<div class="custombanner">${rich(T(c.k))}</div>`), screen.firstChild));
+}
+
+/* ---------- Serveur local (clé ElevenLabs lue dans .env, jamais envoyée au navigateur) ---------- */
+const HAS_SERVER = /^https?:/.test(location.protocol);
+async function api(path, body){
+  const q = (path.includes('?') ? '&' : '?') + 'dir=' + encodeURIComponent(SEANCE_DIR) + '&lang=' + LANG;
+  const r = await fetch(path + q, body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  let j = {}; try { j = await r.json(); } catch(e) {}
+  if (!r.ok) throw new Error(j.error || ('Erreur ' + r.status));
+  return j;
+}
+const isSpeechKey = k => !k.startsWith('ui_');
+function speechTexts(draft){            // toutes les phrases dites (id -> texte)
+  const o = {};
+  TEXT_GROUPS.forEach(g => { if (!g.ui) g.items.forEach(([k]) => o[k] = (k in draft ? draft[k] : TEXT_DEFAULTS[k])); });
+  (draft._custom || []).filter(c => c.type === 'dit').forEach(c => { if (c.k in draft) o[c.k] = draft[c.k]; });
+  return o;
+}
+let genChain = Promise.resolve();
+const genOne = (id, text, force) => (genChain = genChain.catch(() => {}).then(async () => {
+  const r = await api('/api/tts', {id, text:plain(text), force:!!force});
+  if (!r.cached){ AUDIO_BUST[id] = Date.now(); vMissing.delete(id); }
+  return r;
+}));
+
+SCREENS.textes = () => {
+  let draft = Object.assign({}, TX_PUB, TX_LOCAL);
+  draft._custom = (CUSTOM() || []).map(c => Object.assign({}, c));
+  const el = h(`<section class="stack textes">
+    <div class="panel stack" style="gap:12px">
+      <div class="row" style="justify-content:space-between"><h1 style="font-size:clamp(16px,2.4vw,24px)">Script oral et textes · ${LANG === 'en' ? 'anglais' : 'français'}</h1>
+        <div class="row"><button class="btn ghost back">Retour à la KodeQuest</button></div></div>
+      <p class="small" style="margin:0">Modifie un texte : à la sortie de la case, il est enregistré et, pour une phrase dite par le Professeur, <b>la voix est régénérée automatiquement</b> (ElevenLabs). Le jeu utilise tout de suite la nouvelle voix.</p>
+      <div class="msg status" hidden></div>
+    </div>
+    <div class="panel stack voicepanel" style="gap:10px"><h2>VOIX ELEVENLABS</h2>
+      <div class="small vstatus">Vérification du serveur…</div>
+      <div class="row vctl" hidden>
+        <label class="sr" for="voiceSel">Voix</label><select id="voiceSel" class="tx-filter" style="max-width:420px"></select>
+        <button class="btn ghost usevoice">Utiliser cette voix</button>
+      </div>
+      <div class="row vgen" hidden><button class="btn go genmissing">Générer les voix manquantes ou modifiées</button><button class="btn ghost genall">Tout régénérer</button><button class="btn ghost exportbtn">Préparer le dossier à déployer</button></div>
+      <div class="small vprog" hidden></div>
+    </div>
+    <div class="panel stack" style="gap:10px"><h2>AJOUTER UN TEXTE</h2>
+      <div class="row"><label for="newType" class="small">Type</label>
+        <select id="newType" class="tx-filter" style="max-width:360px"><option value="dit">Phrase dite par le Professeur</option><option value="ecran">Texte affiché à l'écran</option></select></div>
+      <div class="row newdit"><label for="newAfter" class="small">À dire après la phrase</label><select id="newAfter" class="tx-filter"></select></div>
+      <div class="row newecran" hidden><label for="newScreen" class="small">Écran</label><select id="newScreen" class="tx-filter" style="max-width:360px">${Object.entries(SCREEN_NAMES).map(([k,v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+      <textarea id="newText" rows="2" placeholder="Écris ici le nouveau texte…" spellcheck="true"></textarea>
+      <div class="row"><button class="btn go addtext">Ajouter</button></div>
+      <div class="customlist stack" style="gap:10px"></div>
+    </div>
+    <div class="panel stack" style="gap:10px">
+      <div class="row"><label class="sr" for="txFilter">Chercher un texte</label><input id="txFilter" class="tx-filter" placeholder="Chercher un texte…" autocomplete="off"><span class="small modcount"></span></div>
+      <div class="row chips">${TEXT_GROUPS.map((g,i) => `<button class="chip" data-g="${i}">${esc(g.g)}</button>`).join('')}</div>
+      <div class="row"><button class="btn ghost dljson">Télécharger voix.json</button><button class="btn ghost dlbtn">Télécharger le jeu avec ces textes</button></div>
+    </div></section>`);
+  screen.appendChild(el);
+  const my = epoch;
+  const status = (t, cls='') => { const s = $('.status', el); s.hidden = !t; s.className = 'msg status ' + cls; s.textContent = t || ''; };
+  const defaults = TEXT_DEFAULTS;
+  let SV = {on:false, key:false, voice:''};
+
+  /* sauvegarde : tablette + serveur */
+  const persist = async () => {
+    TX_LOCAL = JSON.parse(JSON.stringify(draft));
+    try { localStorage.setItem('arcade-ce1-seance1-textes' + (LANG === 'en' ? '-en' : ''), JSON.stringify(TX_LOCAL)); } catch(e) {}
+    if (HAS_SERVER){ try { await api('/api/texts', draft); } catch(e) { status('Enregistré sur cette tablette, mais pas sur le serveur : ' + e.message, 'bad'); return false; } }
+    return true;
+  };
+  const setBadge = (it, t, cls) => { const b = $('.vbadge', it); if (!b) return; b.hidden = !t; b.textContent = t || ''; b.className = 'badge vbadge ' + (cls || ''); };
+  const regen = async (k, it) => {
+    if (!SV.on || !SV.key || !SV.voice || !isSpeechKey(k)) return;
+    const text = k in draft ? draft[k] : defaults[k];
+    const nc = plain(text).length; if (!nc || !confirm(`Générer la voix de cette phrase ? Cela consomme environ ${nc} caractères de crédits ElevenLabs.`)) { if (it) setBadge(it, 'voix à générer', 'wait'); return; }
+    if (it) setBadge(it, 'voix en cours…', 'wait');
+    try { await genOne(k, text); if (it) setBadge(it, 'voix à jour', 'ok'); }
+    catch(e) { if (it) setBadge(it, 'erreur voix', 'bad'); status('Voix non générée : ' + e.message, 'bad'); }
+  };
+
+  /* un champ de texte */
+  const makeItem = (k, label, def, isCustom) => {
+    const it = h(`<div class="titem" data-k="${k}">
+      <div class="row" style="justify-content:space-between"><label for="tx-${k}">${esc(label)} <span class="small">(${k})</span></label>
+        <span class="row" style="gap:8px"><span class="badge vbadge" hidden></span><span class="badge modbadge" hidden>modifié</span><button class="btn ghost rst" hidden>Rétablir</button>${isSpeechKey(k) ? '<button class="btn ghost lst">Écouter</button>' : ''}${isCustom ? '<button class="btn ghost del">Supprimer</button>' : ''}</span></div>
+      <textarea id="tx-${k}" rows="1" spellcheck="true"></textarea></div>`);
+    const ta = $('textarea', it);
+    ta.value = k in draft ? draft[k] : def;
+    const sync = () => {
+      const changed = !isCustom && ta.value !== def;
+      if (!isCustom){ if (changed) draft[k] = ta.value; else delete draft[k]; } else draft[k] = ta.value;
+      $('.modbadge', it).hidden = !changed; $('.rst', it).hidden = !changed; it.classList.toggle('mod', changed);
+      ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px';
+      const n = Object.keys(draft).filter(x => x !== '_custom').length; $('.modcount', el).textContent = n ? `${n} texte(s) modifié(s) ou ajouté(s)` : '';
+    };
+    ta.oninput = sync;
+    ta.onchange = async () => { sync(); if (await persist()){ status('Enregistré.', 'good'); await regen(k, it); if (isSpeechKey(k)) status('Enregistré, voix mise à jour.', 'good'); } };
+    $('.rst', it).onclick = async () => { ta.value = def; sync(); if (await persist()){ status('Texte rétabli.', 'good'); await regen(k, it); } };
+    const ls = $('.lst', it);
+    if (ls) ls.onclick = () => { stopVoice(); const old = ta.value; ta.value = old; voice(k); };   // joue le vrai fichier audio s'il existe
+    const del = $('.del', it);
+    if (del) del.onclick = async () => { draft._custom = draft._custom.filter(c => c.k !== k); delete draft[k]; it.remove(); await persist(); status('Texte supprimé.', 'good'); };
+    requestAnimationFrame(sync);
+    return it;
+  };
+
+  /* groupes */
+  const groups = [];
+  TEXT_GROUPS.forEach((g, gi) => {
+    const sec = h(`<div class="panel stack tgroup" id="tg-${gi}"><h2>${esc(g.g)}</h2></div>`);
+    g.items.forEach(([k, label]) => sec.appendChild(makeItem(k, label, TEXT_DEFAULTS[k], false)));
+    groups.push(sec); el.appendChild(sec);
+  });
+  const customBox = $('.customlist', el);
+  const drawCustom = () => {
+    customBox.innerHTML = '';
+    draft._custom.forEach(c => {
+      const lab = c.type === 'dit' ? `Phrase ajoutée (après « ${c.after} »)` : `Texte ajouté à l'écran « ${SCREEN_NAMES[c.screen] || c.screen} »`;
+      customBox.appendChild(makeItem(c.k, lab, '', true));
+    });
+  };
+  drawCustom();
+
+  /* ajouter */
+  const sel = $('#newAfter', el);
+  sel.innerHTML = TEXT_GROUPS.filter(g => !g.ui && !g.g.startsWith('Nombres')).map(g => `<optgroup label="${esc(g.g)}">${g.items.map(([k,l]) => `<option value="${k}">${esc(l)} (${k})</option>`).join('')}</optgroup>`).join('');
+  $('#newType', el).onchange = e => { $('.newdit', el).hidden = e.target.value !== 'dit'; $('.newecran', el).hidden = e.target.value !== 'ecran'; };
+  $('.addtext', el).onclick = async () => {
+    const text = $('#newText', el).value.trim(); if (!text){ status('Écris d\'abord le texte à ajouter.', 'bad'); return; }
+    const type = $('#newType', el).value; let n = 1; const used = new Set(draft._custom.map(c => c.k));
+    while (used.has('x_' + n)) n++;
+    const c = {k:'x_' + n, type}; if (type === 'dit') c.after = sel.value; else c.screen = $('#newScreen', el).value;
+    draft._custom.push(c); draft[c.k] = text; $('#newText', el).value = '';
+    drawCustom(); const it = customBox.querySelector(`[data-k="${c.k}"]`);
+    if (await persist()){ status('Texte ajouté.', 'good'); if (type === 'dit') await regen(c.k, it); if (type === 'dit') status('Texte ajouté, voix générée.', 'good'); }
+  };
+
+  /* filtre / navigation */
+  el.querySelectorAll('.chip').forEach(c => c.onclick = () => $(`#tg-${c.dataset.g}`).scrollIntoView({behavior:'smooth', block:'start'}));
+  $('#txFilter', el).oninput = e => {
+    const q = e.target.value.trim().toLowerCase();
+    el.querySelectorAll('.tgroup .titem').forEach(it => { it.hidden = !!q && !(it.textContent + ' ' + $('textarea', it).value).toLowerCase().includes(q); });
+    groups.forEach(g => g.hidden = !!q && ![...g.querySelectorAll('.titem')].some(it => !it.hidden));
+  };
+  $('.back', el).onclick = () => go(S.lastScreen && SCREENS[S.lastScreen] ? S.lastScreen : 'intro');
+
+  /* exports */
+  const dl = (name, text, type) => { const url = URL.createObjectURL(new Blob([text], {type})); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); };
+  $('.dljson', el).onclick = () => dl('voix.json', JSON.stringify(speechTexts(draft), null, 1), 'application/json');
+  $('.dlbtn', el).onclick = () => {
+    const json = JSON.stringify(draft, null, 1).replace(/</g, '\\u003c');
+    dl('arcade_ce1_seance1.html', '<!doctype html>\n' + BOOT_HTML.replace(new RegExp('(<script id="' + (LANG === 'en' ? 'texts-en' : 'texts') + '" type="application/json">)[\\s\\S]*?(<\/script>)'), (_, a, b) => a + json + b), 'text/html');
+  };
+
+  /* panneau ElevenLabs */
+  const vs = $('.vstatus', el);
+  const bulk = async (force) => {
+    const items = speechTexts(draft); const pr = $('.vprog', el); pr.hidden = false;
+    let todo;
+    try { const p = await api('/api/plan', {items}); todo = force ? Object.keys(items) : [...p.missing, ...p.stale]; }
+    catch(e) { pr.textContent = e.message; return; }
+    if (!todo.length){ pr.textContent = 'Toutes les voix sont à jour.'; return; }
+    const nchars = todo.reduce((t, k) => t + plain(items[k]).length, 0);
+    if (!confirm(`Générer ${todo.length} voix va consommer environ ${nchars} caractères de crédits ElevenLabs. Continuer ?`)){ pr.textContent = 'Rien n\'a été généré.'; return; }
+    let done = 0, fail = 0;
+    for (const k of todo){
+      if (my !== epoch) return;
+      pr.textContent = `Génération ${done + fail + 1} / ${todo.length}… (${k})`;
+      try { await genOne(k, items[k], force); done++; } catch(e) { fail++; pr.textContent = 'Erreur : ' + e.message; if (/refuse la clé|Choisis/.test(e.message)) return; }
+    }
+    pr.textContent = `Terminé : ${done} voix générée(s)${fail ? `, ${fail} erreur(s)` : ''}.`;
+  };
+  $('.exportbtn', el).onclick = async () => {
+    const pr = $('.vprog', el); pr.hidden = false; pr.textContent = 'Préparation du dossier…';
+    try { const r = await api('/api/export', {}); pr.textContent = `Dossier prêt : ${r.dest} (${r.voices} voix incluses).` + (r.missing.length ? ` Attention : ${r.missing.length} phrase(s) sans voix, génère-les d'abord.` : '') + (r.stale.length ? ` ${r.stale.length} voix pas à jour.` : ''); }
+    catch(e) { pr.textContent = 'Erreur : ' + e.message; }
+  };
+  let armed = false;
+  $('.genmissing', el).onclick = () => bulk(false);
+  $('.genall', el).onclick = e => { if (!armed){ armed = true; e.target.textContent = 'Confirmer : tout régénérer (consomme des crédits)'; return; } armed = false; e.target.textContent = 'Tout régénérer'; bulk(true); };
+  (async () => {
+    if (!HAS_SERVER){ vs.innerHTML = 'Le jeu est ouvert comme un simple fichier : la génération des voix est désactivée. Lance <b>python3 server.py</b> à la racine du site (là où se trouve le cahier), puis ouvre <b>http://localhost:8000</b>.'; return; }
+    try {
+      const st = await api('/api/status'); SV = {on:true, key:st.key, voice:st.voice_id};
+      if (!st.key){ vs.innerHTML = 'Clé ElevenLabs introuvable. Ajoute <b>ELEVENLABS_API_KEY=ta_clé</b> dans le fichier <b>.env</b> (à côté de server.py), puis relance le serveur.'; return; }
+      vs.textContent = 'Clé ElevenLabs trouvée.' + (st.voice_id ? ' Voix choisie : ' + st.voice_id + '.' : ' Choisis une voix ci-dessous.');
+      $('.vctl', el).hidden = false; $('.vgen', el).hidden = false;
+      const vsel = $('#voiceSel', el);
+      try {
+        const vv = (await api('/api/voices')).voices;
+        vsel.innerHTML = vv.map(v => `<option value="${esc(v.id)}">${esc(v.name)}${v.lang ? ' · ' + esc(v.lang) : ''}${v.desc ? ' · ' + esc(v.desc) : ''}</option>`).join('');
+        if (st.voice_id && vv.some(v => v.id === st.voice_id)) vsel.value = st.voice_id;
+        else if (st.voice_id) vsel.insertAdjacentHTML('afterbegin', `<option value="${esc(st.voice_id)}">Voix du fichier .env (${esc(st.voice_id)})</option>`), vsel.value = st.voice_id;
+      } catch(e) { vsel.innerHTML = st.voice_id ? `<option value="${esc(st.voice_id)}">Voix du fichier .env</option>` : ''; vs.textContent += ' (liste des voix indisponible : ' + e.message + ')'; }
+      $('.usevoice', el).onclick = async () => { try { await api('/api/settings', {voice_id: vsel.value}); SV.voice = vsel.value; vs.textContent = 'Voix choisie : ' + vsel.value + '. Les voix déjà générées seront régénérées avec elle.'; } catch(e) { status(e.message, 'bad'); } };
+      // état des voix de chaque texte
+      const p = await api('/api/plan', {items: speechTexts(draft)});
+      const stale = new Set([...p.missing, ...p.stale]);
+      el.querySelectorAll('.titem').forEach(it => { const k = it.dataset.k; if (isSpeechKey(k)) setBadge(it, stale.has(k) ? 'voix à générer' : 'voix à jour', stale.has(k) ? 'wait' : 'ok'); });
+      if (stale.size) { const pr = $('.vprog', el); pr.hidden = false; pr.textContent = `${stale.size} voix à générer ou mettre à jour : clique sur « Générer ».`; }
+    } catch(e) { vs.textContent = 'Serveur indisponible : ' + e.message; }
+  })();
+};
+
+/* ---------- Menu intervenant ---------- */
+function openMenu(){
+  const ov = h(`<div class="overlay"><div class="panel stack" role="dialog" aria-label="Menu intervenant">
+    <div class="row" style="justify-content:space-between"><h2>MENU INTERVENANT</h2><button class="btn ghost close">✕</button></div>
+    <p class="small" style="margin:0">Aller directement à une partie de la KodeQuest :</p>
+    <div class="menu-grid">
+      <button class="btn ghost" data-go="intro">L'histoire</button>
+      <button class="btn ghost" data-go="step2">Devinette</button>
+      <button class="btn ghost" data-go="hub">La fusée</button>
+      <button class="btn ghost" data-go="defi1">Défi 1</button>
+      <button class="btn ghost" data-go="defi2">Défi 2</button>
+      <button class="btn ghost" data-go="defi3">Défi 3</button>
+      <button class="btn ghost" data-go="final">Défi final</button>
+      <button class="btn ghost" data-go="bilan">Points de l'enfant</button>
+    </div>
+    <h2 style="font-size:11px">ÉTAT DES NIVEAUX</h2>
+    <p class="small" style="margin:0">Marque un niveau comme réussi ou à refaire, puis ouvre-le pour tester la suite.</p>
+    <div class="lvstates stack" style="gap:8px"></div>
+    <div class="row"><button class="btn go texts">✎ Script oral</button><button class="btn ghost unlock">Débloquer tous les défis</button><button class="btn reset">Réinitialiser la KodeQuest</button></div>
+    <p class="small confirm" hidden style="margin:0;color:var(--pink)">Appuie encore sur « Réinitialiser la KodeQuest » pour effacer les points et l'avancement de cette KodeQuest.</p>
+  </div></div>`);
+  ov.querySelector('.close').onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  const LV = [{"label": "Devinette", "go": "step2", "pts": {"q1": 2, "q2": 2}}, {"label": "Défi 1", "go": "defi1", "idx": 0, "pts": {"d1": 4}}, {"label": "Défi 2", "go": "defi2", "idx": 1, "pts": {"d2": 4}}, {"label": "Défi 3", "go": "defi3", "idx": 2, "pts": {"d3": 3}}, {"label": "Défi final", "go": "final", "pts": {"trip": 5}}];
+  const lvBox = ov.querySelector('.lvstates');
+  const isOk = L => L.idx !== undefined ? S.repaired[L.idx] : Object.keys(L.pts).every(k => k in (S.pts || {}));
+  function drawLv(){
+    lvBox.innerHTML = LV.map((L,i) => `<div class="row" style="justify-content:space-between;padding:8px 10px;background:var(--panel-lo);border:3px solid var(--ink)">
+      <span style="font-weight:600">${esc(L.label)} · <b style="color:${isOk(L) ? 'var(--green)' : 'var(--pink)'}">${isOk(L) ? 'réussi' : 'à faire'}</b></span>
+      <span class="row" style="gap:6px"><button class="btn go" data-ok="${i}" style="min-height:40px;padding:6px 10px;font-size:9px">Réussi</button><button class="btn ghost" data-ko="${i}" style="min-height:40px;padding:6px 10px;font-size:9px">À refaire</button><button class="btn" data-open="${i}" style="min-height:40px;padding:6px 10px;font-size:9px">Ouvrir ▶</button></span></div>`).join('');
+  }
+  lvBox.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    S.pts = S.pts || {};
+    if (b.dataset.ok !== undefined){ const L = LV[+b.dataset.ok]; if (L.idx !== undefined) S.repaired[L.idx] = true; Object.assign(S.pts, L.pts); }
+    else if (b.dataset.ko !== undefined){ const L = LV[+b.dataset.ko]; if (L.idx !== undefined) S.repaired[L.idx] = false; Object.keys(L.pts).forEach(k => delete S.pts[k]); }
+    else if (b.dataset.open !== undefined){ ov.remove(); go(LV[+b.dataset.open].go); return; }
+    save(); renderScore(); drawLv();
+  };
+  drawLv();
+  ov.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { ov.remove(); go(b.dataset.go); });
+  ov.querySelector('.texts').onclick = () => { ov.remove(); go('textes'); };
+  ov.querySelector('.unlock').onclick = () => { S.repaired = S.repaired.map(() => true); save(); ov.remove(); go('hub'); };
+  let armed = false;
+  ov.querySelector('.reset').onclick = () => { if (!armed){ armed = true; ov.querySelector('.confirm').hidden = false; return; } S = fresh(); save(); cahier(c => { delete c.seances[SEANCE_N]; if (c.last && c.last.n === SEANCE_N) delete c.last; }); renderScore(); ov.remove(); go('intro'); };
+  if (!(LOCAL_TEST || ADMIN_TEST)){   // en ligne : pas de raccourci pour sauter une étape ou débloquer les défis
+    ov.querySelectorAll('[data-go]').forEach(b => { if (!['intro', 'bilan'].includes(b.dataset.go)) b.hidden = true; });
+    const lv = ov.querySelector('.lvstates');
+    if (lv){ lv.hidden = true; let p = lv.previousElementSibling; for (let i = 0; i < 2 && p; i++, p = p.previousElementSibling) p.hidden = true; }
+    ov.querySelector('.unlock').hidden = true;
+  }
+  document.body.appendChild(ov);
+}
+
+/* ---------- Démarrage ---------- */
+/* ---------- Vidéo de l'histoire (réglée dans l'espace admin : Script oral → Vidéo de l'histoire) ----------
+   video.json (dans le dossier de la KodeQuest) : {"fr": {"url": "…"}, "en": {"url": "…"}}
+   url = lien Vimeo, lien vers un fichier MP4, ou fichier importé (video/xxx.mp4). Vide = dessin animé. */
+let VIDEO_PUB = {};
+const VIDEO_LS = 'arcade-video-' + (SEANCE_DIR || 'racine');
+const VIDEO_READY = Promise.race([
+  fetch('video.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).then(j => { if (j && typeof j === 'object') VIDEO_PUB = j; }).catch(() => {}),
+  sleep(2500)]);
+function videoLocal(){ try { return JSON.parse(localStorage.getItem(VIDEO_LS) || '{}') || {}; } catch(e) { return {}; } }
+function videoUrl(lang = LANG){
+  const loc = videoLocal();
+  const pick = o => (o && o[lang] && typeof o[lang].url === 'string') ? o[lang] : null;
+  const e = pick(loc) || pick(VIDEO_PUB);
+  return e ? e.url.trim() : '';
+}
+function vimeoEmbed(url){
+  const m = /vimeo\.com\/(?:.*?\/)?(?:video\/)?(\d{5,})(?:\/([0-9a-f]{6,}))?/i.exec(url || '');
+  if (!m) return '';
+  let hash = m[2] || ''; try { hash = hash || new URL(url).searchParams.get('h') || ''; } catch(e) {}
+  return `https://player.vimeo.com/video/${m[1]}?${hash ? 'h=' + encodeURIComponent(hash) + '&' : ''}title=0&byline=0&portrait=0&dnt=1&api=1`;
+}
+const isVideoFile = url => /\.(mp4|webm|m4v|mov)(\?|#|$)/i.test(url || '');
+function videoPlayer(url, onEnd){
+  const vm = vimeoEmbed(url);
+  if (vm){
+    const f = h(`<iframe class="vplayer" src="${esc(vm)}" title="${UE('ui_i_h')}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`);
+    let heard = false;
+    const onMsg = e => {
+      let host = ''; try { host = new URL(e.origin).hostname; } catch(_) {}
+      if (!/(^|\.)vimeo\.com$/.test(host) || e.source !== f.contentWindow) return;
+      let d = e.data; try { if (typeof d === 'string') d = JSON.parse(d); } catch(_) { return; }
+      if (!d) return;
+      if (d.event === 'ready'){ heard = true; f.contentWindow.postMessage(JSON.stringify({method:'addEventListener', value:'ended'}), '*'); }
+      if (d.event === 'ended') onEnd();
+    };
+    window.addEventListener('message', onMsg);
+    const my = epoch;
+    const stop = setInterval(() => { if (my !== epoch || !f.isConnected){ window.removeEventListener('message', onMsg); clearInterval(stop); } }, 1000);
+    setTimeout(() => { if (!heard && my === epoch) onEnd(); }, 20000);   // lecteur Vimeo muet : on montre quand même le bouton
+    return f;
+  }
+  const v = h(`<video class="vplayer" controls playsinline preload="metadata"></video>`);
+  v.src = url; v.onended = onEnd; v.onerror = () => onEnd();
+  return v;
+}
+const introAnime = SCREENS.intro;
+SCREENS.intro = () => {
+  const my = epoch;
+  VIDEO_READY.then(() => {
+    if (my !== epoch) return;
+    const url = videoUrl();
+    if (!url) return introAnime();
+    const sec = h(`<section class="stack scene-wrap">
+      <div class="scene-bar"><h2>${UE('ui_i_h')}</h2></div>
+      <div class="stage vstage"></div>
+      <div class="row endrow" hidden><span class="btnwrap"><button class="btn go nx">${UE('ui_helpprof')} ▶</button></span></div>
+    </section>`);
+    screen.appendChild(sec);
+    const endrow = $('.endrow', sec);
+    $('.nx', sec).onclick = () => go('step2');
+    let shown = false;
+    const showNext = () => {
+      if (shown || my !== epoch) return; shown = true; endrow.hidden = false;
+      setTimeout(() => { if (my === epoch && sec.isConnected) $('.btnwrap', endrow).insertAdjacentHTML('beforeend', `<span class="hand" aria-hidden="true">${ICON.hand}</span>`); }, 3000);
+    };
+    $('.vstage', sec).appendChild(videoPlayer(url, showNext));
+    if (S.lastVideoSeen) showNext();
+    const done = () => { S.lastVideoSeen = true; save(); };
+    $('.nx', sec).addEventListener('click', done);
+  });
+};
+
+/* L'admin : choisir la vidéo de l'histoire (dans la page Script oral) */
+const textesBase = SCREENS.textes;
+SCREENS.textes = () => {
+  textesBase();
+  const root = screen.querySelector('.textes'); if (!root) return;
+  const langName = LANG === 'en' ? 'anglais' : 'français';
+  const p = h(`<div class="panel stack videopanel" style="gap:10px"><h2>VIDÉO DE L'HISTOIRE</h2>
+    <p class="small" style="margin:0">Remplace le dessin animé de l'étape « L'histoire du Professeur » par une vidéo (version ${langName}). Colle un <b>lien Vimeo</b> ou un <b>lien vers un fichier MP4</b>, ou importe un fichier MP4 depuis l'ordinateur. Laisse vide pour garder le dessin animé.</p>
+    <div class="row"><label class="sr" for="vidUrl">Lien de la vidéo</label><input id="vidUrl" class="tx-filter" style="flex:1;min-width:240px;max-width:none" placeholder="https://vimeo.com/123456789 ou https://…/histoire.mp4" autocomplete="off"></div>
+    <div class="row">
+      <button class="btn go vsave">Enregistrer la vidéo</button>
+      <label class="btn ghost vfile">Importer un MP4<input type="file" accept="video/mp4,video/webm,.mp4,.webm,.m4v" hidden></label>
+      <button class="btn ghost vdel">Revenir au dessin animé</button>
+    </div>
+    <div class="msg vstat" hidden></div>
+    <div class="vprev"></div></div>`);
+  root.insertBefore(p, root.children[1] || null);
+  const inp = $('#vidUrl', p), st = $('.vstat', p), prev = $('.vprev', p);
+  inp.value = videoUrl();
+  const say = (t, cls='') => { st.hidden = !t; st.className = 'msg vstat ' + cls; st.textContent = t || ''; };
+  const preview = () => {
+    prev.innerHTML = ''; const u = inp.value.trim(); if (!u) return;
+    if (!vimeoEmbed(u) && !isVideoFile(u)){ say("Ce lien n'est ni un lien Vimeo ni un fichier vidéo (.mp4). Vérifie-le.", 'bad'); return; }
+    const box = h(`<div class="stage vstage" style="max-width:560px"></div>`); box.appendChild(videoPlayer(u, () => {})); prev.appendChild(box);
+  };
+  const store = async url => {
+    const loc = videoLocal(); loc[LANG] = {url};
+    try { localStorage.setItem(VIDEO_LS, JSON.stringify(loc)); } catch(e) {}
+    if (HAS_SERVER){
+      try { await api('/api/video', {url}); }
+      catch(e) { say("Enregistré sur cet appareil seulement : lance le serveur local (python3 server.py) pour l'enregistrer dans le site, puis publie. (" + e.message + ')', 'bad'); return false; }
+    }
+    VIDEO_PUB[LANG] = {url};
+    return true;
+  };
+  $('.vsave', p).onclick = async () => {
+    const u = inp.value.trim();
+    if (u && !vimeoEmbed(u) && !isVideoFile(u)) return say("Ce lien n'est ni un lien Vimeo ni un fichier vidéo (.mp4).", 'bad');
+    if (await store(u)) say(u ? 'Vidéo enregistrée : elle remplace le dessin animé. Pense à publier le site.' : 'Dessin animé rétabli.', 'good');
+    preview();
+  };
+  $('.vdel', p).onclick = async () => { inp.value = ''; if (await store('')) say('Dessin animé rétabli. Pense à publier le site.', 'good'); preview(); };
+  $('.vfile input', p).onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (!HAS_SERVER) return say("L'import de fichier demande le serveur local (python3 server.py).", 'bad');
+    if (f.size > 95e6) return say(`Fichier trop lourd (${Math.round(f.size / 1e6)} Mo) : GitHub refuse les fichiers de plus de 100 Mo. Mets la vidéo sur Vimeo et colle le lien.`, 'bad');
+    say(`Import de « ${f.name} » (${Math.round(f.size / 1e6)} Mo)…`);
+    try {
+      const q = '?dir=' + encodeURIComponent(SEANCE_DIR) + '&name=' + encodeURIComponent(f.name);
+      const r = await fetch('/api/upload_video' + q, {method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:f});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || ('Erreur ' + r.status));
+      inp.value = j.url;
+      if (await store(j.url)) say('Vidéo importée et enregistrée : elle remplace le dessin animé. Pense à publier le site.', 'good');
+      preview();
+    } catch(err) { say("Import impossible : " + err.message + " (le serveur local est-il lancé ?)", 'bad'); }
+  };
+  inp.onchange = preview;
+  preview();
+};
+
+renderHeader(); renderScore();
+(async () => {
+  try {
+    const r = await Promise.race([fetch(LANG === 'en' ? 'texts_en.json' : 'texts.json', {cache:'no-store'}), sleep(2500).then(() => null)]);
+    if (r && r.ok){ const j = await r.json(); if (j && typeof j === 'object') TX_PUB = Object.assign({}, TX_PUB, j); }
+  } catch(e) {}
+  try { const m = await Promise.race([fetch(AUDIO_DIR + 'manifest.json', {cache:'no-store'}), sleep(2500).then(() => null)]); if (m && m.ok){ const j = await m.json(); Object.keys(j).forEach(k => AUDIO_VER[k] = String(j[k]).slice(0, 10)); } } catch(e) {}
+  renderHeader();
+  go(location.hash === '#textes' ? 'textes' : SCREENS[S.screen] && S.screen !== 'textes' ? S.screen : 'intro');   // #textes : ouvert depuis l'admin
+})();
+
+</script>
+
+</body>
+</html>

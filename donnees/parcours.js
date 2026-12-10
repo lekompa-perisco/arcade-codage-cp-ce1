@@ -236,8 +236,75 @@ const NIVEAUX = {
    picto : seq, loop, bug, cond, star, tap, box, radar, msg, puzzle, flow, robot, pad, trophy
    fr / en : titre fun affiché sous le bloc à partir du CE2 (en maternelle → CE1 : pictogramme seul)
    ===================================================================== */
-/* VERSION DE TEST : les CE1 jouent les 3 premières KodeQuests du CP (mêmes jeux, progression séparée dans arcade-cahier-ce1). */
-NIVEAUX.ce1.seances = NIVEAUX.cp.seances.filter(s => s.n <= 3);
+/* KodeQuests CE1 (seances/ce1/) : jeux du moteur CP · CE1, avec des liens maths, anglais, culture, géographie, histoire. */
+NIVEAUX.ce1.seances = [
+  {
+    n: 1,
+    titre: "Le robot reporter",
+    url: "seances/ce1/seance-1/index.html",
+    cle: "arcade-ce1-seance1",
+    max: 20,
+    image: "fusee",
+    decor: [["prof", "left:30%;top:20%;width:24%"], ["fusee", "right:14%;bottom:14%;width:13%"]],
+    resume: "Le Professeur devient reporter dans un village de France ! Aide-le à prendre trois photos (la mairie, l'école, la boulangerie) en programmant ses trajets dans le bon ordre. Avec un peu de maths, d'anglais et le drapeau français.",
+    mot: "SÉQUENCE",
+    en: {titre: "The robot reporter", resume: "The Professor becomes a reporter in a French village! Help him take three photos (the town hall, the school, the bakery) by programming his trips in the right order. With some maths, English and the French flag.", mot: "SEQUENCE",
+      ecrans: {intro:"The story", step2:"The riddles", hub:"The photo album", defi1:"Challenge 1 · The town hall", defi2:"Challenge 2 · The school", defi3:"Challenge 3 · The bakery", final:"The big report", bilan:"The summary"},
+      etapes: ["The riddles: path, maths, English, culture", "Challenge 1 · The town hall", "Challenge 2 · The school", "Challenge 3 · The bakery", "The big report"]},
+    ecrans: {intro:"L'histoire", step2:"Les devinettes", hub:"L'album photo", defi1:"Défi 1 · La mairie", defi2:"Défi 2 · L'école", defi3:"Défi 3 · La boulangerie", final:"Le grand reportage", bilan:"Le bilan"},
+    etapes: [
+      {nom:"Les devinettes : chemin, maths, anglais, culture", niveau:"facile", pts:["q1","q2","q3","q4"], img:"terre"},
+      {nom:"Défi 1 · La mairie", niveau:"facile", pts:["d1"], img:"fusee"},
+      {nom:"Défi 2 · L'école", niveau:"moyen", pts:["d2"], img:"fusee"},
+      {nom:"Défi 3 · La boulangerie", niveau:"moyen", pts:["d3"], img:"fusee"},
+      {nom:"Le grand reportage", niveau:"difficile", pts:["trip"], img:"fusee"},
+    ],
+  },
+  {
+    n: 2,
+    titre: "La rose des vents",
+    url: "seances/ce1/seance-2/index.html",
+    cle: "arcade-ce1-seance2",
+    max: 20,
+    image: "fusee",
+    decor: [["terre", "left:8%;top:10%;width:16%"], ["prof", "left:34%;top:20%;width:24%"]],
+    resume: "En Bretagne, la boussole du Professeur s'est cassée ! Avec la rose des vents (Nord, Sud, Est, Ouest), aide-le à retrouver les trois morceaux et à rejoindre le phare. Avec le demi-tour, « turn left » et le soleil qui se lève à l'Est.",
+    mot: "DIRECTION",
+    en: {titre: "The compass rose", resume: "In Brittany, the Professor's compass broke! With the compass rose (North, South, East, West), help him find the three pieces and reach the lighthouse. With the half turn, \"turn left\" and the sun rising in the East.", mot: "DIRECTION",
+      ecrans: {intro:"The story", step2:"The riddles", hub:"The compass", defi1:"Challenge 1 · Head for the lighthouse", defi2:"Challenge 2 · The forgotten direction", defi3:"Challenge 3 · The pieces", final:"The great trip to the lighthouse", bilan:"The summary"},
+      etapes: ["The riddles: North, half turn, English, the sun", "Challenge 1 · Head for the lighthouse", "Challenge 2 · The forgotten direction", "Challenge 3 · The pieces", "The great trip to the lighthouse"]},
+    ecrans: {intro:"L'histoire", step2:"Les devinettes", hub:"La boussole", defi1:"Défi 1 · Cap au phare", defi2:"Défi 2 · La direction oubliée", defi3:"Défi 3 · Les morceaux", final:"Le grand voyage au phare", bilan:"Le bilan"},
+    etapes: [
+      {nom:"Les devinettes : Nord, demi-tour, anglais, soleil", niveau:"facile", pts:["q1","q2","q3","q4"], img:"terre"},
+      {nom:"Défi 1 · Cap au phare", niveau:"facile", pts:["d1"], img:"fusee"},
+      {nom:"Défi 2 · La direction oubliée", niveau:"moyen", pts:["d2"], img:"fusee"},
+      {nom:"Défi 3 · Les morceaux", niveau:"moyen", pts:["d3"], img:"fusee"},
+      {nom:"Le grand voyage au phare", niveau:"difficile", pts:["trip"], img:"fusee"},
+    ],
+  },
+  {
+    n: 3,
+    titre: "L'itinéraire du facteur",
+    url: "seances/ce1/seance-3/index.html",
+    cle: "arcade-ce1-seance3",
+    max: 20,
+    image: "fusee",
+    decor: [["prof", "left:30%;top:20%;width:24%"], ["lune", "right:10%;top:10%;width:12%"]],
+    resume: "Colette la factrice a perdu trois lettres, et son itinéraire a des bugs ! Aide-la à trouver les flèches qui manquent, puis écris toute la tournée. Avec les centaines, « twenty » et le courrier d'autrefois, qui voyageait à cheval.",
+    mot: "ITINÉRAIRE",
+    en: {titre: "The postman's route", resume: "Colette the postwoman lost three letters, and her route has bugs! Help her find the missing arrows, then write the whole round. With hundreds, \"twenty\" and the mail of the past, which travelled on horseback.", mot: "ROUTE",
+      ecrans: {intro:"The story", step2:"The riddles", hub:"The mailbag", defi1:"Challenge 1 · The forgotten arrow", defi2:"Challenge 2 · The long routes", defi3:"Challenge 3 · The round", final:"The big round", bilan:"The summary"},
+      etapes: ["The riddles: bug, hundred, twenty, history", "Challenge 1 · The forgotten arrow", "Challenge 2 · The long routes", "Challenge 3 · The round", "The big round"]},
+    ecrans: {intro:"L'histoire", step2:"Les devinettes", hub:"La sacoche", defi1:"Défi 1 · La flèche oubliée", defi2:"Défi 2 · Les longs itinéraires", defi3:"Défi 3 · La tournée", final:"La grande tournée", bilan:"Le bilan"},
+    etapes: [
+      {nom:"Les devinettes : bug, centaine, twenty, histoire", niveau:"facile", pts:["q1","q2","q3","q4"], img:"terre"},
+      {nom:"Défi 1 · La flèche oubliée", niveau:"facile", pts:["d1"], img:"fusee"},
+      {nom:"Défi 2 · Les longs itinéraires", niveau:"moyen", pts:["d2"], img:"fusee"},
+      {nom:"Défi 3 · La tournée", niveau:"moyen", pts:["d3"], img:"fusee"},
+      {nom:"La grande tournée", niveau:"difficile", pts:["trip"], img:"fusee"},
+    ],
+  }
+];
 
 const BLOCS = [
   {picto:"seq",    fr:"En avant, marche !",        en:"Forward, march!"},
@@ -318,6 +385,21 @@ const NOTIONS = {
     notions: ["Révision : boucles imbriquées", "Condition + nombre exact de tours de boucle", "Comparaison (carburant < 3)", "Variables avec des boucles imbriquées", "Débogage : valeur de départ, nombre de tours, condition inversée"],
     competences: ["Réinvestir boucles, conditions et variables dans des problèmes plus complexes", "Calculer le nombre exact de tours d'une boucle", "Raisonner sur des cas pièges (condition fausse, ligne hors de la condition)", "Écrire un programme optimisé (5 lignes max)", "Trouver et corriger trois bugs de nature différente"],
   },
+  "ce1:1": {
+    objectif: "Écrire une séquence dans le bon ordre : passer par un endroit avant d'arriver.",
+    notions: ["Séquence : des instructions dans le bon ordre", "Point de passage : la photo d'abord, le journal ensuite", "Contourner un obstacle", "Bug : une flèche oubliée"],
+    competences: ["Écrire un trajet qui passe par un ou deux points de passage", "Éviter les obstacles", "Compléter un programme auquel il manque une flèche", "Additionner des dizaines (20 + 30)", "Comprendre « Hello, I'm 7! »", "Reconnaître le drapeau français"],
+  },
+  "ce1:2": {
+    objectif: "Se diriger sur une carte avec les points cardinaux.",
+    notions: ["Les points cardinaux : Nord en haut, Sud en bas, Est à droite, Ouest à gauche", "Direction et flèches du programme", "Quart de tour et demi-tour", "Bug : une direction oubliée"],
+    competences: ["Associer chaque flèche à un point cardinal", "Écrire un trajet vers le Nord-Est ou le Sud-Ouest", "Compléter un programme auquel il manque une direction", "Passer par des points de passage en évitant les obstacles", "Comprendre « turn left / turn right »", "Savoir que le soleil se lève à l'Est"],
+  },
+  "ce1:3": {
+    objectif: "Corriger un itinéraire qui n'arrive pas à la bonne adresse.",
+    notions: ["Itinéraire : le chemin écrit en flèches", "Bug : une flèche oubliée", "Déboguer : trouver l'erreur, puis la réparer", "Points de passage et obstacles"],
+    competences: ["Suivre un programme flèche par flèche pour prévoir où il s'arrête", "Trouver et ajouter la flèche qui manque", "Écrire un long itinéraire qui passe par plusieurs lettres", "Savoir que 100 = 10 dizaines", "Lire « twenty, thirty » en anglais", "Savoir comment voyageait le courrier autrefois"],
+  }
 };
 window.NOTIONS = NOTIONS;
 

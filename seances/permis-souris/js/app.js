@@ -21,7 +21,7 @@ const MOUSE_SRC="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjAwIDcwMCIge
 /* Mascotte Professeur Pile Poil — PLACEHOLDER temporaire.
    Pour remettre ta vraie mascotte : remplace la valeur ci-dessous
    par "data:image/png;base64,XXXX" (ta vraie image). */
-KOMPA_SRC="assets/images/kompaSrc.webp";
+KOMPA_SRC="/commun/marque/professeur.webp";   // même Professeur que dans les KodeQuests
 
 /* Nom affiché/lu de la mascotte. Les identifiants techniques (kompaEl, kompaPeekImg, KOMPA_SRC,
    classes CSS .kompa-*, noms de fichiers) restent inchangés : seul le texte visible porte ce nom. */
@@ -58,8 +58,7 @@ const CONFIG = {
   ui: {
     progressLabel:"NIVEAU A",
     btnRetour:"◀ Retour",
-    btnSuivant:"Suivant ▶",
-    btnOuvrir:"Ouvrir les portes ▶",
+        btnOuvrir:"Ouvrir les portes ▶",
     btnCommencer:"C'est parti ▶",
     legendeEcoute:"🔊 Écoute bien le "+PROF_NOM+" !",
     titreNotion:"Le Permis de la Souris",
@@ -100,26 +99,8 @@ const CONFIG = {
 let sonOn=true, frVoice=null, AC=null;
 const sonBtn=document.getElementById('sonBtn');
 sonBtn.onclick=()=>{ sonOn=!sonOn; sonBtn.textContent=sonOn?'Son : activé':'Son : coupé'; sonBtn.classList.toggle('on',!sonOn); if(!sonOn){ if(window.speechSynthesis) speechSynthesis.cancel(); stopOral(); } if(sonOn){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} try{ speechSynthesis.resume(); }catch(e){} } if(!sonOn){ musiqueStop(); } else { musiqueStart(); musiqueDuck(!(pqEl && pqEl.classList.contains('on'))); } };
-function pickVoice(){
-  const v=speechSynthesis.getVoices();
-  const fr=v.filter(x=>x.lang&&x.lang.toLowerCase().startsWith('fr'));
-  // Préférer une voix masculine française (noms varient selon l'appareil)
-  const males=['thomas','paul','nicolas','daniel','henri','jean','antoine','guy','rémy','remy','google français'];
-  frVoice = fr.find(x=>males.some(n=>x.name.toLowerCase().includes(n)))
-         || fr.find(x=>/(male|homme)/i.test(x.name))
-         || fr[0] || null;
-}
-if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
-function estimDuree(t){ return t? Math.max(2500, Math.min(70000, t.length*62)) : 3500; }
-function parle(t, onend){
-  const fin=()=>{ if(onend){ const f=onend; onend=null; f(); } };
-  if(!sonOn||!('speechSynthesis'in window)||!t){ if(onend) setTimeout(fin, sonOn?estimDuree(t):4000); return; }
-  try{ speechSynthesis.cancel(); }catch(e){}
-  const u=new SpeechSynthesisUtterance(t); u.lang='fr-FR'; if(frVoice)u.voice=frVoice; u.rate=0.9; u.pitch=0.8;
-  if(onend){ u.onend=fin; setTimeout(fin, estimDuree(t)+5000); }
-  try{ speechSynthesis.resume(); }catch(e){}
-  setTimeout(()=>{ try{ speechSynthesis.speak(u); }catch(e){} }, 70);
-}
+/* Voix : uniquement les fichiers mp3 enregistrés (assets/audio), jamais la voix de synthèse du navigateur. */
+function parle(t, onend){ if(onend) setTimeout(onend, 2500); }
 
 /* Lecture des répliques enregistrées (voix Paul K) — désactivée (navigation manuelle) */
 const oralAudio=new Audio(); oralAudio.preload="auto";
@@ -598,7 +579,7 @@ function renderBadge(){
   els={ titre:document.getElementById('titre') };
   bipOk();
   pqSetFait('A');   // niveau A validé → débloque la suite dans le parcours
-  jouerEcran(7, null, null);
+  jouerEcran(7, null, ()=>{ clearTempo(); tempoTimer=setTimeout(ouvrirParcours, 1500); });   // fin du niveau : retour à la carte des niveaux
 }
 
 /* (Mode édition retiré) */
@@ -677,8 +658,8 @@ function pqNoeud(data, etat, isPermis){
     const coche=etat==='valide'?'<span class="pq-coche">✓</span>':'';
     const cadenas=etat==='verrou'?'<span class="pq-cadenas">🔒</span>':'';
     rondInner = `<span class="pq-lvl">Niveau</span><span class="pq-lettre">${data.lettre}</span>${coche}${cadenas}`;
-    if(etat==='encours') cta='<button class="pq-cta">▶ Commencer</button>';
-    else if(etat==='valide') cta='<button class="pq-cta">↺ Rejouer</button>';
+    if(etat==='encours') cta='<button class="pq-cta commencer">▶ Commencer</button>';
+    else if(etat==='valide') cta='<button class="pq-cta rejouer">↺ Start</button>';
   }
   div.innerHTML=`
     <div class="pq-rond" role="button" tabindex="0" ${isPermis?'':`style="background:${data.couleur}"`}>
@@ -694,7 +675,7 @@ function pqNoeud(data, etat, isPermis){
 }
 
 function renderParcours(){
-  if(pqLogo && !pqLogo.firstChild){ const appLogo=document.querySelector('header .logo svg'); if(appLogo){ const c=appLogo.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id')); pqLogo.appendChild(c); } }
+  if(pqLogo && !pqLogo.firstChild){ const appLogo=document.querySelector('header .logo svg, header .logo img'); if(appLogo){ const c=appLogo.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id')); pqLogo.appendChild(c); } }
   if(pqKompaBody && typeof KOMPA_SRC!=='undefined' && KOMPA_SRC){ pqKompaBody.innerHTML=kompaEl('', null, 'parcours'); }
   pqRendreSegments();
   pqNodes.innerHTML='';
@@ -794,7 +775,6 @@ function installerBoutonAdmin(){
 }
 function debloqueAudio(){
   try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){}
-  if('speechSynthesis' in window){ try{ speechSynthesis.resume(); const w=new SpeechSynthesisUtterance('Go'); w.lang='fr-FR'; w.volume=0; speechSynthesis.speak(w); }catch(e){} }
 }
 
 /* ===== PAGE FINALE : obtention du Permis de la Souris ===== */
@@ -895,7 +875,7 @@ function pfOuvrir(){
   if(pqEl) pqEl.classList.remove('on');
   pfMarquerFin();
   installerBoutonAdminPF();
-  if(pfLogo && !pfLogo.firstChild){ const appLogo=document.querySelector('header .logo svg'); if(appLogo){ const c=appLogo.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id')); pfLogo.appendChild(c); } }
+  if(pfLogo && !pfLogo.firstChild){ const appLogo=document.querySelector('header .logo svg, header .logo img'); if(appLogo){ const c=appLogo.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id')); pfLogo.appendChild(c); } }
   let info=null; try{ const r=localStorage.getItem(PF_INFO_KEY); if(r) info=JSON.parse(r); }catch(e){}
   if(info && info.prenom){ pfAfficherCongrats(info.prenom); }
   else { pfForm.style.display='flex'; pfCongrats.style.display='none'; if(pfPrenomInp) pfPrenomInp.value=''; if(pfNomInp) pfNomInp.value=''; }
@@ -955,7 +935,7 @@ const NB = (function(){
   function jouerB(i, onEnd){
     const src=NB_AUDIO[i];
     // Tant qu'aucun audio n'est fourni, on NE declenche PAS l'enchainement : la nav Prec./Suiv. reste la main.
-    if(!src||!sonOn) return;
+    if(!src||!sonOn){ if(onEnd) bTempo(3000, onEnd); return; }
     try{
       nbAudioEl.pause(); nbAudioEl.currentTime=0; nbAudioEl.onended=null;
       nbAudioEl.src=src;
@@ -976,7 +956,7 @@ const NB = (function(){
     }catch(e){ if(onEnd) bTempo(1200, onEnd); }
   }
   function bAudioPret(){ return NB_AUDIO.some(Boolean); }
-  function bSuite(){ if(bAudioPret()) bAllerA(bEtape+1); }
+  function bSuite(){ bAllerA(bEtape+1); }
 
   let bEtape=0, bRaf=null, bTempoId=null;
   function mainEl(){ return document.getElementById('main'); }
@@ -1008,7 +988,7 @@ const NB = (function(){
       ${kompaCentre('gauche')}
     </div>`;
     kompaParleOn();
-    jouerB(0);
+    jouerB(0, bSuite);
   }
 
   /* ===== Écran 2 — démo sur le trackpad : doigt gauche maintient, doigt droit glisse ===== */
@@ -1069,7 +1049,7 @@ const NB = (function(){
       window.lapRaf=requestAnimationFrame(anim);
     };
     window.lapRaf=requestAnimationFrame(anim);
-    jouerB(1);
+    jouerB(1, bSuite);
   }
 
   /* ===== Mission 1 — labyrinthe : flèche à l'entrée, puis papillon confiné aux allées =====
@@ -1262,7 +1242,7 @@ const NB = (function(){
       </div>
     </div>`;
     bipOk(); try{ pqSetFait('B'); }catch(_){}
-    jouerB(5);
+    jouerB(5, ()=>bTempo(1500, ouvrirParcours));   // fin du niveau : retour à la carte des niveaux
   }
 
   const bParcours=[ bPresentation, bDemo, bMission1, bMission2, bMission3, bBadge ];
@@ -1361,7 +1341,7 @@ const NC = (function(){
   function jouerC(i, onEnd){
     const src=NC_AUDIO[i];
     // Tant qu'aucun audio n'est fourni, on NE declenche PAS l'enchainement : la nav Prec./Suiv. reste la main.
-    if(!src||!sonOn) return;
+    if(!src||!sonOn){ if(onEnd) cTempo(3000, onEnd); return; }
     try{
       ncAudioEl.pause(); ncAudioEl.currentTime=0; ncAudioEl.onended=null;
       ncAudioEl.src=src;
@@ -1385,7 +1365,7 @@ const NC = (function(){
      affichee et pilote le passage d'une slide a l'autre. Des qu'un audio est renseigne, l'enchainement
      devient automatique (comme au niveau A) et la nav disparait. */
   function cAudioPret(){ return NC_AUDIO.some(Boolean); }
-  function cSuite(){ if(cAudioPret()) allerCA(cEtape+1); }
+  function cSuite(){ allerCA(cEtape+1); }
 
   let cEtape=0, cRaf=null, cTempoId=null, cTempoId2=null, ncOverlayResize=null;
   function mainEl(){ return document.getElementById('main'); }
@@ -1939,19 +1919,11 @@ const NC = (function(){
         <div class="medaille-img" style="font-size:clamp(70px,12vw,130px)">🏅</div>
         <h1 id="titre">Bravo !</h1>
         <div class="kompa-bulle sans-queue" style="position:static; white-space:pre-line; max-width:min(640px,64vw)">${CFG.badge.ecran}</div>
-        <button class="btn" id="mcSuivantBtn" style="opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease">Suivant ▶</button>
       </div>
     </div>`;
     bipOk(); try{ pqSetFait('C'); }catch(_){}
     try{ if(typeof pfMarquerFin==='function') pfMarquerFin(); }catch(_){}
-    cTempo(1800, ()=>{
-      const b=document.getElementById('mcSuivantBtn');
-      if(b){
-        b.style.opacity='1'; b.style.transform='translateY(0)'; if(typeof bipOk==='function') bipOk();
-        b.addEventListener('click', ()=>{ bipClic(); if(typeof pfOuvrir==='function') pfOuvrir(); });
-      }
-    });
-    jouerC(7);
+    jouerC(7, ()=>cTempo(1200, ()=>{ if(typeof pfOuvrir==='function') pfOuvrir(); }));   // fin du parcours : page du Permis
   }
 
   const cParcours=[ cPresentation, cPhaseTest, cMission1, cMission2, cPresentationScroll, cMission3A, cMission4, cBadge ];

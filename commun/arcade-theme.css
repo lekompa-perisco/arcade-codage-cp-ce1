@@ -232,3 +232,15 @@ image[href$="professeur.webp"]{image-rendering:auto}
 .en-admin{position:fixed;top:14px;left:16px;z-index:30;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--anthracite);color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 4px 0 #1d1e25}
 .en-admin:hover{background:var(--anthracite-clair)}
 .entree[hidden] .en-admin{display:none}
+
+/* Le Professeur dit « appuie sur le bouton vert » : boutons Start des défis et boutons qui lancent le programme en vert */
+.btn.go.startbtn,.btn.go.run{background:var(--vert);color:#fff;box-shadow:0 5px 0 var(--vert-flanc)}
+.btn.go.startbtn:hover,.btn.go.run:hover{box-shadow:0 7px 0 var(--vert-flanc)}
+.btn.go.startbtn:active,.btn.go.run:active{box-shadow:0 0 0 var(--vert-flanc)}
+
+/* Cartes du KodeBook : toutes en bleu ; une KodeQuest validée montre son résultat sur le bouton */
+.scard.done,.scard.open{background:var(--profond);box-shadow:0 12px 0 var(--profond-flanc)}
+.scard .ribbon.done{color:var(--jaune)}
+.btn.go.start.valide{background:#fff;color:var(--vert);box-shadow:0 5px 0 var(--flanc-blanc);font-size:clamp(16px,2vw,22px)}
+.btn.go.start.valide:hover{box-shadow:0 7px 0 var(--flanc-blanc)}
+.btn.go.start.valide:active{box-shadow:0 0 0 var(--flanc-blanc)}

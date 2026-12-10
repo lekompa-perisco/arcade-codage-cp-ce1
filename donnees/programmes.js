@@ -90,9 +90,9 @@
 
   /* ---------- CE1 ---------- */
   remplir('ce1', [
-    ["Séquences", "Le robot reporter", "Instructions relatives : « avancer de… », « pivoter d'un quart de tour ».", "Programmer un déplacement avec avancer et pivoter.", "Révision des nombres jusqu'à 100.", "Hello, I'm 7.", "Le plan du quartier."],
-    ["Séquences", "Quart de tour !", "Tourner sur soi d'un quart de tour à droite ou à gauche.", "Prévoir où regarde le robot après chaque virage.", "Quart de tour, demi-tour.", "Turn left / turn right", "La rose des vents."],
-    ["Séquences · Debug", "L'itinéraire du facteur", "Trouver l'erreur dans un itinéraire.", "Corriger un programme qui n'arrive pas à la bonne adresse.", "Les centaines.", "Numbers : twenty, thirty…", "Le quartier et ses métiers."],
+    ["Séquences", "Le robot reporter", "Une séquence : des instructions dans le bon ordre, avec des points de passage.", "Écrire un trajet qui passe par la photo avant d'arriver au journal.", "Additionner des dizaines : 20 + 30.", "Hello, I'm 7!", "Le village et sa mairie ; le drapeau bleu, blanc, rouge."],
+    ["Séquences", "La rose des vents", "Les directions : haut = Nord, bas = Sud, droite = Est, gauche = Ouest.", "Programmer un trajet en suivant les points cardinaux.", "Quart de tour, demi-tour.", "Turn left / turn right", "La rose des vents ; le soleil se lève à l'Est ; les phares de Bretagne."],
+    ["Séquences · Debug", "L'itinéraire du facteur", "Trouver et réparer l'erreur dans un itinéraire.", "Corriger un programme qui n'arrive pas à la bonne adresse.", "Les centaines : 100 = 10 dizaines.", "Numbers: ten, twenty, thirty…", "Les métiers du quartier ; autrefois, le courrier voyageait à cheval."],
     ["Séquences", "15 instructions, 4 virages", "Un programme long : jusqu'à 15 instructions dont 4 virages.", "Écrire un long trajet sans se tromper.", "Additionner trois nombres.", "How's the weather? It's sunny.", "La météo et les saisons."],
     ["Séquences · Challenge", "Le plus court chemin", "Optimiser : faire pareil avec moins d'instructions.", "Trouver le programme le plus court.", "Comparer et ranger les nombres jusqu'à 1 000.", "Long / short", "Près, loin : les distances."],
     ["Séquences · Items", "La boîte à goûter", "Une action « ramasser » dans un trajet.", "Ramasser les bons aliments en route.", "La table de 2.", "Food : I like… / I don't like…", "Une alimentation équilibrée."],

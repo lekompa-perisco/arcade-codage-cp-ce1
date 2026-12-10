@@ -1,8 +1,5 @@
 {
  "theme": {
-  "--nuit": "#031d6d",
-  "--lavande-claire": "#e1e4f4",
-  "arrondi": 1.3,
   "taille": 0.8
  },
  "textes": {

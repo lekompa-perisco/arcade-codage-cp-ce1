@@ -1,0 +1,48 @@
+/* =====================================================================
+   Le Permis de la Souris aux couleurs de L'Arcade (comme les KodeQuests) :
+   fond nuit, police Bungee, logo L'Arcade, boutons en relief.
+   Chargé après style.css.
+   ===================================================================== */
+@font-face{font-family:"Bungee";font-style:normal;font-weight:400;font-display:block;src:url(/commun/polices/bungee.woff2) format("woff2")}
+@font-face{font-family:"Hubot Sans";font-style:normal;font-weight:200 900;font-stretch:75% 125%;font-display:block;src:url(/commun/polices/hubot-sans.woff2) format("woff2")}
+:root{
+  --nuit:#0b1a5c; --nuit-2:#13288a; --jaune:#ffcf00; --jaune-flanc:#c99f00; --lavande:#cfd6ff; --a-cyan:#1ff2e3;
+  --rouge:#e30613; --bleu:#00a0df; --orange:#f28c00; --ciel:var(--nuit);
+  --f-pixel:"Bungee","Arial Black",sans-serif; --f-read:"Hubot Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html,body{background:var(--nuit)}
+body{font-family:var(--f-read);color:#fff;-webkit-font-smoothing:antialiased}
+header{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.10)}
+.logo{display:block;line-height:0}
+.logo img{height:clamp(40px,6vh,52px);width:auto;display:block}
+.logo:focus-visible{outline:4px solid var(--a-cyan);outline-offset:4px}
+h1,h2,#parcours .pq-h1,#permisFinal .pq-h1{font-family:var(--f-pixel);font-weight:400;color:var(--jaune);letter-spacing:.01em}
+.progress .label{color:var(--lavande)!important;font-family:var(--f-pixel);font-weight:400}
+.steps .track{background:rgba(255,255,255,.18)}
+.steps .trackfill{background:var(--jaune)}
+.steps .snode{background:var(--nuit-2);color:#fff;border-color:#000}
+.steps .snode.done{background:var(--jaune);color:#000}
+.steps .snode.cur{background:var(--jaune);color:#000;border-color:var(--jaune)}
+.tbtn{font-family:var(--f-pixel);font-weight:400;background:#fff;color:#1b1b1e;border:0;border-radius:12px;box-shadow:0 4px 0 #aab1d6}
+.tbtn.on{background:var(--rouge);color:#fff;box-shadow:0 4px 0 #9e0410}
+.btn{font-family:var(--f-pixel);font-weight:400;border:0;border-radius:12px;background:var(--jaune);color:#1b1b1e;box-shadow:0 5px 0 var(--jaune-flanc)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--jaune-flanc)}
+/* les cartes blanches (consignes, trackpad) gardent un texte foncé */
+.ecran,.kompa-bulle,.pf-carte,.record-card,#parcours .pq-cadre{color:#1b1b1e;border-radius:12px}
+#parcours,#permisFinal{background:var(--nuit)!important}
+#parcours .pq-logo img,#permisFinal .pq-logo img{height:clamp(30px,5vh,48px);width:auto;display:block}
+#parcours .pq-ctxt{color:var(--lavande)}
+#parcours .pq-ctxt span{color:var(--jaune);font-family:var(--f-pixel)}
+#parcours .pq-tete{background:var(--nuit-2);font-family:var(--f-pixel);font-weight:400}
+#parcours .pq-corps{color:var(--nuit-2)}
+#parcours .pq-route path{stroke:#000}
+.pf-carte h2,.pf-carte h1{color:var(--nuit-2)}
+/* textes posés directement sur le fond nuit : clairs */
+.device .dname,.pres-row .device .dname,.timerlabel,.nb-aide,#parcours .pq-titre{color:var(--lavande)!important}
+/* boutons de la carte des niveaux : Commencer en orange, Rejouer en vert */
+#parcours .pq-cta.commencer{background:#f28c00;color:#fff}
+#parcours .pq-cta.rejouer{background:#1aa638;color:#fff}
+/* encadré « Niveaux validés » (fond blanc) : texte foncé */
+#parcours .pq-ctxt{color:#13288a!important}
+#parcours .pq-ctxt span{color:#1b1b1e!important}
+#parcours .pq-corps{white-space:pre-line}
