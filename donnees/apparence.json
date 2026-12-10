@@ -10,9 +10,12 @@
    "Générer les voix et publier ▶": "Publier ▶",
    "« ✎ Modifier » : titre, résumé, mot du jour, étapes, notions, compétences, image. « Contenu du jeu » : ce que dit le Professeur (script oral) et la vidéo de l'histoire. Pour les couleurs et les textes du site : le bouton « ✎ Éditeur » en bas à droite.": "« Modifier » : titre, résumé, mot du jour, étapes, notions, compétences, image. \n« Contenu du jeu » : ce que dit le Professeur (script oral) et la vidéo de l'histoire. Pour les couleurs et les textes du site : le bouton « ✎ Éditeur » en bas à droite.",
    "Contenu du jeu": "Tester le j",
-   "PÉRIODE 1": ""
+   "PÉRIODE 1": "",
+   "Permis obtenu — bravo, les Kompagnons !": "Permis obtenu - GG Kompagnon !"
   },
-  "en": {}
+  "en": {
+   "Permis obtenu — bravo, les Kompagnons !": "License obtained – GG Kompagnon!"
+  }
  },
  "images": {},
  "masques": {}

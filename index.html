@@ -570,7 +570,7 @@ const UIL = () => langue;   // langue du cahier
 const I18N = {
   fr: {last:"TU ÉTAIS ICI LA DERNIÈRE FOIS", next:"TA PROCHAINE KODEQUEST", seance:"KodeQuest", SEANCE:"KODEQUEST", resume:"Reprendre", start:"Commencer",
        rDone:"KODEQUEST VALIDÉE ★", rOpen:"À TOI DE JOUER !", rLock:"PAS ENCORE TON TOUR", rSoon:"BIENTÔT", bOk:"RÉUSSI ✓", bLock:"PAS ENCORE", bTodo:"À FAIRE",
-       soon:"Bientôt", mot:"Le mot du jour :", lockNote:"Cette KodeQuest s'ouvre plus tard : réussis d'abord les KodeQuests d'avant.", replay:"Start", play:"Start",
+       soon:"Bientôt", mot:"Le mot du jour :", lockNote:"Cette KodeQuest s'ouvre plus tard : réussis d'abord les KodeQuests d'avant.", replay:"↺ Rejouer", play:"Start",
        soonText:"Cette KodeQuest arrive bientôt ! Le Professeur Pile Poil prépare la suite de l'aventure.", soonNote:"Continue les KodeQuests d'avant en attendant.",
        validated: n => `${n} / ${TOTAL} validée${n > 1 ? 's' : ''}`, title:"MON CAHIER DE CODE", track:"PARCOURS CODAGE", prev:"◀ KodeQuest précédente", nextBtn:"KodeQuest suivante ▶", pts:"KodXP",
        facile:"facile", moyen:"moyen", difficile:"difficile",
@@ -585,7 +585,7 @@ const I18N = {
        enErr:"Ce prénom et ce code ne vont pas ensemble. Réessaie !", enDel:"Effacer le dernier chiffre", enHave:"◀ J'ai un code secret", logout:"Déconnexion"},
   en: {last:"YOU WERE HERE LAST TIME", next:"YOUR NEXT KODEQUEST", seance:"KodeQuest", SEANCE:"KODEQUEST", resume:"Resume", start:"Start",
        rDone:"KODEQUEST COMPLETE ★", rOpen:"YOUR TURN TO PLAY!", rLock:"NOT YOUR TURN YET", rSoon:"COMING SOON", bOk:"DONE ✓", bLock:"NOT YET", bTodo:"TO DO",
-       soon:"Coming soon", mot:"Word of the day:", lockNote:"This KodeQuest opens later: complete the KodeQuests before it first.", replay:"Start", play:"Start",
+       soon:"Coming soon", mot:"Word of the day:", lockNote:"This KodeQuest opens later: complete the KodeQuests before it first.", replay:"↺ Play again", play:"Start",
        soonText:"This KodeQuest is coming soon! Professor Pile Poil is preparing the next part of the adventure.", soonNote:"Keep playing the earlier KodeQuests in the meantime.",
        validated: n => `${n} / ${TOTAL} complete`, title:"MY CODING NOTEBOOK", track:"CODING PATH", prev:"◀ Previous KodeQuest", nextBtn:"Next KodeQuest ▶", pts:"KodXP",
        facile:"easy", moyen:"medium", difficile:"hard",
@@ -928,9 +928,8 @@ function fiche(n){
     return `<li><span class="ic"><img src="${A[e.img] || A.fusee}" alt=""></span><span class="nm">${esc(enNames ? enNames[ei] : e.nom)}</span><span class="lv">${esc(tr(e.niveau) || e.niveau)}</span>${bdg}</li>`;
   }).join('');
   const pts = ADMIN ? 0 : points(n);
-  /* KodeQuest validée : le bouton affiche le résultat (« ✓ 85 % », ou « ✓ OK » pour le Permis) au lieu de Start */
-  const resultat = n === 0 || !s.max ? '✓ OK' : `✓ ${Math.min(100, Math.round(pts / (s.max || 20) * 100))} %`;
-  const label = ADMIN ? 'OUVRIR' : st === 'done' ? resultat : (stt.screen && stt.screen !== 'intro' ? tr('resume') : 'START');
+  /* KodeQuest validée : le bouton dit « Rejouer » (et la carte change de style) */
+  const label = ADMIN ? 'OUVRIR' : st === 'done' ? tr('replay') : (stt.screen && stt.screen !== 'intro' ? tr('resume') : 'START');
   const carte = `<div class="scard ${st}">
       <div class="top">${n === 0 ? tr('permisTop') : `${tr('SEANCE')} ${n}`}</div>
       <div class="ribbon ${st}">${ribbon}</div>

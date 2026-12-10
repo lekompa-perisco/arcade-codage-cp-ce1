@@ -21,7 +21,7 @@ const MOUSE_SRC="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjAwIDcwMCIge
 /* Mascotte Professeur Pile Poil — PLACEHOLDER temporaire.
    Pour remettre ta vraie mascotte : remplace la valeur ci-dessous
    par "data:image/png;base64,XXXX" (ta vraie image). */
-KOMPA_SRC="/commun/marque/professeur.webp";   // même Professeur que dans les KodeQuests
+KOMPA_SRC="assets/images/professeur-contour.webp";   // même Professeur que dans les KodeQuests, contour net pour le fond nuit
 
 /* Nom affiché/lu de la mascotte. Les identifiants techniques (kompaEl, kompaPeekImg, KOMPA_SRC,
    classes CSS .kompa-*, noms de fichiers) restent inchangés : seul le texte visible porte ce nom. */
@@ -179,7 +179,11 @@ stepNodes.forEach(el=>{ el.addEventListener('click', ()=>{ if(!pastillesActives(
 function clearInactivite(){ if(inactivite){clearTimeout(inactivite);inactivite=null;} }
 function armeInactivite(key){ clearInactivite(); if(!key) return; inactivite=setTimeout(()=>playOral(key), 5000); }
 let mx=window.innerWidth/2, my=window.innerHeight/2, lastMoveT=0;
-document.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; lastMoveT=performance.now(); if(suiviSouris){ souris.style.left=e.clientX+'px'; souris.style.top=e.clientY+'px'; } if(sinonCourant) armeInactivite(sinonCourant); });
+/* Zoom de la page (réglage « taille » de l'Éditeur) : les coordonnées de la souris et de getBoundingClientRect
+   sont à l'échelle de l'écran, les left/top CSS à l'échelle de la page → on divise par ce zoom avant de placer. */
+function zoomPage(){ const h=document.documentElement; return h.currentCSSZoom || parseFloat(getComputedStyle(h).zoom) || 1; }
+function pxPage(v){ return (v/zoomPage())+'px'; }
+document.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; lastMoveT=performance.now(); if(suiviSouris){ souris.style.left=pxPage(e.clientX); souris.style.top=pxPage(e.clientY); } if(sinonCourant) armeInactivite(sinonCourant); });
 function activerSuivi(on){ suiviSouris=on; souris.style.display=on?'block':'none'; if(on && !souris.style.left){ souris.style.left=(window.innerWidth/2)+'px'; souris.style.top=(window.innerHeight/2)+'px'; } }
 /* === Professeur Pile Poil — vidéos animées (expressions labiales synchronisées à la voix off) ===
    Dépose les fichiers .mp4/.webm à côté d'index.html et renseigne les chemins ci-dessous.
@@ -271,7 +275,7 @@ function renderPresentationNotion(){
       const tp=document.querySelector('.device.tp'), svg=document.querySelector('.device.tp .trackpad-svg');
       if(svg){
         const r=svg.getBoundingClientRect(); const dx=(window.innerWidth/2)-(r.left+r.width/2), dy=(window.innerHeight/2)-(r.top+r.height/2);
-        svg.style.setProperty('--zx',dx+'px'); svg.style.setProperty('--zy',dy+'px');
+        svg.style.setProperty('--zx',pxPage(dx)); svg.style.setProperty('--zy',pxPage(dy));
         svg.classList.add('zoom-tp'); if(tp) tp.classList.add('zoom-tp');
         const ms=document.querySelector('.device.ms'); if(ms) ms.classList.add('zoom-hide');
         setTimeout(()=>{ svg.classList.remove('zoom-tp'); if(tp) tp.classList.remove('zoom-tp'); if(ms) ms.classList.remove('zoom-hide'); }, 3200);
@@ -395,13 +399,7 @@ function renderMission1(){
     <span id="m1Num" style="display:none"></span>
   </div>`;
   const svg=main.querySelector('.lap-svg');
-  (function positionM1Win(){
-    // le message de réussite reste à droite : sa largeur s'adapte pour ne jamais toucher le laptop
-    const win=document.getElementById('m1Win'), card=win.querySelector('.m1-win-card');
-    const gap=20, cardRight=win.getBoundingClientRect().right - parseFloat(getComputedStyle(win).paddingRight||0);
-    const avail=cardRight - (svg.getBoundingClientRect().right + gap);
-    card.style.maxWidth=Math.max(60, avail)+'px';
-  })();
+  // le message de réussite s'affiche au centre, par-dessus le laptop (comme dans les autres missions)
   const cursor=svg.querySelector('#lapCursor'), hand=svg.querySelector('#lapHand');
   const pap=document.createElementNS('http://www.w3.org/2000/svg','image');
   pap.setAttribute('href',PAP_LOWPOLY); pap.setAttribute('width','60'); pap.setAttribute('height','60'); pap.setAttribute('id','lapPap'); pap.setAttribute('transform','translate(370,168)');
@@ -1186,7 +1184,7 @@ const NB = (function(){
     table.style.backgroundImage=`url('${window.__resources.presentoirVide}')`;
     fil.style.backgroundImage=`url('${window.__resources.presentoirComplet}')`;
     fil.style.setProperty('--p','1'); // aperçu initial : guirlande + items déjà en place, rien n'est décollé
-    const placer=(el,rect,px,py)=>{ el.style.left=(rect.left+px/100*rect.width)+'px'; el.style.top=(rect.top+py/100*rect.height)+'px'; };
+    const placer=(el,rect,px,py)=>{ el.style.left=pxPage(rect.left+px/100*rect.width); el.style.top=pxPage(rect.top+py/100*rect.height); };
     MB_ITEMS.forEach((it,i)=>{ placer(document.getElementById('mbObj'+i), table.getBoundingClientRect(), it.tx, it.ty); });
     let actif=false, ranges=0, done=false, held=null;
     const majGuirlande=()=>{ fil.style.setProperty('--p', String(ranges/MB_ITEMS.length)); };
@@ -1201,7 +1199,7 @@ const NB = (function(){
     MB_ITEMS.forEach((it,i)=>{
       const el=document.getElementById('mbObj'+i);
       el.addEventListener('pointerdown', e=>{ if(!actif||done||el.dataset.ok)return; e.preventDefault(); held=i; el.classList.add('tenu'); try{el.setPointerCapture(e.pointerId);}catch(_){}; bipClic(); });
-      el.addEventListener('pointermove', e=>{ if(held!==i)return; el.style.left=e.clientX+'px'; el.style.top=e.clientY+'px'; });
+      el.addEventListener('pointermove', e=>{ if(held!==i)return; el.style.left=pxPage(e.clientX); el.style.top=pxPage(e.clientY); });
       const lacher=e=>{
         if(held!==i)return; held=null; el.classList.remove('tenu');
         const tr=table.getBoundingClientRect();
@@ -1209,7 +1207,7 @@ const NB = (function(){
         const d=Math.hypot((e.clientX||cx)-cx, (e.clientY||cy)-cy);
         if(d<Math.min(tr.width,tr.height)*0.11){
           // L'item remplace uniquement sa propre ombre : les autres ombres restent inchangées.
-          el.style.left=cx+'px'; el.style.top=cy+'px'; el.dataset.ok='1'; el.style.pointerEvents='none'; el.classList.add('pose');
+          el.style.left=pxPage(cx); el.style.top=pxPage(cy); el.dataset.ok='1'; el.style.pointerEvents='none'; el.classList.add('pose');
           ranges++; majGuirlande(); bip(523,0.1);
           if(ranges>=MB_ITEMS.length){
             done=true; majProgB(4); if(typeof bipOk==='function') bipOk();
@@ -1274,7 +1272,7 @@ const NB = (function(){
     const nav=document.getElementById('nbNav'); if(nav) nav.style.display='none';
     const n4=document.querySelector('#steps .snode[data-i="4"]'); if(n4) n4.style.display='';
   }
-  return { lancer:lancer, stop:stop };
+  return { lancer:lancer, stop:stop, aller:bAllerA };   // aller(i) : accès direct à une étape (vérifications)
 })();
 window.NB = NB;
 function lancerNiveauB(){ if(window.NB) window.NB.lancer(); }
@@ -1419,7 +1417,7 @@ const NC = (function(){
     fermerMenuC();
     const menu=document.createElement('div'); menu.className='mc-menu';
     const vx=Math.min(x, window.innerWidth-210), vy=Math.min(y, window.innerHeight-16-options.length*46);
-    menu.style.left=vx+'px'; menu.style.top=vy+'px';
+    menu.style.left=pxPage(vx); menu.style.top=pxPage(vy);
     options.forEach(opt=>{
       const b=document.createElement('button'); b.type='button';
       const ic = opt.img ? `<img class="mc-menu-ic" src="${opt.img}" alt="">` : (opt.emoji ? `<span class="mc-menu-ic" style="font-size:20px; line-height:1">${opt.emoji}</span>` : '');
@@ -1433,7 +1431,7 @@ const NC = (function(){
   /* petit texte flottant de gain (pièces d'or) */
   function gainVole(texte, x, y){
     const g=document.createElement('div'); g.className='mc-gain-vole'; g.textContent=texte;
-    g.style.left=x+'px'; g.style.top=y+'px'; document.body.appendChild(g);
+    g.style.left=pxPage(x); g.style.top=pxPage(y); document.body.appendChild(g);
     setTimeout(()=>g.remove(), 1050);
   }
 
@@ -1445,9 +1443,12 @@ const NC = (function(){
   const ECRAN_VB={ x:140, y:48, w:520, h:298 };
   function ajusterOverlayEcran(lapWrap, svg, overlay){
     const wrapRect=lapWrap.getBoundingClientRect(), svgRect=svg.getBoundingClientRect();
-    const echelle=svgRect.width/800;
-    overlay.style.left=((svgRect.left-wrapRect.left)+ECRAN_VB.x*echelle)+'px';
-    overlay.style.top=((svgRect.top-wrapRect.top)+ECRAN_VB.y*echelle)+'px';
+    // les mesures à l'écran tiennent compte du zoom de la page (réglage « taille » de l'Éditeur) ;
+    // les positions CSS, non : on remet tout à l'échelle de la page
+    const z=(lapWrap.offsetWidth && wrapRect.width) ? wrapRect.width/lapWrap.offsetWidth : 1;
+    const echelle=svgRect.width/z/800;
+    overlay.style.left=((svgRect.left-wrapRect.left)/z+ECRAN_VB.x*echelle)+'px';
+    overlay.style.top=((svgRect.top-wrapRect.top)/z+ECRAN_VB.y*echelle)+'px';
     overlay.style.width=(ECRAN_VB.w*echelle)+'px';
     overlay.style.height=(ECRAN_VB.h*echelle)+'px';
   }
@@ -1465,6 +1466,10 @@ const NC = (function(){
     if(ncOverlayResize) window.removeEventListener('resize', ncOverlayResize);
     ncOverlayResize=()=>ajusterOverlayEcran(lapWrap, svg, overlay);
     window.addEventListener('resize', ncOverlayResize);
+    // recalage dès que le laptop change de taille (fin de l'apparition de l'écran, police chargée…) :
+    // sinon la fenêtre Scratch peut rester décalée hors de l'écran du laptop
+    if(window.ResizeObserver){ const ro=new ResizeObserver(()=>{ if(!overlay.isConnected){ ro.disconnect(); return; } ajusterOverlayEcran(lapWrap, svg, overlay); }); ro.observe(svg); ro.observe(lapWrap); }
+    [0, 120, 400, 900].forEach(ms=>setTimeout(()=>{ if(overlay.isConnected) ajusterOverlayEcran(lapWrap, svg, overlay); }, ms));
 
     const menuHTML=`<div class="mc-demo-menu" id="mcDemoMenu" style="left:60%; top:54%; z-index:3"><div>🍬 Ouvrir</div><div>📋 Copier</div><div>📄 Coller</div></div>`;
     overlay.insertAdjacentHTML('beforeend', menuHTML);
@@ -1956,7 +1961,7 @@ const NC = (function(){
     const nav=document.getElementById('nbNav'); if(nav) nav.style.display='none';
     const n4=document.querySelector('#steps .snode[data-i="4"]'); if(n4) n4.style.display='';
   }
-  return { lancer:lancer, stop:stop };
+  return { lancer:lancer, stop:stop, aller:allerCA };   // aller(i) : accès direct à une étape (vérifications)
 })();
 window.NC = NC;
 function lancerNiveauC(){ if(window.NC) window.NC.lancer(); }

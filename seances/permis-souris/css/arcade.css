@@ -45,4 +45,12 @@ h1,h2,#parcours .pq-h1,#permisFinal .pq-h1{font-family:var(--f-pixel);font-weigh
 /* encadré « Niveaux validés » (fond blanc) : texte foncé */
 #parcours .pq-ctxt{color:#13288a!important}
 #parcours .pq-ctxt span{color:#1b1b1e!important}
-#parcours .pq-corps{white-space:pre-line}
+#parcours .pq-corps{white-space:nowrap}   /* le message tient sur une seule ligne */
+/* le laptop prend toute la place disponible et garde ses proportions (grand écran comme petit).
+   Le haut (9vh) reste libre pour la consigne, posée au-dessus du laptop. */
+.lap-svg{width:min(92vw,calc((91vh - 190px) * 800 / 630))!important;height:auto!important}
+/* message « Bravo, super ! » de la mission du papillon : au centre, comme les autres missions (il était coincé à droite du laptop) */
+#m1Win{justify-content:center!important;align-items:center!important;padding:0!important}
+#m1Win .m1-win-card{max-width:min(460px,90vw)!important}
+/* le Professeur qui passe la tête sort du bas de l'écran */
+.kompa-peek{bottom:0!important}
