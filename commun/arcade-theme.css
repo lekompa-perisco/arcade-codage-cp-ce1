@@ -185,3 +185,45 @@ image[href$="professeur.webp"]{image-rendering:auto}
 #accueil .ac-prof{display:none}
 #accueil{grid-template-columns:minmax(0,560px)}
 #accueil .ac-title{text-align:center}
+
+/* =====================================================================
+   Entrée de l'enfant : « Ton code secret » (prénom + pavé à 4 chiffres), façon app.l-arcade.fr/entree
+   ===================================================================== */
+#app:has(> #entree:not([hidden])) header{position:relative;border-bottom:0;padding-top:8px;min-height:40px}
+#app:has(> #entree:not([hidden])) header > :not(.flag-btn){display:none!important}
+#app:has(> #entree:not([hidden])) header .flag-btn{position:absolute;right:0;top:12px}
+.entree{width:100%;max-width:1060px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vh,30px);padding-bottom:20px}
+.en-logo{height:clamp(84px,13vh,128px);width:auto;image-rendering:auto;display:block}
+.en-grid{width:100%;display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.en-pad{display:flex;flex-direction:column;gap:18px}
+.en-boitier{background:var(--anthracite);border-radius:26px;padding:18px;box-shadow:0 14px 0 #1d1e25,0 22px 0 rgba(0,0,0,.18)}
+.en-ecran{background:#000;border-radius:14px;height:clamp(58px,8vh,72px);display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px}
+.en-ecran i{width:16px;height:16px;border-radius:50%;background:#0f3a2c;transition:background .12s,box-shadow .12s}
+.en-ecran i.on{background:#22e08a;box-shadow:0 0 10px rgba(34,224,138,.7)}
+.en-touches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.en-touches button{font-family:var(--f-pixel);font-size:clamp(16px,2vw,20px);color:#fff;background:var(--anthracite-clair);border:0;border-radius:12px;height:clamp(48px,7vh,60px);
+  box-shadow:0 5px 0 #1d1e25;cursor:pointer;transition:transform .06s,box-shadow .06s}
+.en-touches button:active{transform:translateY(4px);box-shadow:0 1px 0 #1d1e25}
+.en-touches button:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.entree .en-ok{width:100%;min-height:62px;font-size:20px}
+.entree .en-ok:disabled{background:var(--jaune);color:var(--encre);opacity:.55;box-shadow:0 5px 0 var(--jaune-flanc);filter:none}
+.en-texte{display:flex;flex-direction:column;gap:14px;min-width:0}
+.en-texte h1{font-family:var(--f-pixel);font-size:clamp(30px,4.6vw,56px);line-height:1.02;color:#fff;text-shadow:none;margin:0 0 4px}
+.en-lead{margin:0 0 14px;color:var(--lavande-claire);font-size:clamp(17px,1.7vw,21px);line-height:1.45}
+.en-label{font-weight:700;font-size:16px;color:#fff}
+.entree .ac-input{max-width:none;width:100%;font-size:20px;font-weight:500;padding:16px 18px;border:2px solid #c9cdde;border-radius:var(--r-moyen)!important;background:#fbfbfd;color:var(--encre);box-shadow:none}
+.entree .ac-input::placeholder{color:#8a8fa8}
+.entree .ac-input:focus{outline:3px solid var(--jaune);outline-offset:2px}
+.en-err{margin:0;color:#fff;background:rgba(227,6,19,.85);border-radius:10px;padding:10px 14px;font-weight:700;font-size:16px}
+.en-aide{margin:clamp(6px,2vh,18px) 0 0;text-align:center;font-weight:600;font-size:clamp(15px,1.5vw,18px);color:#fff}
+.en-liens{margin:0;display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center}
+.en-liens a{color:var(--jaune);font-weight:700;font-size:clamp(15px,1.5vw,18px)}
+.shake{animation:enShake .35s}
+@keyframes enShake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@media (max-width:760px){
+  .en-grid{grid-template-columns:1fr}
+  .en-texte{order:-1}
+  .en-pad{max-width:330px;width:100%;justify-self:center}
+}
+/* lien « J'ai un code secret » sur l'écran sans code */
+#accueil .admin-link #acAvecCode{margin-right:4px}

@@ -61,6 +61,48 @@ def voice_for(lang):
 API_BASE = os.environ.get('ELEVENLABS_API_BASE', 'https://api.elevenlabs.io')
 MODEL = lambda: first(load_env(), 'ELEVENLABS_MODEL', 'ELEVENLABS_MODEL_ID') or 'eleven_multilingual_v2'
 
+# ---------- comptes des enfants (prénom + code secret à 4 chiffres) ----------
+COMPTES_JS = os.path.join(ROOT, 'donnees', 'comptes.js')
+CLASSES = ['Maternelle', 'CP', 'CE1', 'CE2', 'CM1', 'CM2']
+def norm_prenom(t):
+    import unicodedata
+    t = unicodedata.normalize('NFD', str(t or '')); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
+    return ''.join(c for c in t.lower() if c.isascii() and c.isalnum())
+def empreinte(prenom, code): return hashlib.sha256((norm_prenom(prenom) + ':' + code).encode('utf-8')).hexdigest()
+def lire_comptes():
+    try: txt = open(COMPTES_JS, encoding='utf-8').read()
+    except FileNotFoundError: return []
+    i, j = txt.find('['), txt.rfind(']')
+    return json.loads(txt[i:j + 1]) if i >= 0 and j > i else []
+def ecrire_comptes(lst):
+    head = ("/* Comptes des enfants : prénom + code secret à 4 chiffres.\n"
+            "   Le code n'est pas écrit ici, seulement une empreinte (prénom + code) : le site vérifie l'empreinte.\n"
+            "   Ajouter un compte : python3 server.py --compte \"Prénom\" CE1   (le code est affiché une seule fois).\n"
+            "   Retirer un compte : supprimer sa ligne. Classes : Maternelle, CP, CE1, CE2, CM1, CM2. */\n")
+    body = ',\n'.join('  ' + json.dumps(c, ensure_ascii=False) for c in lst)
+    tmp = COMPTES_JS + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as fh: fh.write(head + 'window.COMPTES = [\n' + body + '\n];\n')
+    os.replace(tmp, COMPTES_JS)
+def creer_compte(prenom, classe, code=None, test=False):
+    import secrets
+    prenom = str(prenom).strip()
+    if not norm_prenom(prenom): raise ValueError('prénom vide')
+    classe = next((c for c in CLASSES if c.lower() == str(classe).strip().lower()), None)
+    if not classe: raise ValueError('classe inconnue : choisis parmi ' + ', '.join(CLASSES))
+    lst = lire_comptes(); pris = {c.get('empreinte') for c in lst}
+    if code is not None:
+        code = str(code)
+        if not (len(code) == 4 and code.isdigit()): raise ValueError('le code doit faire 4 chiffres')
+        if empreinte(prenom, code) in pris: raise ValueError('ce prénom a déjà ce code')
+    else:
+        while True:
+            code = f'{secrets.randbelow(10000):04d}'
+            if empreinte(prenom, code) not in pris and len(set(code)) > 1: break
+    c = {'prenom': prenom, 'classe': classe, 'empreinte': empreinte(prenom, code)}
+    if test: c['test'] = True
+    lst.append(c); ecrire_comptes(lst)
+    return code, classe
+
 # ---------- fichiers d'une séance ----------
 def safe_dir(d):
     d = (d or '').strip('/')
@@ -438,6 +480,14 @@ class Handler(SimpleHTTPRequestHandler):
         return self.send_json({'error': 'inconnu'}, 404)
 
 if __name__ == '__main__':
+    if '--compte' in sys.argv[1:]:   # python3 server.py --compte "Prénom" CLASSE [CODE]
+        a = [x.encode('utf-8', 'surrogateescape').decode('utf-8', 'replace') for x in sys.argv[sys.argv.index('--compte') + 1:]]   # accents tapés dans un terminal mal réglé
+        if len(a) < 2: print('Utilisation : python3 server.py --compte "Prénom" CLASSE   (classes : ' + ', '.join(CLASSES) + ')'); sys.exit(1)
+        try: code, classe = creer_compte(a[0], a[1], a[2] if len(a) > 2 else None)
+        except ValueError as e: print('Compte non créé :', e); sys.exit(1)
+        print(f"Compte créé : {a[0].strip()} ({classe}) · code secret : {code}")
+        print("  Note-le : il n'est écrit nulle part en clair. Publie le site pour que le compte marche en ligne.")
+        sys.exit(0)
     if '--export' in sys.argv[1:]:   # zip du site prêt à déployer, sans lancer le serveur
         r = export_zip()
         print(f"Arcade · export prêt : {r['dest']}")

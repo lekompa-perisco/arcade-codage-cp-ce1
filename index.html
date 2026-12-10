@@ -300,6 +300,34 @@ h2{font-size:clamp(12px,1.8vw,17px);color:var(--cyan);text-shadow:3px 3px 0 var(
     <button class="flag-btn" id="flagBtn"></button>
   </header>
 
+  <!-- Entrée de l'enfant : prénom + code secret à 4 chiffres (comptes dans donnees/comptes.js) -->
+  <section class="entree" id="entree" hidden>
+    <img class="en-logo" src="/commun/marque/logo.svg" alt="L'Arcade, par La Classe 17">
+    <form class="en-grid" id="enForm" autocomplete="off">
+      <div class="en-pad">
+        <div class="en-boitier">
+          <div class="en-ecran" id="enDots" aria-live="polite"><i></i><i></i><i></i><i></i></div>
+          <div class="en-touches" id="enTouches">
+            <button type="button" data-d="1">1</button><button type="button" data-d="2">2</button><button type="button" data-d="3">3</button>
+            <button type="button" data-d="4">4</button><button type="button" data-d="5">5</button><button type="button" data-d="6">6</button>
+            <button type="button" data-d="7">7</button><button type="button" data-d="8">8</button><button type="button" data-d="9">9</button>
+            <button type="button" data-d="del" id="enDel" aria-label="Effacer le dernier chiffre">◀</button><button type="button" data-d="0">0</button><span></span>
+          </div>
+        </div>
+        <button type="submit" class="btn go en-ok" id="enOk" disabled>OK</button>
+      </div>
+      <div class="en-texte">
+        <h1 id="enTitle">TON CODE SECRET</h1>
+        <p class="en-lead" id="enLead">Pour entrer dans l'Arcade, il te faut juste ton prénom et ton code à quatre chiffres.</p>
+        <label class="en-label" for="enPrenom" id="enNameL">Ton prénom</label>
+        <input id="enPrenom" class="ac-input" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Écris ton prénom">
+        <p class="en-err" id="enErr" role="alert" hidden></p>
+      </div>
+    </form>
+    <p class="en-aide" id="enHelp">Tu n'as pas ton code ? Demande-le à ton parent ou à ton école.</p>
+    <p class="en-liens"><a href="#" id="enSansCode">Je n'ai pas encore de code</a><a href="#admin" id="enAdulte">Tu es un adulte ? Entre par ici.</a></p>
+  </section>
+
   <section class="paper accueil" id="accueil" hidden>
     <img class="ac-prof" id="acProf" alt="Le Professeur Pile Poil">
     <div class="ac-form">
@@ -311,7 +339,7 @@ h2{font-size:clamp(12px,1.8vw,17px);color:var(--cyan);text-shadow:3px 3px 0 var(
       <div class="ac-reprise" id="acReprise" hidden><div class="ac-q" id="acRepQ">Il reprend à quelle séance ?</div><p class="note" id="acRepNote"></p><div class="ac-classes" id="acSeances"></div></div>
       <div class="actions"><button class="btn go" id="acGo" disabled>C'est parti ▶</button></div>
     </div>
-    <p class="admin-link">Vous êtes admin ? <a href="#admin">Cliquez ici</a></p>
+    <p class="admin-link"><a href="#" id="acAvecCode">◀ J'ai un code secret</a> · Vous êtes admin ? <a href="#admin">Cliquez ici</a></p>
   </section>
 
   <!-- Écran PROGRESSION : la carte + « Continuer » -->
@@ -353,6 +381,7 @@ h2{font-size:clamp(12px,1.8vw,17px);color:var(--cyan);text-shadow:3px 3px 0 var(
 
 <script src="/donnees/parcours.js"></script>
 <script src="/donnees/parcours-perso.js"></script>
+<script src="/donnees/comptes.js"></script>
 <script>
 /* L'enfant (prénom + classe) est demandé sur la page d'accueil et gardé sur la tablette.
    CP, CE1, CE2 ou classe non choisie : parcours CP · CE1 ; CM1 ou CM2 : parcours CM1 · CM2. */
@@ -380,7 +409,10 @@ const I18N = {
        lgDone:"réussi", lgOpen:"à jouer", lgLock:"à venir", lgProj:"grand projet", bloc:"Bloc",
        repQ:"Il reprend à quelle séance ?", repNote:"Les séances d'avant seront validées avec tous les points.",
        mapTitle:"MA PROGRESSION", hello: p => `Bonjour ${p} !`, continueBtn:"Continuer", allDone:"Bravo, tu as fini toutes les séances qui existent pour l'instant !",
-       zoomIn:"Zoomer", zoomOut:"Dézoomer", zoomReset:"Revenir à la carte entière", today:"LA SÉANCE DU JOUR", backMap:"◀ Ma progression", loading:"CHARGEMENT"},
+       zoomIn:"Zoomer", zoomOut:"Dézoomer", zoomReset:"Revenir à la carte entière", today:"LA SÉANCE DU JOUR", backMap:"◀ Ma progression", loading:"CHARGEMENT",
+       enTitle:"TON CODE SECRET", enLead:"Pour entrer dans l'Arcade, il te faut juste ton prénom et ton code à quatre chiffres.", enName:"Ton prénom", enNamePh:"Écris ton prénom",
+       enHelp:"Tu n'as pas ton code ? Demande-le à ton parent ou à ton école.", enNone:"Je n'ai pas encore de code", enAdult:"Tu es un adulte ? Entre par ici.",
+       enErr:"Ce prénom et ce code ne vont pas ensemble. Réessaie !", enDel:"Effacer le dernier chiffre", enHave:"◀ J'ai un code secret"},
   en: {last:"YOU WERE HERE LAST TIME", next:"YOUR NEXT SESSION", seance:"Session", SEANCE:"SESSION", resume:"Resume", start:"Start",
        rDone:"SESSION COMPLETE ★", rOpen:"YOUR TURN TO PLAY!", rLock:"NOT YOUR TURN YET", rSoon:"COMING SOON", bOk:"DONE ✓", bLock:"NOT YET", bTodo:"TO DO",
        soon:"Coming soon", mot:"Word of the day:", lockNote:"This session opens when you complete the previous one.", replay:"Play again", play:"Play",
@@ -392,7 +424,10 @@ const I18N = {
        lgDone:"done", lgOpen:"to play", lgLock:"to come", lgProj:"big project", bloc:"Block",
        repQ:"Which session does the child restart from?", repNote:"Earlier sessions will be marked complete with full points.",
        mapTitle:"MY PROGRESS", hello: p => `Hello ${p}!`, continueBtn:"Continue", allDone:"Well done, you've finished all the sessions available so far!",
-       zoomIn:"Zoom in", zoomOut:"Zoom out", zoomReset:"Show the whole map", today:"TODAY'S SESSION", backMap:"◀ My progress", loading:"LOADING"},
+       zoomIn:"Zoom in", zoomOut:"Zoom out", zoomReset:"Show the whole map", today:"TODAY'S SESSION", backMap:"◀ My progress", loading:"LOADING",
+       enTitle:"YOUR SECRET CODE", enLead:"To enter the Arcade, you just need your first name and your four-digit code.", enName:"Your first name", enNamePh:"Type your first name",
+       enHelp:"Don't have your code? Ask your parent or your school.", enNone:"I don't have a code yet", enAdult:"Are you a grown-up? Come in here.",
+       enErr:"That name and code don't match. Try again!", enDel:"Delete the last digit", enHave:"◀ I have a secret code"},
 };
 const tr = (k, l) => { const v = I18N[l || UIL()][k]; return v != null ? v : I18N.fr[k]; };
 const F = (s, k) => (UIL() === 'en' && s.en && s.en[k] != null) ? s.en[k] : s[k];   // champ d'une séance dans la langue du cahier
@@ -440,7 +475,7 @@ function drawFlag(){
 $('#flagBtn').onclick = () => {
   langue = langue === 'en' ? 'fr' : 'en';
   try { localStorage.setItem(LANGUE_KEY, langue); } catch(e) {}
-  drawFlag(); if (!$('#accueil').hidden) acLabels(); else render();
+  drawFlag(); if (!$('#entree').hidden) enLabels(); else if (!$('#accueil').hidden) acLabels(); else render();
 };
 drawFlag();
 
@@ -592,7 +627,7 @@ function go(e, n, replace){
 window.addEventListener('hashchange', () => route());
 
 function render(){
-  if (!$('#accueil').hidden || !$('#ecranLogin').hidden) return;   // page d'accueil ou connexion admin affichée
+  if (!$('#accueil').hidden || !$('#entree').hidden || !$('#ecranLogin').hidden) return;   // page d'accueil ou connexion admin affichée
   document.documentElement.lang = UIL(); $('#ptsLbl').textContent = tr('pts');
   $('#total').textContent = Array.from({length:TOTAL}, (_,i) => points(i+1)).reduce((a,b) => a + b, 0);
   $('#ecranCarte').hidden = ecran !== 'carte'; $('#ecranSeance').hidden = ecran !== 'seance';
@@ -669,8 +704,31 @@ function fiche(n){
 let ADMIN = false, adminClasse = null;
 const ADMIN_ID = 'fadwa', ADMIN_HASH = 'e7102505a361bfe9f9705a19b29670efe8be7fac579edee989a1a260558cfab3';
 const isAdminLogged = () => { try { return sessionStorage.getItem('arcade-admin') === '1'; } catch(e) { return false; } };
+function sha256js(str){
+  const b = new TextEncoder().encode(str), K = [], H = [];
+  let n = 2, c = 0;
+  const frac = x => ((x - Math.floor(x)) * 4294967296) >>> 0;
+  while (c < 64){ let prime = true; for (let i = 2; i * i <= n; i++) if (n % i === 0){ prime = false; break; } if (prime){ if (c < 8) H[c] = frac(Math.pow(n, 1 / 2)); K[c++] = frac(Math.pow(n, 1 / 3)); } n++; }
+  const l = b.length, words = new Uint32Array(((l + 9 + 63) >> 6) << 4);
+  for (let i = 0; i < l; i++) words[i >> 2] |= b[i] << (24 - (i % 4) * 8);
+  words[l >> 2] |= 0x80 << (24 - (l % 4) * 8); words[words.length - 1] = l * 8;
+  const r = (x, k) => (x >>> k) | (x << (32 - k)), W = new Uint32Array(64);
+  for (let j = 0; j < words.length; j += 16){
+    let [a, bb, cc, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++){
+      if (i < 16) W[i] = words[j + i];
+      else { const x = W[i - 15], y = W[i - 2]; W[i] = (W[i - 16] + (r(x, 7) ^ r(x, 18) ^ (x >>> 3)) + W[i - 7] + (r(y, 17) ^ r(y, 19) ^ (y >>> 10))) >>> 0; }
+      const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) >>> 0;
+      const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & bb) ^ (a & cc) ^ (bb & cc))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = cc; cc = bb; bb = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + bb) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return H.map(x => x.toString(16).padStart(8, '0')).join('');
+}
 async function sha256(t){
-  if (!(window.crypto && crypto.subtle)) return '';
+  if (!(window.crypto && crypto.subtle)) return sha256js(t);   // page ouverte sans https (adresse locale du réseau) : calcul en JavaScript
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
@@ -678,7 +736,7 @@ function setAdminClasse(k){
   adminClasse = k; try { sessionStorage.setItem('arcade-admin-classe', k); } catch(e) {}
   niveau = niveauDe(k); SEANCES = NIVEAUX[niveau].seances; CAHIER_KEY = NIVEAUX[niveau].cahier;
 }
-function hideScreens(){ $('#adultBtn').hidden = location.hash.startsWith('#admin'); ['#accueil', '#ecranLogin', '#ecranCarte', '#ecranSeance'].forEach(s => $(s).hidden = true); $('#kid').hidden = true; }
+function hideScreens(){ $('#adultBtn').hidden = location.hash.startsWith('#admin'); ['#entree', '#accueil', '#ecranLogin', '#ecranCarte', '#ecranSeance'].forEach(s => $(s).hidden = true); $('#kid').hidden = true; }
 function route(){
   const h = location.hash;
   if (h.startsWith('#admin')){
@@ -692,8 +750,8 @@ function route(){
   }
   if (ADMIN){ location.reload(); return; }   // on quitte l'admin : le cahier de l'enfant repart proprement
   $('#ecranLogin').hidden = true;
-  if (!enfant){ showAccueil(null, false); return; }
-  if (!$('#accueil').hidden) return;
+  if (!enfant){ showEntree(); return; }
+  if (!$('#accueil').hidden || !$('#entree').hidden) return;
   fromHash(); render();
 }
 $('#loginForm').onsubmit = async e => {
@@ -880,9 +938,11 @@ $('#adultBtn').onclick = () => {
       ${LOCAL ? `<div class="actions"><a class="btn go" href="deploiement.html">Générer les voix et publier ▶</a></div>
       <p class="small">Sur ton ordinateur seulement : génère les voix qui manquent, puis envoie le site sur GitHub pour le mettre en ligne.</p>` : ''}
       <p>« Réinit » prépare la tablette pour un enfant : un nouvel enfant commence à la séance 1 ; un enfant qui a déjà commencé reprend à la séance de ton choix. Les textes modifiés sont gardés.</p>
-      <div class="actions"><button class="btn reset">Réinit</button><button class="btn ghost close">Fermer</button></div></div>`;
+      <p>« Changer d'enfant » revient à l'écran du code secret : la progression de chaque enfant reste gardée sur la tablette et revient quand il retape son code.</p>
+      <div class="actions"><button class="btn go switch">Changer d'enfant</button><button class="btn reset">Réinit</button><button class="btn ghost close">Fermer</button></div></div>`;
     ov.querySelector('.close').onclick = () => ov.remove();
     ov.querySelector('.reset').onclick = ask;
+    ov.querySelector('.switch').onclick = () => { ov.remove(); deconnecter(); };
     const vb = ov.querySelector('.valid');
     if (vb) vb.onclick = () => {   // test en local : valider la séance en cours sans la jouer
       const c2 = current(); if (!c2) return;
@@ -899,7 +959,7 @@ $('#adultBtn').onclick = () => {
       <p class="warn">La progression${enfant ? ' de ' + esc(enfant.prenom) : ''} sur cette tablette sera effacée.</p>
       <div class="actions"><button class="btn go yes">Oui, il commence à zéro</button><button class="btn no">Non, il a déjà fait des séances</button></div>
       <div class="actions"><button class="btn ghost back">◀ Annuler</button></div></div>`;
-    ov.querySelector('.yes').onclick = () => { wipe(); ov.remove(); showAccueil(null, false); };
+    ov.querySelector('.yes').onclick = () => { wipe(); ov.remove(); showEntree(); };
     ov.querySelector('.no').onclick = () => { wipe(); ov.remove(); showAccueil(null, true); };
     ov.querySelector('.back').onclick = home;
   };
@@ -964,10 +1024,88 @@ $('#acGo').onclick = () => {
   niveau = niveauDe(enfant.classe); SEANCES = N.seances; CAHIER_KEY = N.cahier; pickStart();
   go('carte', null, true);   // après le prénom et la classe : l'écran PROGRESSION
 };
+/* ---------- Entrée par code secret ----------
+   Comptes : donnees/comptes.js (prénom, classe, empreinte du prénom + code). Le code n'est jamais écrit en clair
+   dans le site : python3 server.py --compte "Prénom" CLASSE crée un compte et affiche son code.
+   Chaque compte garde sa propre progression sur la tablette (rangée de côté quand un autre enfant se connecte). */
+const COMPTES = Array.isArray(window.COMPTES) ? window.COMPTES : [];
+const normPrenom = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const PROFIL = id => 'arcade-profil-' + id;
+function clesProgression(){
+  const k = [...PERMIS_KEYS];
+  Object.values(NIVEAUX).forEach(N => { k.push(N.cahier); N.seances.forEach(s => s.cle && k.push(s.cle)); });
+  return [...new Set(k)];
+}
+function rangerProgression(){   // garde la progression de l'enfant connecté sous son compte
+  if (!enfant) return;
+  const id = enfant.compte || 'sans-code', snap = {};
+  try { clesProgression().forEach(k => { const v = localStorage.getItem(k); if (v != null) snap[k] = v; }); localStorage.setItem(PROFIL(id), JSON.stringify(snap)); } catch(e) {}
+}
+function viderProgression(){ try { clesProgression().forEach(k => localStorage.removeItem(k)); localStorage.removeItem(ENFANT_KEY); } catch(e) {} }
+function reprendreProgression(id){
+  try { const snap = JSON.parse(localStorage.getItem(PROFIL(id)) || '{}') || {}; Object.entries(snap).forEach(([k, v]) => localStorage.setItem(k, v)); } catch(e) {}
+}
+function deconnecter(){ rangerProgression(); viderProgression(); enfant = null; ecran = 'carte'; showEntree(); }
+
+let enCode = '';
+function enDots(){ $('#enDots').querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i < enCode.length)); $('#enOk').disabled = enCode.length !== 4 || !$('#enPrenom').value.trim(); }
+function enLabels(){
+  const l = langue;
+  $('#enTitle').textContent = tr('enTitle', l); $('#enLead').textContent = tr('enLead', l); $('#enNameL').textContent = tr('enName', l);
+  $('#enPrenom').placeholder = tr('enNamePh', l); $('#enHelp').textContent = tr('enHelp', l); $('#enSansCode').textContent = tr('enNone', l);
+  $('#enAdulte').textContent = tr('enAdult', l); $('#enDel').setAttribute('aria-label', tr('enDel', l));
+  if (!$('#enErr').hidden) $('#enErr').textContent = tr('enErr', l);
+  document.documentElement.lang = l;
+}
+function showEntree(){
+  document.querySelectorAll('#app > :not(header):not(#entree)').forEach(e => e.hidden = true);
+  $('#kid').hidden = true; $('#entree').hidden = false;
+  enCode = ''; $('#enPrenom').value = ''; $('#enErr').hidden = true; enDots(); enLabels();
+  setTimeout(() => $('#enPrenom').focus(), 50);
+}
+function enTaper(d){
+  $('#enErr').hidden = true;
+  if (d === 'del') enCode = enCode.slice(0, -1); else if (enCode.length < 4) enCode += d;
+  enDots();
+}
+$('#enTouches').onclick = e => { const b = e.target.closest('[data-d]'); if (b) enTaper(b.dataset.d); };
+$('#enPrenom').oninput = () => { $('#enErr').hidden = true; enDots(); };
+document.addEventListener('keydown', e => {   // le clavier marche aussi, sauf pendant qu'on écrit le prénom
+  if ($('#entree').hidden || e.target === $('#enPrenom') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/^[0-9]$/.test(e.key)){ e.preventDefault(); enTaper(e.key); }
+  else if (e.key === 'Backspace'){ e.preventDefault(); enTaper('del'); }
+  else if (e.key === 'Enter' && !$('#enOk').disabled){ e.preventDefault(); $('#enForm').requestSubmit(); }
+});
+$('#enPrenom').onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); if (!$('#enOk').disabled) $('#enForm').requestSubmit(); else if (enCode.length < 4) $('#enTouches').querySelector('button').focus(); } };
+$('#enForm').onsubmit = async e => {
+  e.preventDefault();
+  const p = normPrenom($('#enPrenom').value), code = enCode;
+  if (!p || code.length !== 4) return;
+  const emp = await sha256(p + ':' + code);
+  const c = COMPTES.find(x => x && x.empreinte === emp);
+  if (!c){
+    const er = $('#enErr'); er.textContent = tr('enErr'); er.hidden = false;
+    const f = $('#enForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    enCode = ''; enDots(); return;
+  }
+  const id = emp.slice(0, 16);
+  if (!(enfant && enfant.compte === id)){   // autre enfant : on range sa progression et on reprend celle de ce compte
+    rangerProgression(); viderProgression(); reprendreProgression(id);
+  }
+  enfant = {prenom: c.prenom, classe: c.classe || '', compte: id};
+  try { localStorage.setItem(ENFANT_KEY, JSON.stringify(enfant)); localStorage.setItem(LANGUE_KEY, langue); } catch(err) {}
+  $('#entree').hidden = true;
+  const N = NIVEAUX[niveauDe(enfant.classe)];
+  niveau = niveauDe(enfant.classe); SEANCES = N.seances; CAHIER_KEY = N.cahier; pickStart();
+  go('carte', null, true);
+};
+$('#enSansCode').onclick = e => { e.preventDefault(); showAccueil(null, false); };
+$('#acAvecCode').onclick = e => { e.preventDefault(); showEntree(); };
+
 route();
 window.addEventListener('pageshow', e => {   // retour depuis une séance : on enlève l'écran de chargement et on met à jour
   document.querySelectorAll('.gb-load').forEach(x => x.remove());
-  if (e.persisted && $('#accueil').hidden){ fromHash(); render(); }
+  if (e.persisted && $('#accueil').hidden && $('#entree').hidden){ fromHash(); render(); }
 });
 </script>
 </body>

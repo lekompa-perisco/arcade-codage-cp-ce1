@@ -18,6 +18,7 @@ commun/               Partagé par toutes les pages
   polices/              Bungee et Hubot Sans
 
 donnees/              Le contenu, modifiable
+  comptes.js            Les comptes des enfants (prénom + empreinte du code secret)
   parcours.js           La liste des séances de chaque niveau (titres, résumés, étapes)
   parcours-perso.js     Les modifications faites dans l'espace admin (écrit par le serveur)
   apparence.json        Les modifications de l'éditeur en direct (écrit par le serveur)
@@ -43,6 +44,7 @@ Chaque dossier de séance contient :
 - **Changer ce que dit le Professeur :** dans une séance, menu ⚙ → « Script oral ».
 - **Publier :** menu ⚙ → « Générer les voix et publier » (page deploiement.html).
 - **Faire un zip du site :** `python3 server.py --export`.
+- **Créer le compte d'un enfant :** `python3 server.py --compte "Prénom" CE1` (le code s'affiche une seule fois).
 
 ## Ajouter une séance
 
