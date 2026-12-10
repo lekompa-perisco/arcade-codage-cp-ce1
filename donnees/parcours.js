@@ -1,0 +1,278 @@
+/* =====================================================================
+   PARCOURS DU CAHIER ARCADE · la liste des séances
+   ---------------------------------------------------------------------
+   30 séances par parcours : 3 périodes de 10 séances (1 séance = 1 atelier d'une heure).
+   Les séances 9-10, 19-20 et 29-30 forment le grand projet de fin de période.
+   Une séance qui n'est pas encore dans la liste s'affiche « Bientôt » sur la carte.
+
+   AJOUTER UNE SÉANCE (au fur et à mesure) :
+   1. Mets son dossier à côté des autres : seances/cp/seance-4/ (maternelle → CE2) ou seances/cm/seance-4/ (CM1 · CM2),
+      avec son index.html (SEANCE_N = 4 dedans) et son voix.json.
+   2. Copie le bloc d'une séance ci-dessous dans la bonne liste, puis change n, titre, url, cle,
+      resume, mot, ecrans, etapes (et la partie en: pour l'anglais).
+   3. Sur ton ordinateur : menu ⚙ → « Générer les voix et publier ».
+      Les nouveaux dossiers de séance sont trouvés tout seuls pour les voix.
+   La séance s'ouvrira pour l'enfant dès qu'il aura réussi la séance d'avant.
+   ===================================================================== */
+/* =====================================================================
+   LES SÉANCES DU CAHIER
+   Pour ajouter une séance : remplis titre, url (dossier de la séance), cle
+   (la clé de sauvegarde utilisée par la séance), resume, mot et etapes.
+   Une séance sans url s'affiche « Bientôt ».
+   ===================================================================== */
+const TOTAL = 30;
+/* =====================================================================
+   LES NIVEAUX ET LEURS SÉANCES
+   Le niveau de l'enfant vient de sa classe (page d'accueil) et reste
+   mémorisé sur la tablette. Chaque niveau a sa propre sauvegarde.
+   Pour ajouter une séance : remplis titre, url (dossier de la séance), cle
+   (la clé de sauvegarde utilisée par la séance), resume, mot et etapes.
+   Une séance sans url s'affiche « Bientôt ».
+   ===================================================================== */
+const NIVEAUX = {
+  cp: {
+    nom: "CP · CE1",
+    lead: "CP · CE1 — Apprends à coder avec le Professeur Pile Poil, une séance après l'autre.",
+    foot: "Ce cahier d'activités accompagne les enfants de CP et de CE1 pour apprendre à coder et développer leur logique algorithmique. Chaque séance se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    cahier: "arcade-cahier",
+    en: {
+      lead: "CP · CE1 — Learn to code with Professor Pile Poil, one session at a time.",
+      foot: "This activity notebook helps CP and CE1 children learn to code and develop their algorithmic thinking. Each session is validated automatically at the end, on this tablet.",
+    },
+    seances: [
+  {
+    n: 1,
+    titre: "Le voyage du Professeur Pile Poil",
+    url: "seances/cp/seance-1/index.html",
+    cle: "arcade-seance1",
+    max: 20,
+    image: "fusee",
+    en: {titre: "Professor Pile Poil's journey", resume: "Professor Pile Poil's rocket stopped on Saturn instead of going to Earth: some instructions are missing from its program! Find the bug, fix the rocket in 3 challenges, then program the trip to Earth.", mot: "ALGORITHM",
+      ecrans: {intro:"The story", step2:"The riddle", hub:"The rocket", defi1:"Challenge 1 · The wrench", defi2:"Challenge 2 · Filling up", defi3:"Challenge 3 · The ignition panel", step4:"Heading for Earth", bilan:"The summary"},
+      etapes: ["The riddle: find the bug", "Challenge 1 · The wrench", "Challenge 2 · Filling up", "Challenge 3 · The ignition panel", "Heading for Earth"]},
+    decor: [["saturne","left:10%;top:12%;width:22%"],["terre","right:10%;bottom:12%;width:16%"],["prof","left:38%;top:20%;width:24%"],["fusee","right:18%;top:14%;width:12%"]],
+    resume: "La fusée du Professeur Pile Poil s'est arrêtée sur Saturne au lieu d'aller sur Terre : il manque des instructions dans son programme ! Trouve le bug, répare la fusée en 3 défis, puis programme le voyage jusqu'à la Terre.",
+    mot: "ALGORITHME",
+    ecrans: {intro:"L'histoire", step2:"La devinette", hub:"La fusée", defi1:"Défi 1 · La clé à molette", defi2:"Défi 2 · Le plein de carburant", defi3:"Défi 3 · Le panneau d'allumage", step4:"Cap sur la Terre", bilan:"Le bilan"},
+    etapes: [
+      {nom:"La devinette : trouve le bug", niveau:"facile", pts:["q1","q2"], img:"saturne"},
+      {nom:"Défi 1 · La clé à molette", niveau:"facile", pts:["d1"], img:"fusee"},
+      {nom:"Défi 2 · Le plein de carburant", niveau:"moyen", pts:["d2"], img:"fusee"},
+      {nom:"Défi 3 · Le panneau d'allumage", niveau:"moyen", pts:["d3"], img:"fusee"},
+      {nom:"Cap sur la Terre", niveau:"difficile", pts:["pos","trip"], img:"terre"},
+    ],
+  },
+      {
+        n: 2,
+        titre: "Les ailerons perdus",
+        url: "seances/cp/seance-2/index.html",
+        cle: "arcade-seance2",
+        max: 20,
+        image: "fusee",
+        decor: [["terre","left:8%;top:10%;width:18%"],["prof","left:36%;top:20%;width:24%"],["fusee","right:14%;bottom:14%;width:13%"]],
+        resume: "Un coup de vent a emporté les trois ailerons de la fusée dans le parc ! Aide le Professeur à les retrouver en contournant les rochers, et répare les programmes où il manque une flèche.",
+        mot: "BUG",
+        en: {titre: "The lost fins", resume: "A gust of wind blew the rocket's three fins into the park! Help the Professor find them by going around the rocks, and fix the programs where an arrow is missing.", mot: "BUG",
+          ecrans: {intro:"The story", step2:"The riddle", hub:"The rocket", defi1:"Challenge 1 · The rock", defi2:"Challenge 2 · The forgotten arrow", defi3:"Challenge 3 · The big park", final:"Back to the rocket", bilan:"The summary"},
+          etapes: ["The riddle: the rock and the forgotten arrow", "Challenge 1 · The rock", "Challenge 2 · The forgotten arrow", "Challenge 3 · The big park", "Back to the rocket"]},
+        ecrans: {intro:"L'histoire", step2:"La devinette", hub:"La fusée", defi1:"Défi 1 · Le rocher", defi2:"Défi 2 · La flèche oubliée", defi3:"Défi 3 · Le grand parc", final:"Retour à la fusée", bilan:"Le bilan"},
+        etapes: [
+          {nom:"La devinette : le rocher et la flèche oubliée", niveau:"facile", pts:["q1","q2"], img:"terre"},
+          {nom:"Défi 1 · Le rocher", niveau:"facile", pts:["d1"], img:"fusee"},
+          {nom:"Défi 2 · La flèche oubliée", niveau:"moyen", pts:["d2"], img:"fusee"},
+          {nom:"Défi 3 · Le grand parc", niveau:"moyen", pts:["d3"], img:"fusee"},
+          {nom:"Retour à la fusée", niveau:"difficile", pts:["trip"], img:"fusee"},
+        ],
+      },
+      {
+        n: 3,
+        titre: "Les piles du cockpit",
+        url: "seances/cp/seance-3/index.html",
+        cle: "arcade-seance3",
+        max: 20,
+        image: "fusee",
+        decor: [["lune","right:10%;top:10%;width:14%"],["prof","left:30%;top:20%;width:24%"],["fusee","right:16%;bottom:14%;width:13%"]],
+        resume: "La nuit tombe et le cockpit de la fusée est tout noir : les piles sont vides ! Ramasse les piles neuves en chemin avant de revenir à la fusée, étape par étape.",
+        mot: "ÉTAPE",
+        en: {titre: "The cockpit batteries", resume: "Night is falling and the rocket's cockpit is dark: the batteries are flat! Pick up the new batteries on the way before going back to the rocket, step by step.", mot: "STEP",
+          ecrans: {intro:"The story", step2:"The riddle", hub:"The rocket", defi1:"Challenge 1 · One battery", defi2:"Challenge 2 · Two batteries", defi3:"Challenge 3 · The forgotten arrow", final:"The big battery hunt", bilan:"The summary"},
+          etapes: ["The riddle: the right path", "Challenge 1 · One battery", "Challenge 2 · Two batteries and a rock", "Challenge 3 · The forgotten arrow", "The big battery hunt"]},
+        ecrans: {intro:"L'histoire", step2:"La devinette", hub:"La fusée", defi1:"Défi 1 · Une pile", defi2:"Défi 2 · Deux piles", defi3:"Défi 3 · La flèche oubliée", final:"La grande chasse aux piles", bilan:"Le bilan"},
+        etapes: [
+          {nom:"La devinette : le bon chemin", niveau:"facile", pts:["q1","q2"], img:"lune"},
+          {nom:"Défi 1 · Une pile", niveau:"facile", pts:["d1"], img:"fusee"},
+          {nom:"Défi 2 · Deux piles et un rocher", niveau:"moyen", pts:["d2"], img:"fusee"},
+          {nom:"Défi 3 · La flèche oubliée", niveau:"moyen", pts:["d3"], img:"fusee"},
+          {nom:"La grande chasse aux piles", niveau:"difficile", pts:["trip"], img:"fusee"},
+        ],
+      },
+      // { n: 4, titre: "…", url: "seances/cp/seance-4/index.html", cle: "arcade-seance4", max: 20, image: "fusee", resume: "…", mot: "…", ecrans: {}, etapes: [] },
+    ],
+  },
+  cm: {
+    nom: "CM1 · CM2",
+    lead: "CM1 · CM2 — Boucles, conditions, variables : programme comme un vrai informaticien avec le Professeur Pile Poil.",
+    foot: "Ce cahier d'activités accompagne les enfants de CM1 et de CM2 pour apprendre les notions clés de la programmation (boucles, conditions, variables, débogage). Chaque séance se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    cahier: "arcade-cahier-cm",
+    en: {
+      lead: "CM1 · CM2 — Loops, conditions, variables: program like a real computer scientist with Professor Pile Poil.",
+      foot: "This activity notebook helps CM1 and CM2 children learn the key ideas of programming (loops, conditions, variables, debugging). Each session is validated automatically at the end, on this tablet, and opens the next one.",
+    },
+    seances: [
+      {
+        n: 1,
+        titre: "La ceinture d'astéroïdes",
+        url: "seances/cm/seance-1/index.html",
+        cle: "arcade-cm-seance1",
+        max: 30,
+        image: "fusee",
+        decor: [["mars","left:8%;bottom:12%;width:16%"],["asteroides","left:30%;top:10%;width:22%"],["jupiter","right:8%;top:10%;width:18%"],["prof","left:40%;top:24%;width:24%"],["fusee","right:20%;bottom:14%;width:10%"]],
+        resume: "En traversant la ceinture d'astéroïdes, la fusée du Professeur Pile Poil s'écrase : son programme ne regardait jamais devant lui et son radar est cassé ! Répare le radar en 4 défis (boucles, conditions, variables, débogage), puis programme la traversée jusqu'à Jupiter.",
+        mot: "VARIABLE",
+        en: {titre: "The asteroid belt", resume: "While crossing the asteroid belt, Professor Pile Poil's rocket crashes: its program never looked ahead and its radar is broken! Fix the radar in 4 challenges (loops, conditions, variables, debugging), then program the crossing to Jupiter.", mot: "VARIABLE",
+          ecrans: {intro:"The story", step2:"The riddle", hub:"The radar", defi1:"Challenge 1 · The antennas", defi2:"Challenge 2 · The sensor", defi3:"Challenge 3 · The fuel gauge", defi4:"Challenge 4 · Find the bug", final:"Crossing the belt", bilan:"The summary"},
+          etapes: ["The riddle: why the BOOM?", "Challenge 1 · Loops", "Challenge 2 · Conditions", "Challenge 3 · Variables", "Challenge 4 · Find the bug", "Crossing the belt"]},
+        ecrans: {intro:"L'histoire", step2:"La devinette", hub:"Le radar", defi1:"Défi 1 · Les antennes", defi2:"Défi 2 · Le capteur", defi3:"Défi 3 · La jauge de carburant", defi4:"Défi 4 · Trouve le bug", final:"La traversée de la ceinture", bilan:"Le bilan"},
+        etapes: [
+          {nom:"La devinette : pourquoi le BOUM ?", niveau:"facile", pts:["q1","q2"], img:"asteroides"},
+          {nom:"Défi 1 · Les boucles", niveau:"facile", pts:["d1a","d1b"], img:"fusee"},
+          {nom:"Défi 2 · Les conditions", niveau:"moyen", pts:["d2a","d2b"], img:"fusee"},
+          {nom:"Défi 3 · Les variables", niveau:"moyen", pts:["d3a","d3b"], img:"fusee"},
+          {nom:"Défi 4 · Trouve le bug", niveau:"difficile", pts:["d4"], img:"fusee"},
+          {nom:"La traversée de la ceinture", niveau:"difficile", pts:["trip"], img:"jupiter"},
+        ],
+      },
+      {
+        n: 2,
+        titre: "Les lunes de Jupiter",
+        url: "seances/cm/seance-2/index.html",
+        cle: "arcade-cm-seance2",
+        max: 30,
+        image: "fusee",
+        decor: [["jupiter","right:6%;top:8%;width:34%"],["lune","left:10%;top:12%;width:10%"],["lune","left:22%;bottom:16%;width:8%"],["prof","left:30%;top:24%;width:24%"]],
+        resume: "Une tempête magnétique de Jupiter a effacé l'ordinateur de bord ! Reprogramme ses 4 modules avec des défis plus difficiles (boucle dans une boucle, conditions dans 3 couloirs, deux stations de carburant, bugs cachés), puis traverse le champ des lunes.",
+        mot: "BOUCLE",
+        en: {titre: "Jupiter's moons", resume: "A magnetic storm from Jupiter has wiped the onboard computer! Reprogram its 4 modules with harder challenges (a loop inside a loop, conditions in 3 lanes, two fuel stations, hidden bugs), then cross the field of moons.", mot: "LOOP",
+          ecrans: {intro:"The story", step2:"The riddle", hub:"The onboard computer", defi1:"Challenge 1 · Navigation", defi2:"Challenge 2 · The shield", defi3:"Challenge 3 · Energy", defi4:"Challenge 4 · The antivirus", final:"Crossing the moons", bilan:"The summary"},
+          etapes: ["The riddle: revision", "Challenge 1 · A loop inside a loop", "Challenge 2 · Conditions in 3 lanes", "Challenge 3 · Variables and 2 stations", "Challenge 4 · The antivirus", "Crossing the moons"]},
+        ecrans: {intro:"L'histoire", step2:"La devinette", hub:"L'ordinateur de bord", defi1:"Défi 1 · La navigation", defi2:"Défi 2 · Le bouclier", defi3:"Défi 3 · L'énergie", defi4:"Défi 4 · L'antivirus", final:"La traversée des lunes", bilan:"Le bilan"},
+        etapes: [
+          {nom:"La devinette : révision", niveau:"facile", pts:["q1","q2"], img:"jupiter"},
+          {nom:"Défi 1 · Boucle dans une boucle", niveau:"moyen", pts:["d1a","d1b"], img:"fusee"},
+          {nom:"Défi 2 · Conditions dans 3 couloirs", niveau:"moyen", pts:["d2a","d2b"], img:"fusee"},
+          {nom:"Défi 3 · Variables et 2 stations", niveau:"moyen", pts:["d3a","d3b"], img:"fusee"},
+          {nom:"Défi 4 · L'antivirus", niveau:"difficile", pts:["d4"], img:"fusee"},
+          {nom:"La traversée des lunes", niveau:"difficile", pts:["trip"], img:"saturne"},
+        ],
+      },
+      {
+        n: 3,
+        titre: "Le grand examen des Savants",
+        url: "seances/cm/seance-3/index.html",
+        cle: "arcade-cm-seance3",
+        max: 30,
+        image: "fusee",
+        decor: [["saturne","left:6%;top:12%;width:30%"],["savants","right:8%;top:10%;width:22%"],["prof","left:38%;top:24%;width:24%"]],
+        resume: "Pour atterrir sur leur planète, les Savants imposent un grand examen : 4 épreuves pour gagner 4 étoiles. Révise tout avec des défis encore plus difficiles, puis réussis l'atterrissage chez les Savants.",
+        mot: "DÉBOGUER",
+        en: {titre: "The Scientists' big exam", resume: "To land on their planet, the Scientists set a big exam: 4 tests to win 4 stars. Review everything with even harder challenges, then land safely at the Scientists' home.", mot: "DEBUG",
+          ecrans: {intro:"The story", step2:"The Scientists' questions", hub:"The big exam", defi1:"Test 1 · Loops", defi2:"Test 2 · Conditions", defi3:"Test 3 · Variables", defi4:"Test 4 · Debugging", final:"The landing", bilan:"The summary"},
+          etapes: ["The Scientists' questions", "Test 1 · Loops", "Test 2 · Conditions", "Test 3 · Variables", "Test 4 · Debugging", "Landing at the Scientists' home"]},
+        ecrans: {intro:"L'histoire", step2:"Les questions des Savants", hub:"Le grand examen", defi1:"Épreuve 1 · Les boucles", defi2:"Épreuve 2 · Les conditions", defi3:"Épreuve 3 · Les variables", defi4:"Épreuve 4 · Le débogage", final:"L'atterrissage", bilan:"Le bilan"},
+        etapes: [
+          {nom:"Les questions des Savants", niveau:"moyen", pts:["q1","q2"], img:"savants"},
+          {nom:"Épreuve 1 · Les boucles", niveau:"moyen", pts:["d1a","d1b"], img:"fusee"},
+          {nom:"Épreuve 2 · Les conditions", niveau:"difficile", pts:["d2a","d2b"], img:"fusee"},
+          {nom:"Épreuve 3 · Les variables", niveau:"difficile", pts:["d3a","d3b"], img:"fusee"},
+          {nom:"Épreuve 4 · Le débogage", niveau:"difficile", pts:["d4"], img:"fusee"},
+          {nom:"L'atterrissage chez les Savants", niveau:"difficile", pts:["trip"], img:"savants"},
+        ],
+      },
+      // { n: 4, titre: "…", url: "seances/cm/seance-4/index.html", cle: "arcade-cm-seance4", max: 30, image: "fusee", resume: "…", mot: "…", ecrans: {}, etapes: [] },
+    ],
+  },
+};
+
+/* =====================================================================
+   LES BLOCS DE LA CARTE (2 séances par bloc, 5 blocs par période)
+   Le 5e bloc de chaque période est le grand projet (rectangle doré).
+   picto : seq, loop, bug, cond, star, tap, box, radar, msg, puzzle, flow, robot, pad, trophy
+   fr / en : titre fun affiché sous le bloc à partir du CE2 (en maternelle → CE1 : pictogramme seul)
+   ===================================================================== */
+const BLOCS = [
+  {picto:"seq",    fr:"En avant, marche !",        en:"Forward, march!"},
+  {picto:"loop",   fr:"Encore et encore !",        en:"Again and again!"},
+  {picto:"bug",    fr:"Chasseurs de bugs",         en:"Bug hunters"},
+  {picto:"cond",   fr:"Si… alors… sinon !",        en:"If… then… else!"},
+  {picto:"star",   fr:"Projet : ma fusée",         en:"Project: my rocket"},
+  {picto:"tap",    fr:"Clic, ça bouge !",          en:"Click, it moves!"},
+  {picto:"box",    fr:"La boîte à secrets",        en:"The secret box"},
+  {picto:"radar",  fr:"Radar en alerte",           en:"Radar on alert"},
+  {picto:"msg",    fr:"Message reçu !",            en:"Message received!"},
+  {picto:"star",   fr:"Projet : mon jeu d'arcade", en:"Project: my arcade game"},
+  {picto:"puzzle", fr:"Le puzzle du code",         en:"The code puzzle"},
+  {picto:"flow",   fr:"Le grand labyrinthe",       en:"The great maze"},
+  {picto:"robot",  fr:"Mon robot obéit",           en:"My robot obeys"},
+  {picto:"pad",    fr:"Game designer",             en:"Game designer"},
+  {picto:"trophy", fr:"Projet : le grand défi",    en:"Project: the big challenge"},
+];
+window.BLOCS = BLOCS;
+
+/* =====================================================================
+   LE PERMIS DE LA SOURIS (dossier seances/permis-souris/) : 1er bloc des maternelles et des CP.
+   Il se valide tout seul quand l'enfant réussit les 3 niveaux A, B et C ; la séance 1 s'ouvre ensuite.
+   ===================================================================== */
+const PERMIS = {
+  n: 0,
+  titre: "Le Permis de la Souris",
+  url: "seances/permis-souris/index.html",
+  resume: "Avant de coder, apprends à te servir de la souris avec le Professeur Pile Poil : déplacer, cliquer, glisser-déposer, clic droit et molette. Réussis les 3 niveaux pour gagner ton permis !",
+  mot: "SOURIS",
+  decor: [["prof","left:38%;top:20%;width:24%"]],
+  etapes: [
+    {id:"A", nom:"Niveau A · Déplacement & clic gauche", niveau:"facile", pts:[], img:"prof"},
+    {id:"B", nom:"Niveau B · Maintien & glisser-déposer", niveau:"moyen", pts:[], img:"prof"},
+    {id:"C", nom:"Niveau C · Clic droit & molette", niveau:"moyen", pts:[], img:"prof"},
+  ],
+  en: {titre: "The Mouse Licence", mot: "MOUSE",
+    resume: "Before coding, learn to use the mouse with Professor Pile Poil: moving, clicking, drag and drop, right click and scroll wheel. Pass the 3 levels to win your licence!",
+    etapes: ["Level A · Moving & left click", "Level B · Hold & drag and drop", "Level C · Right click & scroll wheel"]},
+};
+window.PERMIS = PERMIS;
+
+/* =====================================================================
+   NOTIONS ET COMPÉTENCES DE CHAQUE SÉANCE (affichées dans l'espace admin)
+   Clé : "cp:N" (CP · CE1), "cm:N" (CM1 · CM2) ou "permis".
+   Modifiables aussi depuis l'admin (bouton « ✎ Modifier » de la séance).
+   ===================================================================== */
+const NOTIONS = {
+  "permis": {
+    notions: ["Le pointeur de la souris", "Le clic gauche", "Maintenir et glisser-déposer", "Le clic droit", "La molette (faire défiler)"],
+    competences: ["Déplacer le pointeur avec précision jusqu'à une cible", "Cliquer au bon endroit, au bon moment", "Glisser-déposer un objet à un endroit précis", "Utiliser le clic droit et la molette", "Se servir de l'ordinateur en autonomie pour la suite du parcours"],
+  },
+  "cp:1": {
+    notions: ["Algorithme : des instructions dans le bon ordre (comme une recette)", "Instruction et programme", "Bug : une instruction qui manque", "Un robot fait exactement ce qu'on lui dit", "Se déplacer sur un quadrillage : haut, bas, gauche, droite", "Un problème peut avoir plusieurs algorithmes"],
+    competences: ["Lire un programme de flèches et prévoir où il mène", "Repérer qu'un programme est incomplet", "Suivre des étapes dans l'ordre pour construire un objet d'après un modèle", "Dénombrer une petite collection", "Reproduire une suite d'instructions à l'identique", "Écrire une suite de flèches pour guider la fusée jusqu'à une cible"],
+  },
+  "cp:2": {
+    notions: ["Bug : une flèche oubliée, ou une flèche qui fait marcher sur un obstacle", "Déboguer : trouver l'erreur, puis la réparer", "Obstacle et contournement"],
+    competences: ["Écrire un chemin qui contourne un obstacle", "Prévoir le trajet avant de lancer le programme", "Repérer l'instruction qui manque dans un programme", "Corriger un programme en choisissant la bonne flèche", "Écrire un programme plus long sans marcher sur un obstacle"],
+  },
+  "cp:3": {
+    notions: ["Découper un problème en étapes", "Point de passage : aller d'abord à la pile, ensuite à la fusée", "L'ordre des étapes compte", "Bug : une flèche oubliée"],
+    competences: ["Planifier un trajet en plusieurs étapes", "Passer par plusieurs points de passage en évitant les obstacles", "Compléter un programme auquel il manque une flèche", "Écrire un programme long sans se perdre, étape par étape"],
+  },
+  "cm:1": {
+    notions: ["Boucle : « répète N fois »", "Boucle qui répète plusieurs instructions", "Condition : si… alors… sinon", "Capteur (astéroïde devant / rien devant)", "Variable : une boîte avec un nom et une valeur qui change", "Mettre et ajouter (ajouter -1 enlève 1)", "Débogage : trouver la ligne qui a le bug"],
+    competences: ["Remplacer une suite d'instructions répétées par une boucle", "Choisir le bon nombre de répétitions", "Compléter une condition pour que le programme décide seul", "Exécuter un programme à la main, « comme un robot »", "Suivre la valeur d'une variable ligne par ligne", "Gérer une ressource (carburant) en passant par une station", "Trouver la ligne fautive et choisir la bonne correction", "Écrire un programme court (4 lignes max) avec des boucles"],
+  },
+  "cm:2": {
+    notions: ["Boucle dans une boucle (boucles imbriquées)", "Une condition doit marcher dans toutes les situations", "Une instruction placée hors de la condition est toujours exécutée", "Variable modifiée dans une boucle", "Débogage : nombre de tours, coût d'une action, mauvaise condition"],
+    competences: ["Repérer un motif qui se répète et l'écrire avec des boucles imbriquées", "Écrire une condition valable dans les 3 couloirs", "Prévoir combien de fois une action est faite", "Calculer la valeur finale d'une variable dans une boucle", "Planifier un trajet avec peu de carburant et deux stations", "Corriger un programme : nombre de tours, valeur, condition"],
+  },
+  "cm:3": {
+    notions: ["Révision : boucles imbriquées", "Condition + nombre exact de tours de boucle", "Comparaison (carburant < 3)", "Variables avec des boucles imbriquées", "Débogage : valeur de départ, nombre de tours, condition inversée"],
+    competences: ["Réinvestir boucles, conditions et variables dans des problèmes plus complexes", "Calculer le nombre exact de tours d'une boucle", "Raisonner sur des cas pièges (condition fausse, ligne hors de la condition)", "Écrire un programme optimisé (5 lignes max)", "Trouver et corriger trois bugs de nature différente"],
+  },
+};
+window.NOTIONS = NOTIONS;

@@ -8,12 +8,15 @@ Serveur local Arcade : voix ElevenLabs (français + anglais) et préparation du 
                    ELEVENLABS_VOICE_ID_EN=id_voix_anglaise      (facultatif, sinon la même voix)
   2. Lance :  python3 server.py
   3. Ouvre :  http://localhost:8000            (le site)
-              http://localhost:8000/deploiement.html   (générer toutes les voix + zip à déployer)
+              http://localhost:8000/deploiement.html   (générer les voix puis publier sur GitHub, ou préparer un zip)
+
+Publier = générer les voix manquantes, puis git add + commit + push (Vercel met le site en ligne tout seul).
+Le push utilise ta configuration git habituelle (clé SSH du Mac) : lance le serveur depuis ton Terminal.
 
 La clé reste sur ton ordinateur : elle n'est jamais envoyée au navigateur, ni mise dans le zip.
 Aucune installation n'est nécessaire (Python 3 suffit).
 """
-import hashlib, json, os, sys, threading, time, urllib.error, urllib.parse, urllib.request, zipfile
+import hashlib, json, os, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request, zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -134,8 +137,37 @@ def tts(sdir, lang, key_id, text, force=False):
     return False
 
 def site_list():
-    lst = read_json(os.path.join(ROOT, 'seances.json'), [])
-    return [s for s in lst if os.path.exists(os.path.join(ROOT, s['dir'], 'index.html'))]
+    """Les séances du site : celles de seances.json, plus tout dossier qui contient index.html + voix.json
+    (une nouvelle séance est donc trouvée toute seule). Les langues viennent de voix.json."""
+    lst = [s for s in read_json(os.path.join(ROOT, 'donnees', 'seances.json'), []) if os.path.exists(os.path.join(ROOT, s['dir'], 'index.html'))]
+    known = {s['dir'] for s in lst}
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('audio', 'node_modules', '__pycache__'))
+        if base.count(os.sep) - ROOT.count(os.sep) >= 3: dirs[:] = []
+        if base != ROOT and 'index.html' in files and 'voix.json' in files:
+            d = os.path.relpath(base, ROOT).replace(os.sep, '/')
+            if d not in known: lst.append({'dir': d}); known.add(d)
+    for s in lst:
+        vx = read_json(os.path.join(ROOT, s['dir'], 'voix.json'), {})
+        s['langs'] = [l for l in ('fr', 'en') if vx.get(l)] or s.get('langs') or ['fr']
+    return lst
+
+def credits():
+    """Caractères ElevenLabs encore disponibles (None si inconnu)."""
+    key = api_key()
+    if not key: raise RuntimeError('Clé ElevenLabs introuvable dans .env')
+    req = urllib.request.Request(API_BASE + '/v1/user/subscription', headers={'xi-api-key': key})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r: d = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError('ElevenLabs refuse la clé' if e.code == 401 else f'ElevenLabs a répondu {e.code}')
+    except urllib.error.URLError as e:
+        raise RuntimeError(f'Connexion à ElevenLabs impossible : {e.reason}')
+    used, limit = d.get('character_count'), d.get('character_limit')
+    return {'remaining': max(0, limit - used) if isinstance(used, int) and isinstance(limit, int) else None, 'used': used, 'limit': limit}
+
+def chars_needed():
+    return sum(r['chars'] for r in site_status())
 
 def site_status():
     rows = []
@@ -166,29 +198,64 @@ def export_zip():
         if r['stale']: stale.append(f"{r['dir']} ({r['lang']}) : {r['stale']}")
     return {'dest': dest, 'url': '/' + ZIP_NAME, 'voices': n_voices, 'missing': missing, 'stale': stale}
 
+# ---------- publication sur GitHub (git add + commit + push) ----------
+SECRETS = {'.env', 'server.py', ZIP_NAME, os.path.basename(SETTINGS)}
+def git(*args, timeout=120):
+    env = dict(os.environ, GIT_TERMINAL_PROMPT='0')   # jamais de question bloquante dans le terminal
+    try:
+        r = subprocess.run(['git', *args], cwd=ROOT, capture_output=True, text=True, timeout=timeout, env=env)
+    except FileNotFoundError: raise RuntimeError("git n'est pas installé sur cet ordinateur")
+    except subprocess.TimeoutExpired: raise RuntimeError(f'git {args[0]} ne répond pas (connexion à GitHub ?)')
+    out = (r.stdout + r.stderr).strip()
+    if out: JOB['log'].append('git ' + ' '.join(a for a in args if not a.startswith('-m')) + '\n' + out)
+    if r.returncode: raise RuntimeError(f'git {args[0]} a échoué : ' + (r.stderr.strip() or r.stdout.strip())[:500])
+    return r.stdout
+
+def publish():
+    if not os.path.isdir(os.path.join(ROOT, '.git')): raise RuntimeError("Ce dossier n'est pas relié à GitHub (pas de dossier .git)")
+    JOB.update(phase='git', current='Préparation du commit…')
+    git('add', '-A')
+    staged = [p for p in git('diff', '--cached', '--name-only', '-z').split('\0') if p]
+    bad = [p for p in staged if os.path.basename(p) in SECRETS or os.path.basename(p).startswith('.env')]
+    if bad:
+        git('reset', '-q', '--', *bad)
+        raise RuntimeError('Publication arrêtée : ces fichiers ne doivent jamais aller sur GitHub : ' + ', '.join(bad))
+    if staged:
+        git('commit', '-q', '-m', f"Mise à jour Arcade · {time.strftime('%d/%m/%Y %H:%M')} ({len(staged)} fichier{'s' if len(staged) > 1 else ''})")
+    JOB['current'] = 'Envoi sur GitHub…'
+    branch = git('rev-parse', '--abbrev-ref', 'HEAD').strip()
+    git('push', 'origin', 'HEAD', timeout=300)
+    return {'files': len(staged), 'branch': branch, 'remote': git('remote', 'get-url', 'origin').strip()}
+
 # ---------- génération de tout le site, en arrière-plan ----------
 JOB = {'running': False}
 JOB_LOCK = threading.Lock()
-def deploy_job(force, langs):
+def deploy_job(mode='zip', force=False, langs=None):
+    """mode 'voices' : génère les voix manquantes (seul mode qui consomme des crédits ElevenLabs).
+       mode 'publish' : git add + commit + push, sans générer de voix.  mode 'zip' : prépare le zip, sans générer de voix."""
     try:
-        todo = []
-        for s in site_list():
-            sdir = os.path.join(ROOT, s['dir'])
-            for lang in s.get('langs', ['fr']):
-                if langs and lang not in langs: continue
-                items = items_for(sdir, lang)
-                keys = [k for k, t in items.items() if plain(t)] if force else sum(plan(sdir, lang, items), [])
-                todo += [(s['dir'], sdir, lang, k, items[k]) for k in keys]
-        JOB.update(total=len(todo), done=0, phase='voix')
-        for d, sdir, lang, k, text in todo:
-            JOB['current'] = f'{d} · {lang} · {k}'
-            try: tts(sdir, lang, k, text, force=force)
-            except Exception as e:
-                JOB['errors'].append(f'{d} · {lang} · {k} : {e}')
-                if 'refuse la clé' in str(e) or 'Choisis' in str(e) or 'introuvable' in str(e): break
-            JOB['done'] += 1
-        JOB.update(phase='zip', current='Préparation du zip…')
-        JOB['result'] = export_zip()
+        if mode == 'voices':
+            todo = []
+            for s in site_list():
+                sdir = os.path.join(ROOT, s['dir'])
+                for lang in s.get('langs', ['fr']):
+                    if langs and lang not in langs: continue
+                    items = items_for(sdir, lang)
+                    keys = [k for k, t in items.items() if plain(t)] if force else sum(plan(sdir, lang, items), [])
+                    todo += [(s['dir'], sdir, lang, k, items[k]) for k in keys]
+            JOB.update(total=len(todo), done=0, phase='voix')
+            for d, sdir, lang, k, text in todo:
+                JOB['current'] = f'{d} · {lang} · {k}'
+                try: tts(sdir, lang, k, text, force=force)
+                except Exception as e:
+                    JOB['errors'].append(f'{d} · {lang} · {k} : {e}')
+                    if any(w in str(e) for w in ('refuse la clé', 'Choisis', 'introuvable', '401', '402', 'quota', 'credits')): break
+                JOB['done'] += 1
+        elif mode == 'publish':
+            JOB['published'] = publish()
+        else:
+            JOB.update(phase='zip', current='Préparation du zip…')
+            JOB['result'] = export_zip()
         JOB['phase'] = 'fini'
     except Exception as e:
         JOB['errors'].append(str(e)); JOB['phase'] = 'erreur'
@@ -218,15 +285,82 @@ class Handler(SimpleHTTPRequestHandler):
             try: return self.api_get(path)
             except Exception as e: return self.send_json({'error': str(e)}, 400)
         if self.blocked(): return self.send_error(404)
+        if path.lower().endswith(('.mp4', '.webm', '.m4v')) and self.send_range(): return
         return super().do_GET()
     def do_POST(self):
         path = urllib.parse.urlparse(self.path).path
         try:
             n = int(self.headers.get('Content-Length') or 0)
+            if path == '/api/upload': return self.upload(n)
+            if path == '/api/upload_video': return self.upload_video(n)
             body = json.loads(self.rfile.read(n) or b'{}') if n else {}
             return self.api_post(path, body)
         except Exception as e:
             return self.send_json({'error': str(e)}, 400)
+    def upload(self, n):
+        """Image importée depuis l'espace admin → donnees/images/<nom>."""
+        if n <= 0 or n > 5_000_000: return self.send_json({'error': 'Image vide ou trop lourde (5 Mo maximum).'}, 400)
+        qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        name = os.path.basename(qs.get('name', ['image.png'])[0]).lower()
+        base, ext = os.path.splitext(name)
+        if ext not in ('.png', '.jpg', '.jpeg', '.webp', '.gif'): return self.send_json({'error': 'Format accepté : PNG, JPG, WEBP ou GIF.'}, 400)
+        base = ''.join(c if c.isalnum() or c in '-_' else '-' for c in base).strip('-') or 'image'
+        idir = os.path.join(ROOT, 'donnees', 'images'); os.makedirs(idir, exist_ok=True)
+        dest, i = os.path.join(idir, base + ext), 1
+        while os.path.exists(dest): dest = os.path.join(idir, f'{base}-{i}{ext}'); i += 1
+        data = self.rfile.read(n)
+        with open(dest, 'wb') as fh: fh.write(data)
+        return self.send_json({'url': 'donnees/images/' + os.path.basename(dest)})
+    def upload_video(self, n):
+        """Vidéo de l'histoire importée depuis le Script oral → <séance>/video/<nom>.mp4 (lue en continu, jamais gardée en mémoire)."""
+        if n <= 0: return self.send_json({'error': 'Fichier vide.'}, 400)
+        if n > 95_000_000: return self.send_json({'error': 'Vidéo trop lourde (95 Mo maximum, limite de GitHub) : mets-la sur Vimeo et colle le lien.'}, 400)
+        qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        sdir = safe_dir(qs.get('dir', [''])[0])
+        name = os.path.basename(qs.get('name', ['histoire.mp4'])[0]).lower()
+        base, ext = os.path.splitext(name)
+        if ext not in ('.mp4', '.webm', '.m4v'): return self.send_json({'error': 'Format accepté : MP4 (ou WEBM).'}, 400)
+        base = ''.join(c if c.isalnum() or c in '-_' else '-' for c in base).strip('-') or 'histoire'
+        vdir = os.path.join(sdir, 'video'); os.makedirs(vdir, exist_ok=True)
+        dest, i = os.path.join(vdir, base + ext), 1
+        while os.path.exists(dest): dest = os.path.join(vdir, f'{base}-{i}{ext}'); i += 1
+        tmp, left = dest + '.tmp', n
+        with open(tmp, 'wb') as fh:
+            while left > 0:
+                chunk = self.rfile.read(min(1 << 20, left))
+                if not chunk: break
+                fh.write(chunk); left -= len(chunk)
+        if left: os.remove(tmp); return self.send_json({'error': 'Import interrompu.'}, 400)
+        os.replace(tmp, dest)
+        return self.send_json({'url': 'video/' + os.path.basename(dest)})
+    def send_range(self):
+        """Lecture des vidéos par morceaux (nécessaire pour Safari / iPad)."""
+        fp = self.translate_path(self.path)
+        if not os.path.isfile(fp): return False
+        size = os.path.getsize(fp)
+        rng = self.headers.get('Range', '')
+        start, end = 0, size - 1
+        if rng.startswith('bytes='):
+            a, _, b = rng[6:].split(',')[0].partition('-')
+            try:
+                if a: start = int(a); end = int(b) if b else size - 1
+                else: start = max(0, size - int(b))
+            except ValueError: start, end = 0, size - 1
+            end = min(end, size - 1)
+            if start > end: self.send_response(416); self.send_header('Content-Range', f'bytes */{size}'); self.end_headers(); return True
+            self.send_response(206); self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+        else: self.send_response(200)
+        self.send_header('Content-Type', 'video/webm' if fp.endswith('.webm') else 'video/mp4')
+        self.send_header('Accept-Ranges', 'bytes'); self.send_header('Content-Length', str(end - start + 1)); self.end_headers()
+        with open(fp, 'rb') as fh:
+            fh.seek(start); left = end - start + 1
+            try:
+                while left > 0:
+                    chunk = fh.read(min(1 << 20, left))
+                    if not chunk: break
+                    self.wfile.write(chunk); left -= len(chunk)
+            except (BrokenPipeError, ConnectionResetError): pass
+        return True
     def api_get(self, path):
         d, lang = self.q()
         if path == '/api/status': return self.send_json({'key': bool(api_key()), 'voice_id': voice_for(lang), 'voice_fr': voice_for('fr'), 'voice_en': voice_for('en'), 'model': MODEL()})
@@ -242,6 +376,7 @@ class Handler(SimpleHTTPRequestHandler):
                        'desc': (v.get('labels') or {}).get('description') or (v.get('labels') or {}).get('use_case') or ''} for v in data.get('voices', [])]
             return self.send_json({'voices': voices})
         if path == '/api/site': return self.send_json({'rows': site_status(), 'job': JOB})
+        if path == '/api/credits': return self.send_json(credits())
         if path == '/api/deploy/status': return self.send_json(JOB)
         return self.send_json({'error': 'inconnu'}, 404)
     def api_post(self, path, body):
@@ -257,23 +392,70 @@ class Handler(SimpleHTTPRequestHandler):
         if path == '/api/plan':
             sdir = safe_dir(d); missing, stale = plan(sdir, lang, body.get('items') or items_for(sdir, lang))
             return self.send_json({'missing': missing, 'stale': stale})
+        if path == '/api/video':   # vidéo de l'histoire du Professeur (lien Vimeo, lien MP4 ou fichier importé)
+            sdir = safe_dir(d); url = str(body.get('url', '')).strip()[:500]
+            vp = os.path.join(sdir, 'video.json'); cfg = read_json(vp, {}); cfg[lang] = {'url': url}
+            write_json(vp, cfg)
+            return self.send_json({'ok': True})
         if path == '/api/texts':
             sdir = safe_dir(d); write_json(os.path.join(sdir, 'texts_en.json' if lang == 'en' else 'texts.json'), body)
             return self.send_json({'ok': True})
+        if path == '/api/perso':   # modifications de l'espace admin (blocs, séances)
+            if not isinstance(body, dict): raise ValueError('contenu invalide')
+            data = json.dumps(body, ensure_ascii=False, indent=1)
+            if len(data) > 500_000: raise ValueError('contenu trop gros')
+            p = os.path.join(ROOT, 'donnees', 'parcours-perso.js'); tmp = p + '.tmp'
+            with open(tmp, 'w', encoding='utf-8') as fh:
+                fh.write("/* Modifications faites dans l'espace admin (écrit par le serveur local). */\nwindow.PARCOURS_PERSO = " + data + ";\n")
+            os.replace(tmp, p)
+            return self.send_json({'ok': True})
+        if path == '/api/apparence':   # éditeur en direct : thème, textes et images de tout le site
+            if not isinstance(body, dict): raise ValueError('contenu invalide')
+            out = {'theme': body.get('theme') if isinstance(body.get('theme'), dict) else {},
+                   'textes': {l: v for l, v in (body.get('textes') or {}).items() if l in ('fr', 'en') and isinstance(v, dict)},
+                   'images': body.get('images') if isinstance(body.get('images'), dict) else {}}
+            if len(json.dumps(out, ensure_ascii=False)) > 3_000_000: raise ValueError('contenu trop gros')
+            write_json(os.path.join(ROOT, 'donnees', 'apparence.json'), out)
+            return self.send_json({'ok': True})
         if path == '/api/export': return self.send_json(export_zip())
         if path == '/api/deploy/start':
+            mode = body.get('mode') if body.get('mode') in ('voices', 'publish', 'zip') else 'zip'
+            if mode == 'voices':   # jamais de crédits dépensés sans accord explicite sur le coût
+                need = chars_needed()
+                if not need: return self.send_json({'error': 'Toutes les voix sont déjà à jour : rien à générer.'}, 400)
+                ok = body.get('confirm_chars')
+                if not isinstance(ok, (int, float)) or need > ok:
+                    return self.send_json({'error': f'Le coût a changé ({need} caractères) : recharge la page et confirme à nouveau.'}, 409)
+                try: rem = credits().get('remaining')
+                except Exception: rem = None
+                if rem is not None and need > rem:
+                    return self.send_json({'error': f'Pas assez de crédits ElevenLabs : il faut {need} caractères, il en reste {rem}. Rien n\'a été lancé.'}, 402)
             with JOB_LOCK:
-                if JOB.get('running'): return self.send_json({'error': 'Une génération est déjà en cours.'}, 409)
-                JOB.clear(); JOB.update(running=True, phase='préparation', done=0, total=0, current='', errors=[], result=None, started=time.time())
-            threading.Thread(target=deploy_job, args=(bool(body.get('force')), body.get('langs')), daemon=True).start()
+                if JOB.get('running'): return self.send_json({'error': 'Une tâche est déjà en cours.'}, 409)
+                JOB.clear(); JOB.update(running=True, phase='préparation', done=0, total=0, current='', errors=[], log=[], result=None, published=None, mode=mode, started=time.time())
+            threading.Thread(target=deploy_job, args=(mode,), daemon=True).start()
             return self.send_json({'ok': True})
         return self.send_json({'error': 'inconnu'}, 404)
 
 if __name__ == '__main__':
+    if '--export' in sys.argv[1:]:   # zip du site prêt à déployer, sans lancer le serveur
+        r = export_zip()
+        print(f"Arcade · export prêt : {r['dest']}")
+        print(f"  {r['voices']} fichiers de voix inclus")
+        for m in r['missing']: print(f"  Voix manquantes : {m}")
+        for m in r['stale']: print(f"  Voix à régénérer : {m}")
+        sys.exit(0)
+    try: srv = ThreadingHTTPServer(('127.0.0.1', PORT), Handler)
+    except OSError as e:
+        if e.errno in (48, 98):
+            print(f"Le port {PORT} est déjà utilisé : le serveur de l'Arcade tourne sûrement déjà (ouvre http://localhost:{PORT}).")
+            print(f"  Pour l'arrêter : lsof -ti :{PORT} | xargs kill   · ou lance sur un autre port : PORT=8001 python3 server.py")
+            sys.exit(1)
+        raise
     print(f"Arcade · serveur local sur http://localhost:{PORT}")
     print(f"  Clé ElevenLabs : {'trouvée' if api_key() else 'introuvable (ajoute ELEVENLABS_API_KEY dans .env)'}")
     print(f"  Voix français : {voice_for('fr') or '—'} · voix anglais : {voice_for('en') or '—'}")
-    print(f"  Préparer le déploiement : http://localhost:{PORT}/deploiement.html")
+    print(f"  Générer les voix et publier : http://localhost:{PORT}/deploiement.html")
     print("  (Ctrl+C pour arrêter)")
-    try: ThreadingHTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
+    try: srv.serve_forever()
     except KeyboardInterrupt: pass

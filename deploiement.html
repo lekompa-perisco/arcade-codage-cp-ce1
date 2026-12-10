@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arcade · Préparer le déploiement</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Press+Start+2P&display=swap">
+<title>Arcade · Générer les voix et publier</title>
 <style>
 :root{--space:#140c3c;--panel:#2a1a78;--panel-hi:#4630b4;--panel-lo:#211563;--ink:#120a2e;--muted:#cfc6ff;--yellow:#ffd23f;--yellow-lo:#e09a1a;--green:#5fd35a;--green-lo:#2e9a36;--cyan:#7ff7ff;--pink:#ff6fb0;--cream:#fff1b0;
   --f-pixel:"Press Start 2P",ui-monospace,monospace;--f-read:"Fredoka","Trebuchet MS",system-ui,sans-serif;color-scheme:dark}
@@ -32,10 +31,13 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 code{background:var(--ink);padding:2px 6px}
 [hidden]{display:none!important}
 </style>
+<link rel="icon" href="/commun/marque/borne.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/commun/arcade-theme.css">
+<script src="/commun/editeur.js"></script>
 </head>
 <body>
 <main>
-  <div class="row" style="justify-content:space-between"><h1>PRÉPARER LE DÉPLOIEMENT</h1><a class="btn ghost" href="index.html">◀ Cahier</a></div>
+  <div class="row" style="justify-content:space-between"><h1>GÉNÉRER LES VOIX ET PUBLIER</h1><a class="btn ghost" href="index.html">◀ Cahier</a></div>
 
   <section class="panel" id="noserver" hidden>
     <h2>SERVEUR LOCAL NON LANCÉ</h2>
@@ -56,12 +58,21 @@ code{background:var(--ink);padding:2px 6px}
   </section>
 
   <section class="panel" id="site" hidden>
-    <h2>VOIX DES SÉANCES</h2>
+    <h2>1 · VOIX DES SÉANCES</h2>
     <table><thead><tr><th>Séance</th><th>Langue</th><th>Phrases</th><th>À générer</th><th>Caractères</th></tr></thead><tbody id="rows"></tbody></table>
-    <p class="small" id="credits"></p>
+    <p id="credits"></p>
+    <p class="small">Rien ne consomme de crédits ElevenLabs sans ton accord : les voix ne sont générées que si tu appuies sur le bouton « Générer… », après confirmation du nombre de caractères.</p>
     <div class="row" style="margin-top:12px">
-      <button class="btn go" id="start">Générer les voix et préparer le zip ▶</button>
-      <label class="small"><input type="checkbox" id="force"> Tout régénérer (consomme beaucoup de crédits)</label>
+      <button class="btn" id="gen" hidden>Générer les voix</button>
+    </div>
+  </section>
+
+  <section class="panel" id="pub" hidden>
+    <h2>2 · METTRE EN LIGNE</h2>
+    <p>Envoie le site tel qu'il est sur GitHub. Vercel le met en ligne tout seul. <b>Ce bouton ne génère aucune voix</b> : les phrases sans voix sont lues par la voix de la tablette.</p>
+    <div class="row" style="margin-top:12px">
+      <button class="btn go" id="publish">Publier sur GitHub ▶</button>
+      <button class="btn ghost" id="start">Seulement préparer le zip</button>
     </div>
   </section>
 
@@ -74,9 +85,10 @@ code{background:var(--ink);padding:2px 6px}
 
   <section class="panel" id="done" hidden>
     <h2>C'EST PRÊT !</h2>
+    <p id="pubmsg" hidden></p>
     <p id="dmsg"></p>
     <div class="row"><a class="btn go" id="dl" href="/arcade-site.zip" download>Télécharger arcade-site.zip</a></div>
-    <p class="small">Les voix sont aussi rangées directement dans les dossiers des séances : tu peux pousser le dossier du site sur GitHub, comme d'habitude. <b>Ne mets jamais le fichier <code>.env</code> sur GitHub</b> : il contient ta clé ElevenLabs. Le zip ne le contient pas.</p>
+    <p class="small"><b>Ne mets jamais le fichier <code>.env</code> sur GitHub</b> : il contient ta clé ElevenLabs. Le zip ne le contient pas.</p>
   </section>
 </main>
 <script>
@@ -89,12 +101,22 @@ async function api(path, body, lang){
   return j;
 }
 const LANG = {fr:'français', en:'anglais'};
+const fmt = n => Number(n).toLocaleString('fr-FR');
+let NEED = {todo:0, chars:0}, CRED = null;
+const busy = v => ['#gen', '#publish', '#start'].forEach(s => $(s).disabled = v);
 async function loadSite(){
   const {rows} = await api('/api/site');
   let chars = 0, todo = 0;
   $('#rows').innerHTML = rows.map(r => { const n = r.missing + r.stale; chars += r.chars; todo += n;
-    return `<tr><td>${esc(r.dir)}</td><td>${LANG[r.lang]}</td><td class="n">${r.total}</td><td class="n ${n ? 'warn' : 'ok'}">${n ? n + (r.stale ? ` (dont ${r.stale} modifiées)` : '') : 'à jour ✓'}</td><td class="n">${r.chars}</td></tr>`; }).join('');
-  $('#credits').textContent = todo ? `${todo} voix à générer, environ ${chars.toLocaleString('fr-FR')} caractères de crédits ElevenLabs.` : 'Toutes les voix sont à jour : le bouton préparera seulement le zip.';
+    return `<tr><td>${esc(r.dir)}</td><td>${LANG[r.lang] || r.lang}</td><td class="n">${r.total}</td><td class="n ${n ? 'warn' : 'ok'}">${n ? n + (r.stale ? ` (dont ${r.stale} modifiées)` : '') : 'à jour ✓'}</td><td class="n">${fmt(r.chars)}</td></tr>`; }).join('');
+  NEED = {todo, chars};
+  try { CRED = await api('/api/credits'); } catch(e) { CRED = {error: e.message}; }
+  const solde = CRED && CRED.remaining != null ? `Crédits ElevenLabs restants : <b>${fmt(CRED.remaining)}</b> caractères.` : `Solde ElevenLabs inconnu (${esc(CRED && CRED.error || '')}).`;
+  const enough = !(CRED && CRED.remaining != null && chars > CRED.remaining);
+  $('#credits').innerHTML = (todo ? `<span class="warn">${todo} voix à générer, ${fmt(chars)} caractères de crédits.</span> ` : '<span class="ok">Toutes les voix sont à jour ✓</span> ') + solde
+    + (todo && !enough ? ` <span class="bad">Pas assez de crédits : rien ne sera lancé.</span>` : '');
+  $('#gen').hidden = !todo; $('#gen').disabled = !enough;
+  $('#gen').textContent = `Générer ${todo} voix (${fmt(chars)} caractères)`;
 }
 async function poll(){
   const j = await api('/api/deploy/status');
@@ -104,18 +126,26 @@ async function poll(){
   $('#pmsg').textContent = j.phase === 'voix' ? `Voix ${j.done} / ${j.total} — ${j.current || ''}` : (j.current || j.phase);
   $('#plog').textContent = (j.errors || []).join('\n');
   if (j.running){ setTimeout(poll, 1000); return; }
-  $('#start').disabled = false;
-  if (j.result){
-    const r = j.result; $('#done').hidden = false;
-    $('#dmsg').innerHTML = `Le zip contient ${r.voices} voix.` + (r.missing.length ? `<br><span class="bad">Voix encore manquantes : ${esc(r.missing.join(' · '))}</span>` : '') + (j.errors && j.errors.length ? `<br><span class="bad">${j.errors.length} erreur(s), voir ci-dessus.</span>` : '');
+  busy(false);
+  if (j.log && j.log.length) $('#plog').textContent = [...(j.errors || []), ...j.log].join('\n\n');
+  $('#done').hidden = true;
+  if (j.published){
+    const p = j.published; $('#done').hidden = false; $('#pubmsg').hidden = false; $('#dmsg').textContent = ''; $('#dl').parentElement.hidden = true;
+    $('#pubmsg').innerHTML = `<span class="ok">C'est envoyé sur GitHub ✓</span> ` + (p.files ? `${p.files} fichier(s) mis à jour` : 'Rien de nouveau à enregistrer, les derniers changements ont été poussés')
+      + ` (branche <code>${esc(p.branch)}</code>). Vercel met le site en ligne tout seul dans 1 à 2 minutes.`;
+  } else if (j.result){
+    const r = j.result; $('#done').hidden = false; $('#pubmsg').hidden = true; $('#dl').parentElement.hidden = false;
+    $('#dmsg').innerHTML = `Le zip contient ${r.voices} voix.` + (r.missing.length ? `<br><span class="bad">Voix encore manquantes : ${esc(r.missing.join(' · '))}</span>` : '');
     $('#dl').href = r.url + '?t=' + Date.now();
+  } else if (j.mode === 'voices' && j.phase === 'fini'){
+    $('#pmsg').textContent = `Voix générées : ${j.done} / ${j.total}` + (j.errors && j.errors.length ? ` · ${j.errors.length} erreur(s)` : ' ✓') + '. Tu peux maintenant publier.';
   }
   loadSite();
 }
 (async () => {
   let st;
   try { st = await api('/api/status'); } catch(e) { $('#noserver').hidden = false; return; }
-  $('#voices').hidden = false; $('#site').hidden = false;
+  $('#voices').hidden = false; $('#site').hidden = false; $('#pub').hidden = false;
   $('#keyStatus').innerHTML = st.key ? '<span class="ok">Clé ElevenLabs trouvée dans .env ✓</span>' : '<span class="bad">Clé introuvable : ajoute <code>ELEVENLABS_API_KEY=ta_clé</code> dans le fichier .env, puis relance le serveur.</span>';
   const fill = (sel, cur, voices) => { sel.innerHTML = (voices || []).map(v => `<option value="${esc(v.id)}">${esc(v.name)}${v.lang ? ' · ' + esc(v.lang) : ''}${v.desc ? ' · ' + esc(v.desc) : ''}</option>`).join('');
     if (cur && ![...sel.options].some(o => o.value === cur)) sel.insertAdjacentHTML('afterbegin', `<option value="${esc(cur)}">Voix du fichier .env (${esc(cur)})</option>`); if (cur) sel.value = cur; };
@@ -123,15 +153,27 @@ async function poll(){
   if (st.key){ try { voices = (await api('/api/voices')).voices; } catch(e) { $('#vmsg').textContent = 'Liste des voix indisponible : ' + e.message; } }
   fill($('#vfr'), st.voice_fr, voices); fill($('#ven'), st.voice_en, voices);
   document.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => {
-    const l = b.dataset.save; try { await api('/api/settings', {voice_id: $('#v' + l).value}, l); $('#vmsg').textContent = `Voix ${LANG[l]} enregistrée. Les nouvelles voix ${LANG[l]} seront faites avec elle (coche « Tout régénérer » pour refaire les anciennes).`; } catch(e) { $('#vmsg').textContent = e.message; }
+    const l = b.dataset.save; try { await api('/api/settings', {voice_id: $('#v' + l).value}, l); $('#vmsg').textContent = `Voix ${LANG[l]} enregistrée pour les prochaines voix ${LANG[l]}.`; } catch(e) { $('#vmsg').textContent = e.message; }
   });
+  $('#gen').onclick = async () => {
+    await loadSite();
+    if (!NEED.todo) return;
+    const solde = CRED && CRED.remaining != null ? `\nIl te reste ${fmt(CRED.remaining)} caractères.` : '\n(Solde ElevenLabs inconnu.)';
+    if (!confirm(`Générer ${NEED.todo} voix va consommer environ ${fmt(NEED.chars)} caractères de crédits ElevenLabs.${solde}\n\nContinuer ?`)) return;
+    busy(true); $('#done').hidden = true;
+    try { await api('/api/deploy/start', {voices: true, mode: 'voices', confirm_chars: NEED.chars}); poll(); } catch(e) { busy(false); alert(e.message); }
+  };
+  $('#publish').onclick = async () => {
+    if (!confirm('Envoyer le site sur GitHub ? Il sera mis en ligne (aucune voix ne sera générée).')) return;
+    busy(true); $('#done').hidden = true;
+    try { await api('/api/deploy/start', {mode: 'publish'}); poll(); } catch(e) { busy(false); alert(e.message); }
+  };
   $('#start').onclick = async () => {
-    if ($('#force').checked && !confirm('Tout régénérer va consommer des crédits ElevenLabs pour toutes les phrases. Continuer ?')) return;
-    $('#start').disabled = true; $('#done').hidden = true;
-    try { await api('/api/deploy/start', {force: $('#force').checked}); poll(); } catch(e) { $('#start').disabled = false; alert(e.message); }
+    busy(true); $('#done').hidden = true;
+    try { await api('/api/deploy/start', {mode: 'zip'}); poll(); } catch(e) { busy(false); alert(e.message); }
   };
   await loadSite();
-  const j = await api('/api/deploy/status'); if (j.running) { $('#start').disabled = true; poll(); }
+  const j = await api('/api/deploy/status'); if (j.running) { busy(true); poll(); }
 })();
 </script>
 </body>

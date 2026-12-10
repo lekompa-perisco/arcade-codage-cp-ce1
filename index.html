@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arcade · Mon cahier de code</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Press+Start+2P&display=swap">
 <style>
 /* Cahier d'activités Arcade : même univers pixel que les séances, mise en page « Mes jeux ». */
 :root{
@@ -109,11 +107,187 @@ h2{font-size:clamp(12px,1.8vw,17px);color:var(--cyan);text-shadow:3px 3px 0 var(
 .ac-classes .btn[aria-pressed="true"]{background:var(--green);box-shadow:inset -4px -4px 0 var(--green-lo),inset 4px 4px 0 #b6f5a8,4px 4px 0 var(--ink);outline:4px solid var(--cyan);outline-offset:2px}
 .kid{font-family:var(--f-pixel);font-size:11px;color:var(--ink);background:var(--cream);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 12px;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* Petit drapeau (langue) */
+.flag-btn{width:28px;height:20px;padding:0;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:#fff;cursor:pointer;overflow:hidden;flex:none;align-self:center;display:block}
+.flag-btn svg{width:100%;height:100%;display:block}
+.flag-btn:focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
+/* Carte de progression */
+.carte{background:rgba(14,8,40,.82);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px #2b2160,6px 6px 0 var(--ink);padding:10px 10px 16px}
+.carte{position:relative}
+.carte .view{--base:min(620px, calc(100vw - 90px), calc(100vh - 230px));height:calc(var(--base) * 1.02);overflow:hidden;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
+.carte .view.zoomed{overflow:auto;cursor:grab}
+.carte .view.grabbing{cursor:grabbing}
+.carte svg{width:calc(var(--base) * var(--z, 1));height:auto;display:block;margin:0 auto;overflow:visible}
+.carte .zoom{position:absolute;top:12px;right:12px;z-index:2;display:flex;flex-direction:column;gap:8px}
+.carte .zb{width:44px;height:44px;font-family:var(--f-pixel);font-size:18px;line-height:1;color:var(--text);background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 0 0 2px var(--panel-hi),3px 3px 0 var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.carte .zb:disabled{opacity:.35;cursor:default}
+.carte .zb:focus-visible{outline:4px solid var(--cyan);outline-offset:2px}
+.carte .ring{fill:none;stroke:#8b7fd6;stroke-opacity:.35;stroke-width:3;stroke-dasharray:10 12}
+.carte .path{stroke:#6d62b0;stroke-opacity:.45;stroke-width:5}
+.carte .path.done{stroke:var(--green);stroke-opacity:.85}
+.carte .path.next{stroke:var(--pink);stroke-opacity:1;stroke-dasharray:3 11;stroke-linecap:round;stroke-width:7}
+.carte .projlink{fill:none;stroke:var(--yellow);stroke-opacity:.28;stroke-width:22;stroke-linecap:round}
+.carte .plabel{fill:#bdb4f0;font-family:var(--f-pixel);font-size:22px;text-anchor:middle;letter-spacing:2px}
+.carte .start .bg{fill:#2a1f4e;stroke:#e05a6a;stroke-width:5}
+.carte .node{cursor:pointer;outline:none}
+.carte .node .bg{fill:#3a3456;stroke:#6d6790;stroke-width:5}
+.carte .node image{image-rendering:pixelated}
+.carte .node.projet.done .bg{stroke:var(--green)}
+.carte .node.soon{opacity:.55}
+.carte .node.done .bg{fill:#1f4a2a;stroke:var(--green)}
+.carte .node.open .bg{fill:var(--panel);stroke:var(--cyan);stroke-width:7}
+.carte .node.projet .bg{stroke:var(--yellow)}
+.carte .node .star{fill:#8c84b0}
+.carte .node.projet .star{fill:#c9ae4a}
+.carte .node .halo{fill:none;stroke:var(--pink);stroke-width:5;transform-box:fill-box;transform-origin:center;animation:halo 1.6s ease-in-out infinite}
+.carte .node .selring{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:6 6}
+.carte .node:focus-visible .bg{stroke:var(--cyan)}
+.carte .nb{fill:var(--ink);stroke:#cfc6ff;stroke-width:3}
+.carte .nbt{fill:#fff;font-family:var(--f-pixel);font-size:14px;text-anchor:middle}
+.carte .lk circle{fill:var(--ink)} .carte .lk rect{fill:#fff} .carte .lk path{stroke:#fff}
+.carte .ck circle{fill:var(--green);stroke:var(--ink);stroke-width:3} .carte .ck path{stroke:var(--ink)}
+.carte .ptxt{fill:var(--yellow);font-family:var(--f-pixel);font-size:18px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:5}
+@keyframes halo{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.12);opacity:.45}}
+@media (prefers-reduced-motion:reduce){.carte .node .halo{animation:none}}
+.carte .leg{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;font-size:17px;color:var(--muted);margin-top:6px}
+.carte .leg i{display:inline-block;width:16px;height:16px;border:3px solid var(--ink);margin-right:8px;vertical-align:-2px}
+.carte .leg i.d{background:var(--green)} .carte .leg i.o{background:var(--cyan)} .carte .leg i.l{background:#6d6790} .carte .leg i.p{background:var(--yellow)}
+.ac-reprise{display:flex;flex-direction:column;gap:10px;padding:14px;border:4px dashed var(--purple)}
+.ac-reprise .note{color:#6a5a9a;font-size:17px;margin:0}
+.ac-reprise .btn[aria-pressed="true"]{background:var(--green);box-shadow:inset -4px -4px 0 var(--green-lo),inset 4px 4px 0 #b6f5a8,4px 4px 0 var(--ink);outline:4px solid var(--cyan);outline-offset:2px}
+.overlay .small{font-size:16px;color:var(--muted)}
+.overlay .warn{color:var(--pink);font-weight:600}
+
+/* Écrans */
+.ecran{display:flex;flex-direction:column;gap:22px}
+.carte-head{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.carte-head .txt{flex:1;min-width:260px}
+.carte-head h1{font-size:clamp(20px,3vw,34px)}
+.continuer{display:flex;align-items:center}
+.continuer .where{color:var(--cream);font-weight:600;font-size:18px}
+.btn.cont{font-size:11px;min-height:48px;padding:10px 16px;box-shadow:inset -3px -3px 0 var(--green-lo),inset 3px 3px 0 #b6f5a8,3px 3px 0 var(--ink)}
+.carte .pic path{fill:none;stroke:var(--cream);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.carte .node.lock .pic path{stroke:#9d96c4}
+.carte .node.projet .pic path{stroke:var(--yellow)}
+.carte .plab rect{fill:#1c1340;stroke:#4a3f8a;stroke-width:2}
+.carte .plab.cur rect{fill:#2a1a78;stroke:var(--cyan)}
+.carte .plab.cur text{fill:#fff}
+.carte .plab:not(.cur){opacity:.5}
+.carte .ring.cur{stroke:var(--cyan);stroke-opacity:.55;stroke-dasharray:none}
+.carte .node.off{opacity:.38}
+.carte .node.off .bg{fill:#2a2540;stroke:#4a4566}
+.carte .node.off .pic path{stroke:#6d6790}
+.carte .node.off .btitle{fill:#8f88b4}
+.carte .plab text{fill:#bdb4f0;font-family:var(--f-pixel);font-size:14px;letter-spacing:1px;text-anchor:middle}
+.carte .btitle{fill:var(--cream);font-family:var(--f-read);font-weight:700;font-size:19px;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:4px}
+.carte .node.lock .btitle{fill:#bdb4f0}
+.carte .node.sel .bg{stroke-dasharray:none}
+.btn.big{font-size:clamp(13px,1.8vw,17px);padding:20px 26px;min-height:68px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* Chargement façon console portable (4 tons de vert) */
+.gb-load{position:fixed;inset:0;z-index:90;background:#0e0a24;display:grid;place-items:center;padding:16px}
+.gb{background:#c9c4bc;border-radius:16px 16px 56px 16px;padding:24px 24px 16px;box-shadow:inset -6px -6px 0 #a29d94,8px 8px 0 #000;width:min(560px,94vw);animation:gbon .25s steps(4)}
+.gb-screen{background:#9bbc0f;border:16px solid #4e5366;border-radius:8px;box-shadow:inset 0 0 0 4px #8bac0f;padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:16px;font-family:var(--f-pixel);color:#0f380f;text-align:center}
+.gb-top{font-size:11px;letter-spacing:2px}
+.gb-prof{width:64px;filter:grayscale(1) contrast(1.6) sepia(1) hue-rotate(40deg) saturate(2) brightness(.55)}
+.gb-title{font-size:clamp(11px,2.2vw,15px);line-height:1.7}
+.gb-bar{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;width:100%;padding:4px;border:4px solid #0f380f;background:#8bac0f}
+.gb-bar i{height:20px;background:#9bbc0f}
+.gb-bar i.on{background:#306230}
+.gb-bar i.on:nth-child(4n){background:#0f380f}
+.gb-txt{font-size:10px;display:flex;gap:8px;align-items:center}
+.gb-cur{animation:gbblink .6s steps(1) infinite}
+.gb-pct{font-weight:400}
+.gb-load.done .gb-screen{animation:gbflash .5s steps(2) 1}
+.gb-brand{font-family:var(--f-pixel);font-size:11px;color:#30347a;margin-top:12px;letter-spacing:1px}
+.gb-brand i{font-style:italic;color:#a3264b;margin-left:6px}
+@keyframes gbblink{50%{opacity:0}}
+@keyframes gbon{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes gbflash{50%{background:#0f380f;color:#9bbc0f}}
+
+/* Le bloc ouvert : cartes à collectionner, une par séance */
+#ecranSeance #feature{display:flex;flex-direction:column;gap:34px}
+#ecranSeance #feature.row{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:30px}
+#feature.row .scard{width:min(300px,100%)}
+#feature.row .scard .top{font-size:clamp(12px,1.5vw,16px);padding:16px 12px 30px;line-height:1.5}
+#feature.row .scard .ribbon{position:relative;top:auto;left:auto;right:auto;margin:-18px -10px 0}
+#feature.row .scard .cbtn{padding:16px 16px 18px;display:flex;justify-content:center}
+#feature.row .scard .cbtn .btn{width:100%}
+#feature.row .scard .lockl{font-family:var(--f-pixel);font-size:11px;color:var(--ink);padding:14px 0}
+.fiche{display:grid;grid-template-columns:minmax(220px,.42fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.fiche{grid-template-columns:minmax(0,1fr)}}
+.fiche .scard .top{font-size:clamp(12px,1.5vw,16px);padding:16px 12px 30px;line-height:1.5}
+.fiche .scard .ribbon{position:relative;top:auto;left:auto;right:auto;margin:-18px -10px 0}
+.fiche .scard .cbtn{padding:16px 16px 18px;display:flex;justify-content:center}
+.fiche .scard .cbtn .btn{width:100%}
+.fiche .scard .lockl{font-family:var(--f-pixel);font-size:11px;color:var(--ink);padding:14px 0}
+.fiche .dtitle{margin:0;font-family:var(--f-read);font-weight:700;font-size:26px;line-height:1.2;color:var(--ink);text-shadow:none}
+.admin-link{margin:6px 0 0;font-size:15px;color:#6a5a9a}
+.admin-link a{color:var(--purple);font-weight:700}
+.admin-bar{display:flex;gap:10px;flex-wrap:wrap}
+.admin-bar .btn[aria-pressed="true"]{background:var(--yellow);color:var(--ink);box-shadow:inset -4px -4px 0 var(--yellow-lo),inset 4px 4px 0 #fff4b8,4px 4px 0 var(--ink)}
+.login{max-width:520px;align-self:center;width:100%;display:flex;flex-direction:column;gap:16px}
+.login-form{display:flex;flex-direction:column;gap:14px}
+.login-form label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.login-form .ac-input{max-width:none;font-size:22px}
+.login .err{margin:0;color:#b4233c;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,350px));gap:28px;justify-content:center;align-items:start}
+.tcard{display:flex;flex-direction:column;gap:12px;padding:14px 14px 16px;border-radius:18px;background:linear-gradient(160deg,#fff6c8,#ffe48a);color:var(--ink);border:8px solid var(--yellow);box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px var(--ink)}
+.tcard.cur{box-shadow:0 0 0 4px var(--ink),0 0 0 9px var(--cyan),10px 10px 0 9px var(--ink)}
+.tcard.done{border-color:var(--green)}
+.tcard.lock{border-color:#9a94b8;background:linear-gradient(160deg,#e4e0f2,#c9c3e0)}
+.tcard.lock .tc-pic{filter:grayscale(1) brightness(.75)}
+.tc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-pixel);font-size:11px}
+.tc-pts{color:var(--purple);font-size:13px}.tc-pts small{font-size:9px;color:#6a5a9a}
+.tc-name{margin:0;font-family:var(--f-read);font-weight:700;font-size:23px;line-height:1.2;color:var(--ink);text-shadow:none}
+.tc-pic{position:relative;aspect-ratio:1.7;background:var(--space) var(--bgimg) center/cover;border:5px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 3px #ffffff55}
+.tc-pic img{position:absolute;image-rendering:pixelated}
+.tc-stamp{position:absolute;right:8px;top:8px;transform:rotate(8deg);background:var(--green);color:var(--ink);border:3px solid var(--ink);font-family:var(--f-pixel);font-size:10px;padding:6px 8px}
+.tc-type{font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tc-type b{font-family:var(--f-pixel);font-size:10px;color:#fff;background:var(--purple);border:3px solid var(--ink);padding:6px 8px}
+.tc-moves{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:3px solid var(--ink)}
+.tc-moves li{display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:2px dashed #c9a94a}
+.tc-moves li img{width:28px;height:28px;object-fit:contain}
+.tc-moves .nm{flex:1;font-weight:700;font-size:15px;line-height:1.2}
+.tc-moves li.ok .nm{color:var(--green-lo)}
+.tc-lv{display:flex;gap:3px}.tc-lv i{width:9px;height:9px;border:2px solid var(--ink);background:#fff}.tc-lv i.on{background:var(--pink)}
+.tc-ok{font-weight:700;color:var(--green-lo)}
+.tc-desc{margin:0;font-size:15px;line-height:1.4;color:#4a3f6e;font-style:italic;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tc-foot{display:flex;justify-content:center;padding-top:4px}
+.tc-foot .btn{width:100%}
+.tc-lock{font-weight:600;color:#5a5478;text-align:center}
+
+/* Admin : édition */
+.dhead{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.dhead .dtitle{flex:1}
+.dbtns{display:flex;gap:8px;flex-wrap:wrap}
+.overlay .panel.edit{max-width:640px;width:100%;max-height:92vh;overflow:auto;background:var(--cream);color:var(--ink);border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:22px}
+.overlay .panel.edit h2{color:var(--purple);text-shadow:none}
+.fl{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.fl .ac-input{max-width:none;font-size:18px;padding:10px 12px}
+.fl textarea.ac-input{font-family:var(--f-read);resize:vertical}
+.picto-grid,.sprite-grid{display:flex;flex-wrap:wrap;gap:8px}
+.pk,.sp{width:56px;height:56px;display:grid;place-items:center;background:#2a1a78;border:3px solid var(--ink);cursor:pointer;padding:4px;font-family:var(--f-read);font-weight:700;color:#fff;font-size:11px}
+.sp{background:#140c3c}.sp img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.pk path{fill:none;stroke:var(--cream);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pk.on,.sp.on{outline:4px solid var(--cyan);outline-offset:2px;background:var(--purple)}
+.overlay .panel.edit .err{color:#b4233c;font-weight:700}
+.overlay .panel.edit .small{color:#5a4a8a}
+
+.notions h4,.competences h4{margin:0 0 8px;font-family:var(--f-pixel);font-weight:400;font-size:11px;color:var(--purple)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:#fff;border:3px solid var(--ink);padding:6px 10px;font-weight:600;font-size:16px}
+.competences ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.competences li{font-size:17px;padding-left:28px;position:relative}
+.competences li::before{content:"✓";position:absolute;left:0;top:-1px;width:20px;height:20px;display:grid;place-items:center;background:var(--green);border:2px solid var(--ink);font-size:13px;font-weight:700}
+
 /* Menu intervenant */
 .overlay{position:fixed;inset:0;z-index:50;background:rgba(10,6,30,.75);display:grid;place-items:center;padding:16px}
 .overlay .panel{max-width:520px;display:flex;flex-direction:column;gap:14px}
 .overlay p{margin:0}
 </style>
+<link rel="icon" href="/commun/marque/borne.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/commun/arcade-theme.css">
+<script src="/commun/editeur.js"></script>
 </head>
 <body>
 <div id="app">
@@ -123,248 +297,110 @@ h2{font-size:clamp(12px,1.8vw,17px);color:var(--cyan);text-shadow:3px 3px 0 var(
     <div class="kid" id="kid" hidden></div>
     <div class="score" aria-live="polite">★ <b id="total">0</b> <span id="ptsLbl">pts</span></div>
     <button class="icon-btn" id="adultBtn" aria-label="Menu intervenant">⚙</button>
+    <button class="flag-btn" id="flagBtn"></button>
   </header>
 
   <section class="paper accueil" id="accueil" hidden>
     <img class="ac-prof" id="acProf" alt="Le Professeur Pile Poil">
     <div class="ac-form">
-      <div class="ac-lang" id="acLang"><button class="btn ghost sm" data-lang="fr">Français</button><button class="btn ghost sm" data-lang="en">English</button></div>
       <div class="ac-title" id="acTitle">BIENVENUE DANS L'ARCADE !</div>
       <label class="ac-q" for="prenom" id="acNameQ">Comment tu t'appelles ?</label>
       <input id="prenom" class="ac-input" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Ton prénom">
       <div class="ac-q" id="acClassQ">Tu es en quelle classe ?</div>
       <div class="ac-classes" id="acClasses"></div>
+      <div class="ac-reprise" id="acReprise" hidden><div class="ac-q" id="acRepQ">Il reprend à quelle séance ?</div><p class="note" id="acRepNote"></p><div class="ac-classes" id="acSeances"></div></div>
       <div class="actions"><button class="btn go" id="acGo" disabled>C'est parti ▶</button></div>
     </div>
+    <p class="admin-link">Vous êtes admin ? <a href="#admin">Cliquez ici</a></p>
   </section>
 
-  <div>
-    <h1 id="h1title">MON CAHIER DE CODE</h1>
-    <p class="lead" id="lead"></p>
-  </div>
-
-  <section class="paper resume" id="resume" hidden></section>
-
-  <section class="stack" style="display:flex;flex-direction:column;gap:18px">
-    <div class="track">
-      <h2 id="trackTitle">PARCOURS CODAGE</h2>
-      <div class="bar" id="bar"></div>
-      <span class="pct" id="pct"></span>
-      <div class="nav">
-        <button class="btn ghost sm" id="prev">◀ Séance précédente</button>
-        <span class="pos" id="pos"></span>
-        <button class="btn ghost sm" id="next">Séance suivante ▶</button>
+  <!-- Écran PROGRESSION : la carte + « Continuer » -->
+  <section class="ecran" id="ecranCarte" hidden>
+    <div class="carte-head">
+      <div class="txt">
+        <h1 id="h1title">MA PROGRESSION</h1>
+        <p class="lead" id="lead"></p>
       </div>
+      <div class="continuer" id="continuer"></div>
     </div>
+    <div class="admin-bar" id="adminBar" hidden>
+    </div>
+    <div class="carte" id="carte"></div>
+    <section class="paper" id="adminEnfants" hidden>
+      <h2 style="color:var(--purple);text-shadow:none">LES ENFANTS</h2>
+      <p style="margin:8px 0 0">Bientôt : la liste de tous les enfants (prénom, classe, dates, séance où ils se sont arrêtés).</p>
+    </section>
+  </section>
+
+  <!-- Écran SÉANCE DU JOUR : la fiche de la séance + « Commencer » -->
+  <!-- Connexion admin -->
+  <section class="paper login" id="ecranLogin" hidden>
+    <h2 style="color:var(--purple);text-shadow:none">ESPACE ADMIN</h2>
+    <form id="loginForm" class="login-form">
+      <label>Identifiant<input id="lgId" class="ac-input" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+      <label>Mot de passe<input id="lgPw" class="ac-input" type="password" autocomplete="current-password"></label>
+      <p class="err" id="lgErr" hidden>Identifiant ou mot de passe incorrect.</p>
+      <div class="actions"><button class="btn go" type="submit">Se connecter ▶</button><a class="btn ghost" href="#">◀ Retour</a></div>
+    </form>
+  </section>
+
+  <section class="ecran" id="ecranSeance" hidden>
+    <div class="row"><button class="btn ghost sm" id="backMap">◀ Ma progression</button></div>
+    <div class="row"><h1 id="h1seance" style="flex:1">LA SÉANCE DU JOUR</h1><button class="btn ghost sm" id="editBloc" hidden>✎ Pictogramme et titre du bloc</button></div>
     <div class="feature" id="feature"></div>
   </section>
-
-  <p class="foot" id="foot"></p>
 </div>
 
+<script src="/donnees/parcours.js"></script>
+<script src="/donnees/parcours-perso.js"></script>
 <script>
-/* =====================================================================
-   LES SÉANCES DU CAHIER
-   Pour ajouter une séance : remplis titre, url (dossier de la séance), cle
-   (la clé de sauvegarde utilisée par la séance), resume, mot et etapes.
-   Une séance sans url s'affiche « Bientôt ».
-   ===================================================================== */
-const TOTAL = 30;
-/* =====================================================================
-   LES NIVEAUX ET LEURS SÉANCES
-   Le niveau de l'enfant se choisit dans le menu intervenant (⚙) et reste
-   mémorisé sur la tablette. Chaque niveau a sa propre sauvegarde.
-   Pour ajouter une séance : remplis titre, url (dossier de la séance), cle
-   (la clé de sauvegarde utilisée par la séance), resume, mot et etapes.
-   Une séance sans url s'affiche « Bientôt ».
-   ===================================================================== */
-const NIVEAUX = {
-  cp: {
-    nom: "CP · CE1",
-    lead: "CP · CE1 — Apprends à coder avec le Professeur Pile Poil, une séance après l'autre.",
-    foot: "Ce cahier d'activités accompagne les enfants de CP et de CE1 pour apprendre à coder et développer leur logique algorithmique. Chaque séance se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
-    cahier: "arcade-cahier",
-    en: {
-      lead: "CP · CE1 — Learn to code with Professor Pile Poil, one session at a time.",
-      foot: "This activity notebook helps CP and CE1 children learn to code and develop their algorithmic thinking. Each session is validated automatically at the end, on this tablet.",
-    },
-    seances: [
-  {
-    n: 1,
-    titre: "Le voyage du Professeur Pile Poil",
-    url: "seance-1/index.html",
-    cle: "arcade-seance1",
-    max: 20,
-    image: "fusee",
-    en: {titre: "Professor Pile Poil's journey", resume: "Professor Pile Poil's rocket stopped on Saturn instead of going to Earth: some instructions are missing from its program! Find the bug, fix the rocket in 3 challenges, then program the trip to Earth.", mot: "ALGORITHM",
-      ecrans: {intro:"The story", step2:"The riddle", hub:"The rocket", defi1:"Challenge 1 · The wrench", defi2:"Challenge 2 · Filling up", defi3:"Challenge 3 · The ignition panel", step4:"Heading for Earth", bilan:"The summary"},
-      etapes: ["The riddle: find the bug", "Challenge 1 · The wrench", "Challenge 2 · Filling up", "Challenge 3 · The ignition panel", "Heading for Earth"]},
-    decor: [["saturne","left:10%;top:12%;width:22%"],["terre","right:10%;bottom:12%;width:16%"],["prof","left:38%;top:20%;width:24%"],["fusee","right:18%;top:14%;width:12%"]],
-    resume: "La fusée du Professeur Pile Poil s'est arrêtée sur Saturne au lieu d'aller sur Terre : il manque des instructions dans son programme ! Trouve le bug, répare la fusée en 3 défis, puis programme le voyage jusqu'à la Terre.",
-    mot: "ALGORITHME",
-    ecrans: {intro:"L'histoire", step2:"La devinette", hub:"La fusée", defi1:"Défi 1 · La clé à molette", defi2:"Défi 2 · Le plein de carburant", defi3:"Défi 3 · Le panneau d'allumage", step4:"Cap sur la Terre", bilan:"Le bilan"},
-    etapes: [
-      {nom:"La devinette : trouve le bug", niveau:"facile", pts:["q1","q2"], img:"saturne"},
-      {nom:"Défi 1 · La clé à molette", niveau:"facile", pts:["d1"], img:"fusee"},
-      {nom:"Défi 2 · Le plein de carburant", niveau:"moyen", pts:["d2"], img:"fusee"},
-      {nom:"Défi 3 · Le panneau d'allumage", niveau:"moyen", pts:["d3"], img:"fusee"},
-      {nom:"Cap sur la Terre", niveau:"difficile", pts:["pos","trip"], img:"terre"},
-    ],
-  },
-      {
-        n: 2,
-        titre: "Les ailerons perdus",
-        url: "seance-2/index.html",
-        cle: "arcade-seance2",
-        max: 20,
-        image: "fusee",
-        decor: [["terre","left:8%;top:10%;width:18%"],["prof","left:36%;top:20%;width:24%"],["fusee","right:14%;bottom:14%;width:13%"]],
-        resume: "Un coup de vent a emporté les trois ailerons de la fusée dans le parc ! Aide le Professeur à les retrouver en contournant les rochers, et répare les programmes où il manque une flèche.",
-        mot: "BUG",
-        en: {titre: "The lost fins", resume: "A gust of wind blew the rocket's three fins into the park! Help the Professor find them by going around the rocks, and fix the programs where an arrow is missing.", mot: "BUG",
-          ecrans: {intro:"The story", step2:"The riddle", hub:"The rocket", defi1:"Challenge 1 · The rock", defi2:"Challenge 2 · The forgotten arrow", defi3:"Challenge 3 · The big park", final:"Back to the rocket", bilan:"The summary"},
-          etapes: ["The riddle: the rock and the forgotten arrow", "Challenge 1 · The rock", "Challenge 2 · The forgotten arrow", "Challenge 3 · The big park", "Back to the rocket"]},
-        ecrans: {intro:"L'histoire", step2:"La devinette", hub:"La fusée", defi1:"Défi 1 · Le rocher", defi2:"Défi 2 · La flèche oubliée", defi3:"Défi 3 · Le grand parc", final:"Retour à la fusée", bilan:"Le bilan"},
-        etapes: [
-          {nom:"La devinette : le rocher et la flèche oubliée", niveau:"facile", pts:["q1","q2"], img:"terre"},
-          {nom:"Défi 1 · Le rocher", niveau:"facile", pts:["d1"], img:"fusee"},
-          {nom:"Défi 2 · La flèche oubliée", niveau:"moyen", pts:["d2"], img:"fusee"},
-          {nom:"Défi 3 · Le grand parc", niveau:"moyen", pts:["d3"], img:"fusee"},
-          {nom:"Retour à la fusée", niveau:"difficile", pts:["trip"], img:"fusee"},
-        ],
-      },
-      {
-        n: 3,
-        titre: "Les piles du cockpit",
-        url: "seance-3/index.html",
-        cle: "arcade-seance3",
-        max: 20,
-        image: "fusee",
-        decor: [["lune","right:10%;top:10%;width:14%"],["prof","left:30%;top:20%;width:24%"],["fusee","right:16%;bottom:14%;width:13%"]],
-        resume: "La nuit tombe et le cockpit de la fusée est tout noir : les piles sont vides ! Ramasse les piles neuves en chemin avant de revenir à la fusée, étape par étape.",
-        mot: "ÉTAPE",
-        en: {titre: "The cockpit batteries", resume: "Night is falling and the rocket's cockpit is dark: the batteries are flat! Pick up the new batteries on the way before going back to the rocket, step by step.", mot: "STEP",
-          ecrans: {intro:"The story", step2:"The riddle", hub:"The rocket", defi1:"Challenge 1 · One battery", defi2:"Challenge 2 · Two batteries", defi3:"Challenge 3 · The forgotten arrow", final:"The big battery hunt", bilan:"The summary"},
-          etapes: ["The riddle: the right path", "Challenge 1 · One battery", "Challenge 2 · Two batteries and a rock", "Challenge 3 · The forgotten arrow", "The big battery hunt"]},
-        ecrans: {intro:"L'histoire", step2:"La devinette", hub:"La fusée", defi1:"Défi 1 · Une pile", defi2:"Défi 2 · Deux piles", defi3:"Défi 3 · La flèche oubliée", final:"La grande chasse aux piles", bilan:"Le bilan"},
-        etapes: [
-          {nom:"La devinette : le bon chemin", niveau:"facile", pts:["q1","q2"], img:"lune"},
-          {nom:"Défi 1 · Une pile", niveau:"facile", pts:["d1"], img:"fusee"},
-          {nom:"Défi 2 · Deux piles et un rocher", niveau:"moyen", pts:["d2"], img:"fusee"},
-          {nom:"Défi 3 · La flèche oubliée", niveau:"moyen", pts:["d3"], img:"fusee"},
-          {nom:"La grande chasse aux piles", niveau:"difficile", pts:["trip"], img:"fusee"},
-        ],
-      },
-      // { n: 4, titre: "…", url: "seance-4/index.html", cle: "arcade-seance4", max: 20, image: "fusee", resume: "…", mot: "…", ecrans: {}, etapes: [] },
-    ],
-  },
-  cm: {
-    nom: "CM1 · CM2",
-    lead: "CM1 · CM2 — Boucles, conditions, variables : programme comme un vrai informaticien avec le Professeur Pile Poil.",
-    foot: "Ce cahier d'activités accompagne les enfants de CM1 et de CM2 pour apprendre les notions clés de la programmation (boucles, conditions, variables, débogage). Chaque séance se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
-    cahier: "arcade-cahier-cm",
-    seances: [
-      {
-        n: 1,
-        titre: "La ceinture d'astéroïdes",
-        url: "cm/seance-1/index.html",
-        cle: "arcade-cm-seance1",
-        max: 30,
-        image: "fusee",
-        decor: [["mars","left:8%;bottom:12%;width:16%"],["asteroides","left:30%;top:10%;width:22%"],["jupiter","right:8%;top:10%;width:18%"],["prof","left:40%;top:24%;width:24%"],["fusee","right:20%;bottom:14%;width:10%"]],
-        resume: "En traversant la ceinture d'astéroïdes, la fusée du Professeur Pile Poil s'écrase : son programme ne regardait jamais devant lui et son radar est cassé ! Répare le radar en 4 défis (boucles, conditions, variables, débogage), puis programme la traversée jusqu'à Jupiter.",
-        mot: "VARIABLE",
-        ecrans: {intro:"L'histoire", step2:"La devinette", hub:"Le radar", defi1:"Défi 1 · Les antennes", defi2:"Défi 2 · Le capteur", defi3:"Défi 3 · La jauge de carburant", defi4:"Défi 4 · Trouve le bug", final:"La traversée de la ceinture", bilan:"Le bilan"},
-        etapes: [
-          {nom:"La devinette : pourquoi le BOUM ?", niveau:"facile", pts:["q1","q2"], img:"asteroides"},
-          {nom:"Défi 1 · Les boucles", niveau:"facile", pts:["d1a","d1b"], img:"fusee"},
-          {nom:"Défi 2 · Les conditions", niveau:"moyen", pts:["d2a","d2b"], img:"fusee"},
-          {nom:"Défi 3 · Les variables", niveau:"moyen", pts:["d3a","d3b"], img:"fusee"},
-          {nom:"Défi 4 · Trouve le bug", niveau:"difficile", pts:["d4"], img:"fusee"},
-          {nom:"La traversée de la ceinture", niveau:"difficile", pts:["trip"], img:"jupiter"},
-        ],
-      },
-      {
-        n: 2,
-        titre: "Les lunes de Jupiter",
-        url: "cm/seance-2/index.html",
-        cle: "arcade-cm-seance2",
-        max: 30,
-        image: "fusee",
-        decor: [["jupiter","right:6%;top:8%;width:34%"],["lune","left:10%;top:12%;width:10%"],["lune","left:22%;bottom:16%;width:8%"],["prof","left:30%;top:24%;width:24%"]],
-        resume: "Une tempête magnétique de Jupiter a effacé l'ordinateur de bord ! Reprogramme ses 4 modules avec des défis plus difficiles (boucle dans une boucle, conditions dans 3 couloirs, deux stations de carburant, bugs cachés), puis traverse le champ des lunes.",
-        mot: "BOUCLE",
-        ecrans: {intro:"L'histoire", step2:"La devinette", hub:"L'ordinateur de bord", defi1:"Défi 1 · La navigation", defi2:"Défi 2 · Le bouclier", defi3:"Défi 3 · L'énergie", defi4:"Défi 4 · L'antivirus", final:"La traversée des lunes", bilan:"Le bilan"},
-        etapes: [
-          {nom:"La devinette : révision", niveau:"facile", pts:["q1","q2"], img:"jupiter"},
-          {nom:"Défi 1 · Boucle dans une boucle", niveau:"moyen", pts:["d1a","d1b"], img:"fusee"},
-          {nom:"Défi 2 · Conditions dans 3 couloirs", niveau:"moyen", pts:["d2a","d2b"], img:"fusee"},
-          {nom:"Défi 3 · Variables et 2 stations", niveau:"moyen", pts:["d3a","d3b"], img:"fusee"},
-          {nom:"Défi 4 · L'antivirus", niveau:"difficile", pts:["d4"], img:"fusee"},
-          {nom:"La traversée des lunes", niveau:"difficile", pts:["trip"], img:"saturne"},
-        ],
-      },
-      {
-        n: 3,
-        titre: "Le grand examen des Savants",
-        url: "cm/seance-3/index.html",
-        cle: "arcade-cm-seance3",
-        max: 30,
-        image: "fusee",
-        decor: [["saturne","left:6%;top:12%;width:30%"],["savants","right:8%;top:10%;width:22%"],["prof","left:38%;top:24%;width:24%"]],
-        resume: "Pour atterrir sur leur planète, les Savants imposent un grand examen : 4 épreuves pour gagner 4 étoiles. Révise tout avec des défis encore plus difficiles, puis réussis l'atterrissage chez les Savants.",
-        mot: "DÉBOGUER",
-        ecrans: {intro:"L'histoire", step2:"Les questions des Savants", hub:"Le grand examen", defi1:"Épreuve 1 · Les boucles", defi2:"Épreuve 2 · Les conditions", defi3:"Épreuve 3 · Les variables", defi4:"Épreuve 4 · Le débogage", final:"L'atterrissage", bilan:"Le bilan"},
-        etapes: [
-          {nom:"Les questions des Savants", niveau:"moyen", pts:["q1","q2"], img:"savants"},
-          {nom:"Épreuve 1 · Les boucles", niveau:"moyen", pts:["d1a","d1b"], img:"fusee"},
-          {nom:"Épreuve 2 · Les conditions", niveau:"difficile", pts:["d2a","d2b"], img:"fusee"},
-          {nom:"Épreuve 3 · Les variables", niveau:"difficile", pts:["d3a","d3b"], img:"fusee"},
-          {nom:"Épreuve 4 · Le débogage", niveau:"difficile", pts:["d4"], img:"fusee"},
-          {nom:"L'atterrissage chez les Savants", niveau:"difficile", pts:["trip"], img:"savants"},
-        ],
-      },
-      // { n: 4, titre: "…", url: "cm/seance-4/index.html", cle: "arcade-cm-seance4", max: 30, image: "fusee", resume: "…", mot: "…", ecrans: {}, etapes: [] },
-    ],
-  },
-};
 /* L'enfant (prénom + classe) est demandé sur la page d'accueil et gardé sur la tablette.
    CP, CE1, CE2 ou classe non choisie : parcours CP · CE1 ; CM1 ou CM2 : parcours CM1 · CM2. */
 const ENFANT_KEY = 'arcade-enfant';
-const CLASSES = ['CP','CE1','CE2','CM1','CM2'];
+const CLASSES = ['Maternelle','CP','CE1','CE2','CM1','CM2'];
 const niveauDe = classe => (classe === 'CM1' || classe === 'CM2') ? 'cm' : 'cp';
 let enfant = null;
 try { enfant = JSON.parse(localStorage.getItem(ENFANT_KEY) || 'null'); } catch(e) {}
 let niveau = enfant ? niveauDe(enfant.classe) : 'cp';
 let SEANCES = NIVEAUX[niveau].seances;
-/* ---------- Langue : choisie sur la page d'accueil (le parcours CM1 · CM2 reste en français) ---------- */
+/* ---------- Langue : petit drapeau en haut à droite (les deux parcours existent en français et en anglais) ---------- */
 const LANGUE_KEY = 'arcade-langue';
 let langue = 'fr';
 try { if (localStorage.getItem(LANGUE_KEY) === 'en') langue = 'en'; } catch(e) {}
-const UIL = () => (niveau === 'cp' && langue === 'en') ? 'en' : 'fr';   // langue du cahier
+const UIL = () => langue;   // langue du cahier
 const I18N = {
   fr: {last:"TU ÉTAIS ICI LA DERNIÈRE FOIS", next:"TA PROCHAINE SÉANCE", seance:"Séance", SEANCE:"SÉANCE", resume:"Reprendre", start:"Commencer",
        rDone:"SÉANCE VALIDÉE ★", rOpen:"À TOI DE JOUER !", rLock:"PAS ENCORE TON TOUR", rSoon:"BIENTÔT", bOk:"RÉUSSI ✓", bLock:"PAS ENCORE", bTodo:"À FAIRE",
-       soon:"Bientôt", mot:"Le mot du jour :", lockNote:"Cette séance s'ouvre quand ton intervenant la débloque.", replay:"Rejouer", play:"Jouer",
+       soon:"Bientôt", mot:"Le mot du jour :", lockNote:"Cette séance s'ouvre quand tu as réussi la séance précédente.", replay:"Rejouer", play:"Jouer",
        soonText:"Cette séance arrive bientôt ! Le Professeur Pile Poil prépare la suite de l'aventure.", soonNote:"Continue les séances d'avant en attendant.",
        validated: n => `${n} / ${TOTAL} validée${n > 1 ? 's' : ''}`, title:"MON CAHIER DE CODE", track:"PARCOURS CODAGE", prev:"◀ Séance précédente", nextBtn:"Séance suivante ▶", pts:"pts",
        facile:"facile", moyen:"moyen", difficile:"difficile",
-       welcome:"BIENVENUE DANS L'ARCADE !", nameQ:"Comment tu t'appelles ?", namePh:"Ton prénom", classQ:"Tu es en quelle classe ?", unknown:"Je ne sais pas", go:"C'est parti ▶", langQ:"Langue"},
+       welcome:"BIENVENUE DANS L'ARCADE !", nameQ:"Comment tu t'appelles ?", namePh:"Ton prénom", classQ:"Tu es en quelle classe ?", unknown:"Je ne sais pas", materLabel:"Maternelle", permisTop:"PERMIS DE LA SOURIS", go:"C'est parti ▶", langQ:"Langue",
+       periode:"PÉRIODE", projet:"GRAND PROJET", projetMin:"grand projet", projText:"Le grand projet de fin de période, sur 2 séances. Il arrive bientôt !",
+       lgDone:"réussi", lgOpen:"à jouer", lgLock:"à venir", lgProj:"grand projet", bloc:"Bloc",
+       repQ:"Il reprend à quelle séance ?", repNote:"Les séances d'avant seront validées avec tous les points.",
+       mapTitle:"MA PROGRESSION", hello: p => `Bonjour ${p} !`, continueBtn:"Continuer", allDone:"Bravo, tu as fini toutes les séances qui existent pour l'instant !",
+       zoomIn:"Zoomer", zoomOut:"Dézoomer", zoomReset:"Revenir à la carte entière", today:"LA SÉANCE DU JOUR", backMap:"◀ Ma progression", loading:"CHARGEMENT"},
   en: {last:"YOU WERE HERE LAST TIME", next:"YOUR NEXT SESSION", seance:"Session", SEANCE:"SESSION", resume:"Resume", start:"Start",
        rDone:"SESSION COMPLETE ★", rOpen:"YOUR TURN TO PLAY!", rLock:"NOT YOUR TURN YET", rSoon:"COMING SOON", bOk:"DONE ✓", bLock:"NOT YET", bTodo:"TO DO",
-       soon:"Coming soon", mot:"Word of the day:", lockNote:"This session opens when your teacher unlocks it.", replay:"Play again", play:"Play",
+       soon:"Coming soon", mot:"Word of the day:", lockNote:"This session opens when you complete the previous one.", replay:"Play again", play:"Play",
        soonText:"This session is coming soon! Professor Pile Poil is preparing the next part of the adventure.", soonNote:"Keep playing the earlier sessions in the meantime.",
        validated: n => `${n} / ${TOTAL} complete`, title:"MY CODING NOTEBOOK", track:"CODING PATH", prev:"◀ Previous session", nextBtn:"Next session ▶", pts:"pts",
        facile:"easy", moyen:"medium", difficile:"hard",
-       welcome:"WELCOME TO THE ARCADE!", nameQ:"What's your name?", namePh:"Your first name", classQ:"What class are you in?", unknown:"I don't know", go:"Let's go ▶", langQ:"Language"},
+       welcome:"WELCOME TO THE ARCADE!", nameQ:"What's your name?", namePh:"Your first name", classQ:"What class are you in?", unknown:"I don't know", materLabel:"Preschool", permisTop:"MOUSE LICENCE", go:"Let's go ▶", langQ:"Language",
+       periode:"TERM", projet:"BIG PROJECT", projetMin:"big project", projText:"The big end-of-term project, over 2 sessions. Coming soon!",
+       lgDone:"done", lgOpen:"to play", lgLock:"to come", lgProj:"big project", bloc:"Block",
+       repQ:"Which session does the child restart from?", repNote:"Earlier sessions will be marked complete with full points.",
+       mapTitle:"MY PROGRESS", hello: p => `Hello ${p}!`, continueBtn:"Continue", allDone:"Well done, you've finished all the sessions available so far!",
+       zoomIn:"Zoom in", zoomOut:"Zoom out", zoomReset:"Show the whole map", today:"TODAY'S SESSION", backMap:"◀ My progress", loading:"LOADING"},
 };
 const tr = (k, l) => { const v = I18N[l || UIL()][k]; return v != null ? v : I18N.fr[k]; };
 const F = (s, k) => (UIL() === 'en' && s.en && s.en[k] != null) ? s.en[k] : s[k];   // champ d'une séance dans la langue du cahier
 
 
 /* ---------- Images et logo (repris de la séance 1) ---------- */
-const A = {"bg": "data:image/png;base64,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", "prof": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAABBCAYAAAC9zNZMAAADV0lEQVR42u2av2vbQBTHn4zpkkLkwWSQoIEOAZeCoUjeTP+LjEno0qVTxoaWgAtZPHXpZrzZQ9fS0i1TIhdq4iYk0IILMrh0sALer0P066T7Lcl1i74grDufdB+9e/fuh6SBoHpLhETLHtzXNMgoTQYoWaGhW2jmjTTR8rmBBZUcmXaYN/NGmqFbCADAXThg1uxUPgBAx3Vysx4RytAtFFcyTcsPIGVcQBmKp+vreXFwqlA0qcJVVHtelodmKe6nhVlL1mqGbiF0MUCGbqEKCcpdOOzHmgzvjuQ5Re7CAR6coVvIPT1Mh4veEqEj0wYhKJoe7zIvNWs2dFwHCyFh6PGhzHYXZt5Iq0o5CccyMBly4VhWojp/JijZchxhFpt5I82s2chdOHBz8wt2drbwpmh3I7+JPSktHwDC+5g1G/zhCwmDkRwfg5oMwWx34f008j9zOxqmkvnuaeRvwX384Qul/Jln4d6S3t29wQkydAudeQj7Dbp2Mt8bnFDv1VuyhzUpH9tsbBOtE1c8P16eFj5IPTY+UxHule7pIdZ8gS/R8nObj9HimFmzqZXdXk2p1jHbXfK9BKyVsljHjeZXsk1MC6i8Jsw0yAaOji4G7EHRL0MaiEUcngnGhYsBYIefnzuUyNTE0C0sTJDS1IfKCiYCR7JY3lBV2vIr6KUyIlWm6vBVWgX7GwD7hJu+PgcASA8jzz46cNyK0pc/bpm9NRkehJ6ap1dnd8e82QjPk/r23cvkV6kFbNL0/eG5cvTe220pW0tjQcWD5Jt3b4WBXj5/QfSvwpow3pTzZiM8RJpSNjRUoEAFHUDFUkpgxy12mgQnq0ItlkWFgT16uBmef/ryGdbKxzJbTGj1/b80ZQn2T4E9mW6UFhPW1tdL7DfvWLa2FquyYlhu68LMU+vExtvfDLoVf08M31PlSGa1rgxG3G4U2OxdjcViO4IAILWPWmi4wODWACodLgShZHxMNZYpxbGV+Fg5u1glWJFNqnFfyfl60LCw9M+rkdB/SYmuL6siF9GAk+/BVQBK5y/BSjBZMOkt74zXCb3kMnQL7TV/+6kP2H99qIfnT+/h/0HTLzNOf/uT+dseHIqs/rgOImVU4CqsCN0f17kVipQp5DMtkcheRPT/A9udo0OsRxeIAAAAAElFTkSuQmCC", "fusee": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAOCAYAAAAWo42rAAAAiUlEQVR42mNgQAPSAqb/pQVM/zPgA9ICpv9hAKdimKL67xCMrpiJgUjAgi7QwIFdIYaJLw21GV4aahM2Ufz8Vdwm4gsOmByTtIDp/7MKX3F64qzCVwZpAdP/pPv6rMJXBhlBM5ymMiK75ckhLhQFMnbfGJ5+OM2IEjxPP5xmlLH7hlURTl9iCwUA9qxDALxectQAAAAASUVORK5CYII=", "saturne": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYCAYAAACSuF9OAAABmklEQVR42u2Wv0/CQBTHv9fgQKpJNxIh1sVVEwkuDv4BzE78Af4FMtTJgQ71n3DhT2BnlmAMgyEyCEkZSExkAQcHHMyVa+/ae1eUie/0cnm9+/T9yHvATtlim3xcdmor1fl03mNbBeIgYfcydj57egYAVJtfucFYHpgkiAqKg5lCWX8JAwCli/PI7gfF1LRuHKGyU1uFL9ck3+WwG9mjwRh13yZHyqKASDDurVGaO94iukfnW9B1T9/fkx0mD8aNwO+peuu7VVFjKhARotRoAu9d8sNiUQPA8PUjsq/ufczawbrovW8JrCDCSCAAKm4LukKmquK2EE7ufsHbQSxqHMrSwZgoGZ00KPENnhGenQLpJeeQ1FkHR/uxs9FgTPlU7rLpvMd4Pnk4AUThNWlzncSUibXEU0Yraq7PNzLMaDCO7LMbX/rZtKJmedo+BplVU8LjSQhS22fB9YMiCUJsc1GNR5s0cI1GRxZUGgiHoY4OZjpcO94CJ6fHylpRyWSO5V4/Ot6C5GsKs/GClgZW9+3tLWj/vcLupNMPyqnQvbHT5qEAAAAASUVORK5CYII=", "terre": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAABF0lEQVR42mNgoBFgJKRAWsD0Pzbxpx9O49XLQsjA2B2nUMS3b/sIYUxy/Y/PAkZchqIbiNVwBgaGN5NcsRrORKqhDAwMDJ5e/HC2SN5urMHFRKqh2MBfg2oMw5lwGdpuTpnhTLgUVp7EFONQSGTgUEgkyiImYoMA2cA9HxwZWK0C8LqaiRjbcbkSm+EEgwKXoVsuPCA+KIgF2Ax9eegAeQb/eDCfJJdiGIycm9DB+mkTsIo/6SggXAhJC5j+F8nbjdcVsMj6fWwD1iBgvtAKz94spHjv97ENeMMVZyFEyNX4DER2LdbSTVrA9P9fg2oGcTsHogzEZijeYvOvQTVRwYPNULw1CCxr4rKA+UIrA8kFPTWqJpoBAJjvgTRLuapBAAAAAElFTkSuQmCC", "mars": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAxUlEQVR42mNgoDJgxCcpLWD6H5v40w+nGUkyEGbQk/ensGqSETQjaDCKYcQCXD4gyzBchjIiG/akSpqogH957A6cfeDGB4biF5Jw7zPh1FW6nqBh2AATTtd1BxKdVHolnsMjkomSNHfgxgfsLiQWEPIuSQYSYxiKgfg0YJPD5l0GBgYGFnJchcswjHR41uE7WRFBXDok0WVYCwdpAdP/vRLPGRw0BIg2CNl1WEsbmKHEAHTDCBZfuAwufiGJs/iiegFLdQAAcm67ZGTTdckAAAAASUVORK5CYII=", "jupiter": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAYAAACpSkzOAAABjElEQVR42mNgoBNgJFahtIDpf2ziTz+cZqTYImTDn2ywRpH7eOUcAwMDA4N2zXeiLGXEZwm64egAZhkDAwPDhTNvGKI3cOO0jJFcS7BZBvMhNssYsVlyd0Ew0ZH84MQhFP6hSw8YGo9h+oyJEkuwATs9BYZ6q68YiYcRJbgezCbZ4G+PLmCIPT4HEXMuOAr3GRNBk/j1qZKPCFv08SL1MiwpqYxQqoMldRiAJXkmSlxJyBJkwAJj/PwgQZIlkGTNgyF+69UbMuOIBHDo0gOcciykGoaeQYkFcIv+KkkwcMkZYFdV0MDAwMDA8PDCLQbZRWVYlTw+d4HBTkMNU+LYUcwMe+tQNqplSBYgA1E0y2AZFB0gZ1gWfDn9NZoFcPG4LrhluCzBG0e/D81DkRRIEWH4MAczFQmkiDD8PjQPZ1JGAG7spbe0gOn/qy2cRLmQkCXodRPWamJvhihZSRgGsFUTOCu+equvZCVjbJbgzLBPP5xmbDzGTTVLSGqc7J1gjTMJU9Q4oXZzi24AALwFvmKx0IOeAAAAAElFTkSuQmCC", "asteroides": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAYAAABB7B6eAAABEUlEQVR42r1UKxKDMBBdOnEYPIIDoBksN+AIHKAGH43PFXoEHHJNRcHU1LczRReDTgUTJpAPoTN0ZxBhsm/fvpddgIPD25sQBgmXz/3QWTHIXvBrc57P2CBQBtxW5KQDkb81eJQWi/t55itdGTtwYfi6XXZJejKBi6jKWMsQG3QqQNbgUVooLPPMhxpHBbS9P90KyGGTgLIH5Jm/+FfjCP3QeabXZXxFgq3Msh86r0YVKAwS/v60MznZO2LTdC2BbQZMnRNxkTLgVRlrwWscAQDAZQawwUUukdlQBlynsQBfP4DJ/KkrnaSKBzaNbTIIck4mb+0Wk1+mPOdd9MsM7NqmYZDwqowV87c69o5c1X+JL7H9yHyojXQxAAAAAElFTkSuQmCC", "lune": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAA4UlEQVR42mNgoBJgxCUhLWD6H5v40w+nGYk2SFrA9P/pa7tRxA4dusDAwMDAUJxRitUwJmIMYWBgYLCzM2BgYGBg6J3RjdW1TMQYgg6wGcaEzRBJSX6ChvlH+aMYxoTNJc+ff2TYtesEw65dJ4g2jIla0c+CS8LNzQJrrEHYR4g3CN2QS5eu4FXDhM1GfIZcu3YFv0GYzr8A5+vp6cDFpaRk8GcRaQHT/70zuvF4DzNcNi7bCE/lTMh5qDijlCxDsOY1aQHT//5R/ngDFt0QrOno6YfTjBuXbSTJEKoWI1QDANBadNAci6TAAAAAAElFTkSuQmCC", "savants": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYCAYAAACSuF9OAAABt0lEQVR42u2WP0wCMRTGvxIGg4ujxME/iXG5BBdxhEEd3BjcTTSSGBlvcSEOToy4YBjc2UxcxEQYgQWSWxgkYSC6yQLrOWBrKW2vvZtM+KZe79r+7r3vtQWW0otEGbyxduDL+kfjTuh541FAXm7bc/3XJ61ZI1vww4KRMDAiCAB03QkA4LHnAQDOb9Zx551ZQ8VsYe6/37XfXKUc1i46NWVaIwNRmP3SqvS9qj+TyFtBkTB+SblAr6Qe034esnZj8AYAaE4rRoaPB1XPZqM8a7z+vdfBqMTm+TW8Co7IQNhgAMd7h8iVzRfmo8NHCAB2Py5Q77fY8zBbWACL8zAiCABUk2nkJFUVRtVkGpefs7nq/dZc1ChULAjGRmJ0VFD8GjQjNDvGVdZ1J2yv0cE8PXxJ02VV9qNxh9B80nACYOHlQWRQIgwPJYpPGe8lmjIjU1Ntr0wW9hxZZABg69SbM7P4sypTE+Oy58RD6sQvLkIYlb0OrujUjCBUvjHdGInN0aGD0hm4Oa0YH7LE9nDNJPLI7hwZV5INjPV9aDTukCbgY2D2vS1M6Bsj9VUmkY/kl39xhV0qSD+HnecMIJ80cgAAAABJRU5ErkJggg=="};
-const LOGO_SVG = "<svg class=\"logo-svg\" role=\"img\" aria-label=\"L'Arcade\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 377.56 142\">\n<defs>\n<style>\n.cls-1 {\nfill: #222120;\n}\n.cls-2 {\nfill: #fdc324;\n}\n.cls-3, .cls-4t{fill:#1d1d1b}\n.cls-4 {\nfill: #1d1d1b;\n}\n.cls-5 {\nfill: #e94e1b;\n}\n.cls-6 {\nletter-spacing: 0em;\n}\n.cls-7 {\nfill: #1aa7c6;\n}\n.cls-8 {\nletter-spacing: -.02em;\n}\n.cls-9 {\nletter-spacing: -.03em;\n}\n.cls-4t{fill:#1d1d1b}\n.cls-4 {\nfont-family: Bungee-Regular, Bungee;\nfont-size: 36.57px;\n}\n.cls-10 {\nletter-spacing: 0em;\n}\n.cls-11 {\nfill: #e94b2f;\n}\n.cls-12 {\nfill: #1b1b1e;\n}\n</style>\n</defs>\n<g id=\"Calque_1-2\" data-name=\"Calque 1\"><path fill=\"#fff1c9\" d=\"M326.46,12.69c13.46,2.79,41.08,9.2,49,19.51.96,1.25,2.09,2.83,2.09,4.64v99.34c.01,3.25-2.59,5.82-5.84,5.82H5.86C2.6,142,0,139.42,0,136.18V36.84c.01-1.81,1.14-3.38,2.1-4.64,7.86-10.28,35.56-16.73,48.99-19.51,13.58-2.81,27-4.69,40.96-6.4-1.68-1.24-2.19-3.31-1.01-4.93,1.11-1.52,3.37-1.82,4.86-.63s1.69,3.37.24,5.1l32.28-2.77c.35-1.88,1.64-2.99,3.27-3.05s2.96.93,3.53,2.68l31.84-1.24c.8-.95,1.7-1.41,2.71-1.44,1.12-.03,2.03.38,2.92,1.35h32.19c.89-.97,1.8-1.37,2.91-1.34,1.02.03,1.91.49,2.71,1.44l31.85,1.26c.54-1.77,1.85-2.76,3.51-2.7s2.9,1.17,3.28,3.06l32.3,2.77c-1.43-1.78-1.32-3.87.23-5.1s3.75-.88,4.85.63c1.18,1.63.67,3.69-1.01,4.92,13.96,1.73,27.38,3.59,40.95,6.4Z\"/>\n<path class=\"cls-4t\" d=\"M115.82 81.41H97.21Q95.89 81.41 95.89 80.09V56.4Q95.89 55.08 97.21 55.08H102.88Q104.19 55.08 104.19 56.4V74.5H109.2V68.57Q109.2 67.26 110.52 67.26H115.82Q117.14 67.26 117.14 68.57V80.09Q117.14 81.41 115.82 81.41Z M124.31 68.79H121.49Q120.18 68.79 120.18 67.48V66.01Q120.18 64.7 121.49 64.7H124.02Q125 64.7 125 63.67V63.12H121.02Q119.7 63.12 119.7 61.81V56.4Q119.7 55.08 121.02 55.08H128.41Q129.72 55.08 129.72 56.4V63.27Q129.72 66.05 128.26 67.42Q126.8 68.79 124.31 68.79Z M141.16 80.09Q141.16 81.41 139.85 81.41H134.47Q133.15 81.41 133.15 80.09V70.44Q133.15 69.34 133.5 67.92Q133.85 66.49 134.58 64.59L137.76 56.29Q138.16 55.08 139.63 55.08H149.47Q150.89 55.08 151.29 56.29L154.48 64.59Q155.21 66.49 155.55 67.92Q155.9 69.34 155.9 70.44V80.09Q155.9 81.41 154.58 81.41H149.06Q147.64 81.41 147.64 80.09V74.97H141.16ZM143.25 62.76 141.53 68.32H147.27L145.55 62.76Q145.3 62.14 144.86 62.14H143.94Q143.5 62.14 143.25 62.76Z M167.35 81.41H161.72Q160.4 81.41 160.4 80.09V56.4Q160.4 55.08 161.72 55.08H173.9Q176.64 55.08 178.21 55.85Q179.79 56.62 180.44 57.99Q181.1 59.36 181.1 61.19V62.87Q181.1 64.4 180.66 65.47Q180.22 66.53 179.05 67.04Q181.07 67.26 182.27 68.65Q183.48 70.04 183.48 72.34V80.09Q183.48 81.41 182.16 81.41H176.49Q175.18 81.41 175.18 80.09V74.5Q175.18 73.66 174.87 73.29Q174.56 72.93 173.79 72.93H168.67V80.09Q168.67 81.41 167.35 81.41ZM168.67 61.66V66.34H171.41Q172.36 66.34 172.69 65.85Q173.02 65.36 173.02 64.62V63.38Q173.02 62.65 172.69 62.16Q172.36 61.66 171.41 61.66Z M204.91 81.41H195.99Q191.38 81.41 189.19 79.58Q186.99 77.75 186.99 73.95V62.58Q186.99 58.74 189.19 56.91Q191.38 55.08 195.99 55.08H204.91Q206.23 55.08 206.23 56.4V60.82Q206.23 62.14 204.91 62.14H197.56Q195.33 62.14 195.33 63.97V72.67Q195.33 74.43 197.56 74.43H204.91Q206.23 74.43 206.23 75.74V80.09Q206.23 81.41 204.91 81.41Z M217.82 80.09Q217.82 81.41 216.5 81.41H211.13Q209.81 81.41 209.81 80.09V70.44Q209.81 69.34 210.16 67.92Q210.51 66.49 211.24 64.59L214.42 56.29Q214.82 55.08 216.28 55.08H226.12Q227.55 55.08 227.95 56.29L231.13 64.59Q231.86 66.49 232.21 67.92Q232.56 69.34 232.56 70.44V80.09Q232.56 81.41 231.24 81.41H225.72Q224.29 81.41 224.29 80.09V74.97H217.82ZM219.9 62.76 218.19 68.32H223.93L222.21 62.76Q221.95 62.14 221.51 62.14H220.6Q220.16 62.14 219.9 62.76Z M250.7 81.41H238.37Q237.06 81.41 237.06 80.09V56.4Q237.06 55.08 238.37 55.08H250.7Q255.3 55.08 257.5 56.91Q259.69 58.74 259.69 62.54V73.95Q259.69 77.75 257.5 79.58Q255.3 81.41 250.7 81.41ZM245.36 62.06V74.5H249.71Q251.43 74.5 251.43 72.71V63.82Q251.43 62.06 249.71 62.06Z M282.62 81.41H265.65Q264.34 81.41 264.34 80.09V56.4Q264.34 55.08 265.65 55.08H282.62Q283.94 55.08 283.94 56.4V60.67Q283.94 61.99 282.62 61.99H272.53V64.81H279.66Q280.98 64.81 280.98 66.12V70.04Q280.98 71.35 279.66 71.35H272.53V74.5H282.62Q283.94 74.5 283.94 75.81V80.09Q283.94 81.41 282.62 81.41Z\"/>\n<rect class=\"cls-11\" x=\"55.13\" y=\"30.83\" width=\"23.8\" height=\"5.95\"/>\n<rect class=\"cls-2\" x=\"304.57\" y=\"30.83\" width=\"17.85\" height=\"5.95\"/>\n<rect class=\"cls-11\" x=\"49.18\" y=\"36.78\" width=\"35.71\" height=\"5.95\"/>\n<rect class=\"cls-2\" x=\"298.62\" y=\"36.78\" width=\"29.75\" height=\"5.95\"/>\n<rect class=\"cls-11\" x=\"49.18\" y=\"42.73\" width=\"35.71\" height=\"5.95\"/>\n<rect class=\"cls-7\" x=\"298.62\" y=\"42.73\" width=\"29.75\" height=\"5.95\"/>\n<rect class=\"cls-11\" x=\"55.13\" y=\"48.68\" width=\"23.8\" height=\"5.95\"/>\n<rect class=\"cls-2\" x=\"298.62\" y=\"48.68\" width=\"29.75\" height=\"5.95\"/>\n<rect class=\"cls-12\" x=\"61.08\" y=\"54.63\" width=\"11.9\" height=\"5.95\"/>\n<rect class=\"cls-2\" x=\"304.57\" y=\"54.63\" width=\"17.85\" height=\"5.95\"/>\n<rect class=\"cls-12\" x=\"61.08\" y=\"60.58\" width=\"11.9\" height=\"5.95\"/>\n<rect class=\"cls-12\" x=\"61.08\" y=\"66.53\" width=\"11.9\" height=\"5.95\"/>\n<rect class=\"cls-7\" x=\"304.57\" y=\"66.53\" width=\"17.85\" height=\"5.95\"/>\n<rect class=\"cls-12\" x=\"61.08\" y=\"72.48\" width=\"11.9\" height=\"5.95\"/>\n<rect class=\"cls-7\" x=\"298.62\" y=\"72.48\" width=\"29.75\" height=\"5.95\"/>\n<rect class=\"cls-12\" x=\"61.08\" y=\"78.44\" width=\"11.9\" height=\"5.95\"/>\n<rect class=\"cls-7\" x=\"298.62\" y=\"78.44\" width=\"29.75\" height=\"5.95\"/>\n<rect class=\"cls-12\" x=\"55.13\" y=\"84.39\" width=\"23.8\" height=\"5.95\"/>\n<rect class=\"cls-7\" x=\"298.62\" y=\"84.39\" width=\"29.75\" height=\"5.95\"/>\n<rect class=\"cls-12\" x=\"49.18\" y=\"90.34\" width=\"35.71\" height=\"5.95\"/>\n<rect class=\"cls-7\" x=\"304.57\" y=\"90.34\" width=\"17.85\" height=\"5.95\"/>\n<rect class=\"cls-5\" x=\"298.62\" y=\"78.44\" width=\"29.75\" height=\"5.95\" transform=\"translate(394.91 -232.09) rotate(90)\"/>\n<g id=\"HvhUdA.tif\">\n<path class=\"cls-1\" d=\"M326.46,12.69c13.46,2.79,41.08,9.2,49,19.51.96,1.25,2.09,2.83,2.09,4.64v99.34c.01,3.25-2.59,5.82-5.84,5.82H5.86C2.6,142,0,139.42,0,136.18V36.84c.01-1.81,1.14-3.38,2.1-4.64,7.86-10.28,35.56-16.73,48.99-19.51,13.58-2.81,27-4.69,40.96-6.4-1.68-1.24-2.19-3.31-1.01-4.93,1.11-1.52,3.37-1.82,4.86-.63s1.69,3.37.24,5.1l32.28-2.77c.35-1.88,1.64-2.99,3.27-3.05s2.96.93,3.53,2.68l31.84-1.24c.8-.95,1.7-1.41,2.71-1.44,1.12-.03,2.03.38,2.92,1.35h32.19c.89-.97,1.8-1.37,2.91-1.34,1.02.03,1.91.49,2.71,1.44l31.85,1.26c.54-1.77,1.85-2.76,3.51-2.7s2.9,1.17,3.28,3.06l32.3,2.77c-1.43-1.78-1.32-3.87.23-5.1s3.75-.88,4.85.63c1.18,1.63.67,3.69-1.01,4.92,13.96,1.73,27.38,3.59,40.95,6.4ZM171.41,3.32c0-.83-.68-1.51-1.51-1.51s-1.51.67-1.51,1.51.68,1.51,1.51,1.51,1.51-.67,1.51-1.51ZM247.23,3.32c0-.83-.68-1.51-1.51-1.51s-1.51.67-1.51,1.51.68,1.51,1.51,1.51,1.51-.67,1.51-1.51ZM371.75,134.71c2.2-.24,3.98-1.6,3.98-3.73l-.03-94.13c0-2.2-1.77-4.08-3.04-5.46-4.08-4.42-13.12-8.07-19.15-10.13-18.27-6.24-41.07-9.91-60.42-12.35-14.8-1.86-29.38-3.07-44.31-4.1-.82,1.25-1.87,1.88-3.2,1.82s-2.37-.72-3.01-2.12l-31.5-1.23c-.15,2.13-1.69,3.42-3.55,3.35-1.76-.07-3.15-1.34-3.28-3.44h-30.91c-.19,2.21-1.69,3.49-3.55,3.43-1.75-.05-3.09-1.32-3.29-3.34l-31.49,1.23c-.67,1.43-1.74,2.08-3.01,2.13-1.37.05-2.37-.54-3.22-1.82-14.11.98-27.87,2.09-41.86,3.8-20.04,2.44-43.97,6.2-62.86,12.65-6.11,2.09-15.2,5.77-19.3,10.29-1.22,1.35-2.89,3.18-2.89,5.31l-.04,93.85c0,2.25,1.79,4,4.07,4h365.86Z\"/>\n<path class=\"cls-3\" d=\"M229.32,115.88c.29,1.42,1.8,3.53-.14,4.58-1.41.76-3.7.32-5.6.27l-.13-7.54c1.63-.24,3.39-.31,4.89.04,1.36.31.75,1.61.97,2.65Z\"/>\n<path class=\"cls-3\" d=\"M121.75,115.94c.96-.19,1.44.25,1.49.8.06.64-.33,1.28-1.51,1.07-1.3-.33-1.22,1.35.02.97l1.92.06c.49.02.62,1.69.12,1.79-1.82.37-3.64.26-5.51,0l.08-6.61,1-3.13,4.23-.47.04,1.71-3.93.53c1.23.7,2.67.24,4.06.45.35.05.46,1.31.23,1.58-.34.38-1.25.53-2.23.34-1.25-.36-1.28,1.25-.01.9Z\"/>\n<path class=\"cls-3\" d=\"M208.39,119.04c.05-1.1-1.84-1.07-1.88-.24-.03.76.03,1.57-.36,1.9s-2.05.22-2.05-.31v-7.25c1.82-.14,3.77-.36,5.32.3,1.09.47.41,2.17.65,2.85.52,1.47,1.43,3.15.39,4.47-.28.21-1.45.15-1.72-.03s-.4-.78-.36-1.7Z\"/>\n<path class=\"cls-3\" d=\"M247.09,120.57c-.45-1.4-.63-2.82-2.14-3.28.06,1.27.25,2.45-.25,3.36-.22.39-1.92.27-1.97-.18v-7.47c2.09-.21,2.84,1.18,3.91,2.52.21-.97.22-1.89.6-2.33.32-.37,1.92-.29,1.92.22l.03,7.01c0,.54-1.93.66-2.1.15Z\"/>\n<path class=\"cls-3\" d=\"M280.43,120.59c-.24-1.43-.62-2.83-2.05-3.29.04,1.28.25,2.44-.27,3.36-.22.39-1.97.27-1.97-.18v-7.47c2.08-.21,2.84,1.18,3.91,2.52.21-.98.21-1.87.6-2.33.32-.38,1.92-.28,1.93.22v7c0,.53-1.7.65-2.15.17Z\"/>\n<path class=\"cls-3\" d=\"M72.74,119.94c-1.46,1.67-4.36.78-6.01.7v-7.45c1.66-.12,4.48-.67,5.91.54,1.18,1.03,1.16,5.01.11,6.21ZM69.1,115.08v3.7h1.81v-3.7h-1.81Z\"/>\n<path class=\"cls-3\" d=\"M141.92,120.66c-.2.29-1.81.31-1.97.04-.48-.82-.05-2.25-.31-2.55-.2-.23-.88-.21-1.19-.14-.99.21,0,2.36-1.07,2.8-.39.16-1.82.07-1.82-.33v-7.33c.82-.18,1.29-.16,1.78-.1.98.12.35,2.17.73,2.57.22.23.84.26,1.25.16.74-.19.04-2.27.77-2.61.45-.21,1.19-.26,1.98.03.04,2.44.37,4.99-.17,7.46Z\"/>\n<path class=\"cls-3\" d=\"M308.92,120.54c-.27-1.09-.37-1.6-.93-1.67-.93-.12-1.35.29-1.36,1.44,0,.69-1.93.79-2.05.27-.6-2.44-.06-5.28,1.45-7.31.71-.45,2.67-.43,3.42-.01,1.5,2.04,1.99,4.87,1.51,7.37-.36.36-1.93.38-2.04-.08Z\"/>\n<path class=\"cls-3\" d=\"M80.88,120.54c-.24-1.09-.38-1.6-.93-1.67-.93-.12-1.35.29-1.36,1.44,0,.69-1.92.79-2.05.27-.6-2.44-.06-5.29,1.45-7.31.71-.45,2.68-.43,3.42-.01,1.51,2.04,1.99,4.87,1.52,7.36-.36.36-1.94.38-2.04-.08Z\"/>\n<path class=\"cls-3\" d=\"M63.16,119.9c-.86,1.56-4.82,1.49-5.64.07-.92-1.58-.95-4.6.02-6.15.86-1.37,4.59-1.38,5.55,0s1.01,4.36.07,6.08ZM59.42,115v3.89s1.81,0,1.81,0v-3.89s-1.81,0-1.81,0Z\"/>\n<path class=\"cls-3\" d=\"M200.28,119.9c-.86,1.56-4.82,1.49-5.64.07-.92-1.58-.95-4.6.02-6.15.86-1.37,4.59-1.38,5.55,0s1.01,4.36.07,6.08ZM196.54,115v3.89s1.81,0,1.81,0v-3.89s-1.81,0-1.81,0Z\"/>\n<path class=\"cls-3\" d=\"M219.75,119.88c-.68,1.5-4.71,1.56-5.64.22-1.03-1.48-1-4.52-.12-6.14.84-1.53,4.78-1.51,5.72-.04.89,1.38.85,4.16.04,5.97ZM217.79,115h-1.85v3.88h1.85v-3.88Z\"/>\n<path class=\"cls-3\" d=\"M270.77,120.53l-.38-1.4c-.11-.39-1.35-.45-1.59.16-.21.54-.21,1.09-.4,1.32-.2.24-.94.32-1.78.21-.82-2.41-.12-5.1,1.15-7.56,1.25-.4,2.49-.4,3.75,0,1.26,2.37,1.89,4.84,1.29,7.46-.54.18-1.88.4-2.04-.19Z\"/>\n<path class=\"cls-3\" d=\"M237.33,120.53l-.37-1.39c-.11-.42-1.36-.43-1.59.16-.21.54-.22,1.1-.41,1.32s-.94.32-1.78.21c-.82-2.41-.12-5.1,1.15-7.56,1.25-.4,2.49-.4,3.75,0,1.26,2.37,1.89,4.84,1.29,7.46-.55.17-1.42.31-2.05-.2Z\"/>\n<path class=\"cls-3\" d=\"M289.47,118.43c.26-.79.32-1.52.83-1.69.56-.19,1.7-.09,1.81.45.25,1.17.16,2.12.01,3.44-1.56.16-4.41.84-5.76-.64-1.11-1.22-.85-4.55-.2-5.94.68-1.46,4.95-1.14,5.22-.77.22.3.21.99.1,1.36-.3.98-2.45.1-3.08.76-.34.35-.29,1.26-.22,1.93l.11,1.08c.03.3.93.78,1.18.02Z\"/>\n<path class=\"cls-3\" d=\"M188.02,120.83l-2.31-.11c-.51-.02-.54-1.76.05-1.81l3.11-.25c-.76-1.12-1.96-.71-2.7-1.18-1.2-.77-1.13-3.38.03-4.02,1.31-.71,3.03-.53,4.4-.29.6.11.62,1.12.42,1.46-.51.86-4.48.02-1.99,1.36,2.02-.21,2.52,1.3,2.46,2.55-.09,1.77-1.28,2.39-3.48,2.28Z\"/>\n<path class=\"cls-3\" d=\"M98.67,117.81c-1.12-.23-1.14,1.26.03,1.02.79-.16,1.74-.05,2.27.08.41.1.43,1.47.05,1.7-1.64.42-3.63.23-5.53.12l-.07-7.5c1.74-.25,3.76-.48,5.56.09.42.13.43,1.53,0,1.62-.59.13-1.46.27-2.29.08-1.14-.25-1.12,1.16-.02.92.73-.16,1.38.02,1.56.27s.18,1.1,0,1.35-.84.4-1.56.25Z\"/>\n<path class=\"cls-3\" d=\"M148.8,117.81c-1.13-.23-1.14,1.26.03,1.02.75-.16,1.77-.05,2.26.08.42.11.43,1.47.05,1.7-1.63.41-3.62.22-5.53.12l-.07-7.5c1.74-.25,3.76-.48,5.56.09.42.13.41,1.53,0,1.62-.51.11-1.49.26-2.28.08-1.15-.26-1.13,1.16-.02.92.73-.16,1.38.02,1.56.27s.19,1.09,0,1.35-.84.4-1.56.25Z\"/>\n<path class=\"cls-3\" d=\"M89.8,118.56c.31-.86.27-1.41.48-1.68s1.5-.4,1.78-.01c.69.93.47,2.52.18,3.83-1.56.05-4.21.74-5.58-.6-1.13-1.11-1.07-4.88-.14-6.16,1.04-1.43,3.74-.98,5.02-.68.29.41.31,1.03.17,1.27-.57.98-2.56.26-3.04.83-.22.26-.36.99-.3,1.52l.18,1.68c.03.31,1.08.47,1.24,0Z\"/>\n<path class=\"cls-3\" d=\"M165,120.83l-1.99-.05c-.45-.01-.89-1.42-.04-1.89.66-.36,2.37.48,3.14-.5-1.13-.67-2.61-.54-3.08-1.12-.69-.85-.66-2.48-.12-3.36.64-1.06,3.95-1.13,4.91-.79.43.15.57,1.2.32,1.57-.56.84-2.4.07-2.92.51-1.02.86,2.56.39,3.13,1.72.39.91.38,2.08,0,2.91-.46.97-1.88,1.04-3.35,1.01Z\"/>\n<path class=\"cls-3\" d=\"M324.73,120.83l-1.98-.05c-.46-.01-.88-1.43-.04-1.89.66-.36,2.38.47,3.14-.5-1.13-.67-2.61-.55-3.07-1.11-.73-.89-.66-2.48-.12-3.37.63-1.06,3.95-1.13,4.91-.79.43.15.57,1.2.32,1.57-.56.84-2.4.07-2.92.51-1.02.86,2.56.39,3.13,1.72.39.91.38,2.08,0,2.91-.46.97-1.88,1.04-3.35,1.01Z\"/>\n<path class=\"cls-3\" d=\"M299.29,118.53c.06-.8.17-1.62.53-1.84.32-.2,1.3-.16,1.68.08.45,1.2.3,2.54.13,3.96h-6.13s.01-7.56.01-7.56c.85-.21,1.49-.2,2.3,0l.1,5.54c.42.25,1.21.17,1.38-.17Z\"/>\n<path class=\"cls-3\" d=\"M51.01,115.39c-.31.26-.38,2.46-.07,3,.49.86,3.06-.26,3.14,1.19.12,2.13-4.77,1.44-5.32.2-.68-1.54-.69-4.24.02-5.77.55-1.17,5.31-1.82,5.31.17,0,1.71-2.18.46-3.07,1.21Z\"/>\n<path class=\"cls-3\" d=\"M129.65,115.39c-.31.26-.38,2.46-.07,3,.49.86,3.06-.26,3.14,1.19.12,2.13-4.77,1.44-5.32.2-.68-1.54-.69-4.24.02-5.77.55-1.17,5.31-1.82,5.31.17,0,1.71-2.18.46-3.07,1.21Z\"/>\n<path class=\"cls-3\" d=\"M318.9,120.52c-1.2.67-3.37.31-4.64.14-.4-.05-.45-1.25-.17-1.46l1.07-.78c.52-.78.52-2.28,0-3.04l-1.1-.79c-.26-.19-.15-1.41.17-1.45,3.18-.39,5.42-.35,5.13,1.04-.11.53-.46.68-1.1,1.16s-.8,2.62.08,3.15c.59.35,1.72,1.37.56,2.02Z\"/>\n<path class=\"cls-3\" d=\"M158.11,118.79c.7-.06,1.5-.08,1.74.32.18.29.2,1.08-.06,1.44-.34.48-4.46.61-5.05-.64-.69-1.47-.93-4.56.11-6.01.91-1.26,3.82-1.12,4.93-.52.44.23.17,1.69-.24,1.7l-1.63.02c-1.27.01-1.17.91-1.22,1.57-.07.87-.35,2.29,1.41,2.13Z\"/>\n<rect class=\"cls-3\" x=\"108.19\" y=\"115.47\" width=\"2.95\" height=\"2.96\"/>\n<rect class=\"cls-3\" x=\"175.52\" y=\"115.47\" width=\"2.95\" height=\"2.96\"/>\n<circle class=\"cls-3\" cx=\"257.84\" cy=\"116.94\" r=\"1.64\"/>\n<rect class=\"cls-3\" x=\"69.1\" y=\"115.08\" width=\"1.81\" height=\"3.7\"/>\n<rect class=\"cls-3\" x=\"58.38\" y=\"116.03\" width=\"3.89\" height=\"1.82\" transform=\"translate(-56.71 177.09) rotate(-89.91)\"/>\n<rect class=\"cls-3\" x=\"195.51\" y=\"116.03\" width=\"3.89\" height=\"1.82\" transform=\"translate(80.2 314.21) rotate(-89.91)\"/>\n<rect class=\"cls-3\" x=\"215.94\" y=\"115\" width=\"1.85\" height=\"3.88\"/>\n</g>\n</g>\n</svg>";
+const A = {"bg": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAACHCAIAAACnEEO8AAAO6UlEQVR42u3df2xVVx0A8HO7RwKtocVBBrazjaghJRaSus1U04JMJcSkkMX9MwkgQoxE1wS3CTWBJhaSgglqWJah8rD/SUxp4hQVpW0cKWSdb2hJg4O82rdQpNiWBNBs8/nHedx3e9+9554f3/Pj3nu+f7DH7f15zud87/ee+8qchrqtSHJMzQ48uWwb0hq7bw38fJXmc7ChIKoUHEO7ZoQQt+ap7AmrxII2K3bfGuAfjTu7rJIYhaOg5LBhw8QMrezma+/yNmyGNusZ1EYaa+ip2QFJ+5Sx5+QM+Hxzgp+CdIKWkUfxPm2GJjVR0zWboWMwst1BbDWjZM1Q7b41cHhx6UPk+hmNNz7YVGHfm2jvAiTvBQL1e7Eqyiufyjej2t7SBwk3PvD0b6dK0ll7MMxyyB7QU9kT9i2GjeS8KbSabSgFneynY9lRRO+lZ5ZNY2RsE8gWKbiHhqbSVg6qt71gQQObK/x+hfqzavjKHfK5Wev2y0mhPrSQFeeuTLnhz+60oOP+BYlAvrGzK6g8DYk8sRm6UjAI39tjc3wbPtFaJ7KtDOLJ8O37XaTkgAYUHCgPRBX4WOI+q6T6NhQ0ZaHmQ8wquJKIdrVQ1lkvxOc7vrjhQct+aBBB7O34mNpVcLHm4Ob41ebYlBxex5SIfXkLUHDYxAJ4AD628rWG90qNTdveHBoNWuN3sjiSMVQOZiVbmOwGGCeNvcq4szYUOW2bMwlmYoZmTcZu33AIjoQLIhU2It1zQGdqQ5PTtkGgmRxzIw4TbCBcKOjcz8qRbWugbP2g6R1zIE4wXzXEKdvcHNll0IpfabI6FkQsXfDSztKHe4Oad8LomxW34bJVZ2hKx6zJuBJxSnIwrG/W6SNC7+iSrQ60SxnKsQ8xv2CRvDjxupTGWrNXNM2zX4vPN9TjuNtNaliHgob65zppUjLfU4iKNCzJqwLxSztF6hZW3JE9qCxhS8zQ9ClZv2M6uNzfLhIP2kcIkdQOJxskYfM91PlBL61eE7bq+HtH19YfiNzj/IM/UaZk+scLYMREviJqWw++z7fh2JFFsqzDEWfCTe5ib+fWVm8SPLF7DybKoJs/9n2oC3Ypq3YceXsNEUxvl1sqbNC7D21kCN8yZIuzBis5llavEafMmY8JD0BBiCMFk+FCNbpIsuCDHtzyBNx0T5b0sulZe9MtMGhC+UGZlVlTslBdwSg4zK5GtZEx/uq31n77NUrrBOW0vqmfLL2yuRM2U7YOc89fcuB2BEnJ/I5ZEAcKNpkvbDoP882cvCFk0yRsvq7hAS1CWZLjQMSVghPJl494oO+AXpMpWwZrNtAEytJTMhfi1Apm8i0Pt3jCZmVNC5qbMqxjcxCHVa6xG0I8uOXIBmEdDVoP5SjHfIi/duPo2dUHQAQUzn0+4Ed/f3vtDx7G984QiVtQtgLWJNDilEmOA79BweJYPRoCZRc0/hBr1pW45ckGZx0MmjAZB0A5KiWb4Hj8WtXa5v/52uRG9rnIDfOjI+7nTa/dSUARzyBbFWvCBJ8fNB9l/urCMMeETqXR7AOdGNNSZUfWIUysy6CVUiaWFiY4ftzzUunmzElKzZWgR67mey7VFLJn2783BH6Sd8VeqsmQzV2KQLEugQ4rl6VS5nb8OMUrTMC4OXOykD9FufKDf+a8f516O7ep681PLN8X06xMHjO0slWxrq3e5NTXPUXYGIwyhGNd2civuXYdQgjNv0MJGiG0qevNZM+Iw8qmYR0m06mveyowMaukzNrZlF9kBcnoAem5dl2YZgJokSQ9cnwDoWL54t92/PkzZwypUlzZulg7xctbWGsMQcrelGz4vfjmzEnCJB1h2s6N3Fsz+MML52r4Lnbk+AbU2YgGJ2VU4fLaLTBhi7CmrEDKoGVQDkvJcakpTQAdmaFjITs0YUOzLoGOrDHSRpkDNEGzIOi4hzLWT7TWZSJnQ0Qox8txYDH637mVlJtPFz7iW3L9XzPIhqf3Ww8ukF22h/FEscYUGxp7MU4fa/xPyvtr6HRSJqQWvvcp7iS0+7nnUnIyNNNjKGXChsrWftBsmpNLmQl0pGajQI+8db39s582sw5hYh1ougzaUuZ7peKbp0Oe2TpvxPr1SoxYZyzlSK/VH1+/YFHXYfzfydx1/GHFL1+2NEXK65szJzEhjtraV1iX3hRSaU4ZZTeFXB/ZVzbdddhL2Q2vaUPSsyGlhbJsjVN1xlJm+obGnQrKkcWGroiXZvFsjRk7xflzrJq5KccuZ7iZY/yHS9y/zv3MPxlX983lqGLiGXHNQMf3HYrsbE2ZqomgwxNzqp5vfKADI5ByOl+pjPxjR/unzoBkOsyaqQIJAQ1EubGmKRmddHHyJYJpsuaNjce8S/qH/7C948veJcezeYTQ+cGhzZ0bzg8OXRjYmXj0k/fzrNmaknUQaGKNkRijHKYPtd1vb2kKm2mujJ5Lfs2B8ey2LEKo+8R4b9fa7hPjYxf3Yd9e2cez+ZRYD9RPX4EsBA1XLicyW1+cfAkhdKjtfuSaPZdqEEI0mgm+3c2xZrwkvrKZsjJ3Yf0INHuNkeZUTWAtQjksGT+7LevV7LUeGatHO258bjhJZQm5AnGK8+fCErNIr5gQUvsSs64M8UZz+VL+KJ3VCG7/ylRd/vqoLzEXsme3H8qnB3GMMplPsFc5K27vsIxd/vKZxqyd4uUtlYm5v6cJ/5aEAtP9PU1xHDkagzKFk3FjDYXZK+6ShmVPJ4C1M/1qm/fhz70e6ywuEQaX4B47KMxeQcfK/1+o25febR1aAg66P9exff2w1Nuve58ZO7KoypuYvRdjNbvTxoafIX5MxDnIN7dN0nyw3qcZIfSjlbfCng24g1tzZcuH1YQu3daD71cl4/nPlxIg+2PhSxAD48LATtx93hzkKk9P4EZwvr5uyKZhlL6Zx8LBel96RggNTcztn16lPbuVcnNtL5rvZs0pGdu7KQ+vZkNOCQvuH+7muD1KBN1SU2e5mBktzacajuwZ2/DQXYI1759e9WLzKTXncPW+lPGTsUZTG61DS8Y2PHQT8/7pVSJ7+/G1Pe5nmlERaenYludbapj1S6yhrX7zg1UhYSfbz5entPs3Px25Q0kZmg20NWqjUrOXMo7f/XYeITTzky9BFTD0+jPWqA3xOPoMOnAZmfA8VmU7w4Z4esaaFzftWty068LcxkVtWxFCH67v9pY0asKCtgETi5t2mXAaFrQNyPhNLo8/3B4Z0nIC9sWKDZj4T/70hbmN2k/D6WvLJaZN2z9atLD4YuTfDncZvfy7f/QtxOn5sVyvstc0yczQ3L1i2hBSfyGAoavYSE6GtolZ71jCUxkfri//+1uP5XqRwJsaRaCtGxuEeO4v5X9O4NdfeD1shcAfAY40p68tZ6XaUMC9MHtlePidF7bu4TZNW0NH2rfibYjH3bv3kfyKyBn96l9tW9tQVpNITc8WtI2khX1TaMOCtmHDgrZhA6XzTeEzqyeT19ANZ3oLO7qTd12XbzSmCLRKmg1nek3u+ELupw3rv2P0GXKNN74uljcMTJnl8L5n4hZjb7hCGUF4vMmektOWoTl0Wo4m3EOEh8Re7WPAKb54DvyGbnUGxPQEWrnGNoPIbYGmKCr/jzdjb3R6AlWfRg92oZE+1P5y6Gfvn3g5ec2wdchLZKxJ3pa8DrlN8GfjxxuNfqeYHzXiZO+9gh48+qU03MqVn3G7863jXQ61TtyXs24buY4BQ0LOPPSvvoGmJ9C9V9D0ROmz90/vcvczzha4pXBGcT9Xny61Gs49lcvdz27W8S3H27r7DNtP4Dpuhgvc1j0W5fLAY0UuD7su8nLy+ZDPgb6dvfsn9G+YAfBZDtoMPT1BO15ZxzfN+rLztII8h1DpRyqPq+s+ANXmvnWe/wUF6L5m2toOqiqlr/yYqls3Nq9YcInn7yz4q8hPOVaIPATIUaCuEaovBPudvCbx6E5xNCs0/lhzKmH8Bba4t7nDluMfha0JQgpwHcWHo9fsa0OOjnBtwdpg+cySoWmelN1t3Wt2L5jcOngJubll504Rf4GryVhT3ghhWiHwR96uJHS61wblDAz1HJFTHM1SjaHq035zgefNdGHgt06aXlTJUd7K4GtWth5UGcOUyMioKOoIp3i1I2D0BKZVwlBjqg0Iu+KoDURWC1sTZGXC+hybSDp5qBYmsxGpZGgEev76CHTk+GA6FQ7Q8nSC0IHVqXEMSMru3M+sBC2Ry4MWOsW+Ziq+UDcjcMQ09TfNTvgwxXorQh0sD7e4HyJxp9jXzJaMQQRTVsCAeVcGFPKG3EcUOSjsNbK2PE1OAfRNytAigsGfzwzJr/I0azy01BwP/iTK7rvioVCkMygRsz7imJZcaTY3YQ8mpHl6AEz5Ltz3o5JD6qyt4iJBkDKIRXN2Yk6mF8xudCBDSg6pk1+S0mrgsGT1AcKdEqtR50NuPfBkL23CceG0nVTE9N2s5fatWGFMx4aMHgTF7RSvdgAgpn8XaGAlCu4m7ntTWecQpiK4NHpKDvJmgI9xctp0/t2AtWo7o39pcn7wA8osQ7M3pn2C71Dkkms/aVIFz0uRMUNLexrDHAH9UVrRqFmvadiWxLsKGBJSn005MzTHYJqaZWo49R0gT7M80LG4mTD39ZPLYGe9Kh4KQ3ZdeUOPvEKaljK8JOAwF9OdKyhpxP0suAOE4HaKVzuYEqoyx3HMoKw7N23AaKlqBEX5NneKb7SII4Z1bAjlZICOUWEjzqy2M+PM7W1WUA+Ap2QzqSXpKDL6AvwxNKDkqASt3jFI84nfZMTRxPpAHK1qwpOob1dl0Focl2d8JKRw7o5XiUz94eS1IVNXSpJdqqFhiyrYejoumtWDNtA0X90MWLWTQHsPQ96R1NrX/ASmEbT5tyBAGzQgneIbLb5DSip8zaesS3PsBpKCfuRGyFZDm09ZEFbaQCtuZ6lsGGpolY51URYkldqjq+li+qPQgjacsnZPKT8Bc1hHgFY2sZByzak1DW4sGHR6HsVAGJkDWnuDaH889YOOEWVzNBsF2oRm0cia6stJps0nJFJzwkxr4VHbmcmkk7IN8Hd4IG/CBY8+P/jB/wGnxk64yDWE8AAAAABJRU5ErkJggg==", "prof": "/commun/marque/professeur.webp", "fusee": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAOCAYAAAAWo42rAAAAiUlEQVR42mNgQAPSAqb/pQVM/zPgA9ICpv9hAKdimKL67xCMrpiJgUjAgi7QwIFdIYaJLw21GV4aahM2Ufz8Vdwm4gsOmByTtIDp/7MKX3F64qzCVwZpAdP/pPv6rMJXBhlBM5ymMiK75ckhLhQFMnbfGJ5+OM2IEjxPP5xmlLH7hlURTl9iCwUA9qxDALxectQAAAAASUVORK5CYII=", "saturne": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYCAYAAACSuF9OAAABmklEQVR42u2Wv0/CQBTHv9fgQKpJNxIh1sVVEwkuDv4BzE78Af4FMtTJgQ71n3DhT2BnlmAMgyEyCEkZSExkAQcHHMyVa+/ae1eUie/0cnm9+/T9yHvATtlim3xcdmor1fl03mNbBeIgYfcydj57egYAVJtfucFYHpgkiAqKg5lCWX8JAwCli/PI7gfF1LRuHKGyU1uFL9ck3+WwG9mjwRh13yZHyqKASDDurVGaO94iukfnW9B1T9/fkx0mD8aNwO+peuu7VVFjKhARotRoAu9d8sNiUQPA8PUjsq/ufczawbrovW8JrCDCSCAAKm4LukKmquK2EE7ufsHbQSxqHMrSwZgoGZ00KPENnhGenQLpJeeQ1FkHR/uxs9FgTPlU7rLpvMd4Pnk4AUThNWlzncSUibXEU0Yraq7PNzLMaDCO7LMbX/rZtKJmedo+BplVU8LjSQhS22fB9YMiCUJsc1GNR5s0cI1GRxZUGgiHoY4OZjpcO94CJ6fHylpRyWSO5V4/Ot6C5GsKs/GClgZW9+3tLWj/vcLupNMPyqnQvbHT5qEAAAAASUVORK5CYII=", "terre": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAABF0lEQVR42mNgoBFgJKRAWsD0Pzbxpx9O49XLQsjA2B2nUMS3b/sIYUxy/Y/PAkZchqIbiNVwBgaGN5NcsRrORKqhDAwMDJ5e/HC2SN5urMHFRKqh2MBfg2oMw5lwGdpuTpnhTLgUVp7EFONQSGTgUEgkyiImYoMA2cA9HxwZWK0C8LqaiRjbcbkSm+EEgwKXoVsuPCA+KIgF2Ax9eegAeQb/eDCfJJdiGIycm9DB+mkTsIo/6SggXAhJC5j+F8nbjdcVsMj6fWwD1iBgvtAKz94spHjv97ENeMMVZyFEyNX4DER2LdbSTVrA9P9fg2oGcTsHogzEZijeYvOvQTVRwYPNULw1CCxr4rKA+UIrA8kFPTWqJpoBAJjvgTRLuapBAAAAAElFTkSuQmCC", "mars": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAxUlEQVR42mNgoDJgxCcpLWD6H5v40w+nGUkyEGbQk/ensGqSETQjaDCKYcQCXD4gyzBchjIiG/akSpqogH957A6cfeDGB4biF5Jw7zPh1FW6nqBh2AATTtd1BxKdVHolnsMjkomSNHfgxgfsLiQWEPIuSQYSYxiKgfg0YJPD5l0GBgYGFnJchcswjHR41uE7WRFBXDok0WVYCwdpAdP/vRLPGRw0BIg2CNl1WEsbmKHEAHTDCBZfuAwufiGJs/iiegFLdQAAcm67ZGTTdckAAAAASUVORK5CYII=", "jupiter": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAYAAACpSkzOAAABjElEQVR42mNgoBNgJFahtIDpf2ziTz+cZqTYImTDn2ywRpH7eOUcAwMDA4N2zXeiLGXEZwm64egAZhkDAwPDhTNvGKI3cOO0jJFcS7BZBvMhNssYsVlyd0Ew0ZH84MQhFP6hSw8YGo9h+oyJEkuwATs9BYZ6q68YiYcRJbgezCbZ4G+PLmCIPT4HEXMuOAr3GRNBk/j1qZKPCFv08SL1MiwpqYxQqoMldRiAJXkmSlxJyBJkwAJj/PwgQZIlkGTNgyF+69UbMuOIBHDo0gOcciykGoaeQYkFcIv+KkkwcMkZYFdV0MDAwMDA8PDCLQbZRWVYlTw+d4HBTkMNU+LYUcwMe+tQNqplSBYgA1E0y2AZFB0gZ1gWfDn9NZoFcPG4LrhluCzBG0e/D81DkRRIEWH4MAczFQmkiDD8PjQPZ1JGAG7spbe0gOn/qy2cRLmQkCXodRPWamJvhihZSRgGsFUTOCu+equvZCVjbJbgzLBPP5xmbDzGTTVLSGqc7J1gjTMJU9Q4oXZzi24AALwFvmKx0IOeAAAAAElFTkSuQmCC", "asteroides": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAYAAABB7B6eAAABEUlEQVR42r1UKxKDMBBdOnEYPIIDoBksN+AIHKAGH43PFXoEHHJNRcHU1LczRReDTgUTJpAPoTN0ZxBhsm/fvpddgIPD25sQBgmXz/3QWTHIXvBrc57P2CBQBtxW5KQDkb81eJQWi/t55itdGTtwYfi6XXZJejKBi6jKWMsQG3QqQNbgUVooLPPMhxpHBbS9P90KyGGTgLIH5Jm/+FfjCP3QeabXZXxFgq3Msh86r0YVKAwS/v60MznZO2LTdC2BbQZMnRNxkTLgVRlrwWscAQDAZQawwUUukdlQBlynsQBfP4DJ/KkrnaSKBzaNbTIIck4mb+0Wk1+mPOdd9MsM7NqmYZDwqowV87c69o5c1X+JL7H9yHyojXQxAAAAAElFTkSuQmCC", "lune": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAA4UlEQVR42mNgoBJgxCUhLWD6H5v40w+nGYk2SFrA9P/pa7tRxA4dusDAwMDAUJxRitUwJmIMYWBgYLCzM2BgYGBg6J3RjdW1TMQYgg6wGcaEzRBJSX6ChvlH+aMYxoTNJc+ff2TYtesEw65dJ4g2jIla0c+CS8LNzQJrrEHYR4g3CN2QS5eu4FXDhM1GfIZcu3YFv0GYzr8A5+vp6cDFpaRk8GcRaQHT/70zuvF4DzNcNi7bCE/lTMh5qDijlCxDsOY1aQHT//5R/ngDFt0QrOno6YfTjBuXbSTJEKoWI1QDANBadNAci6TAAAAAAElFTkSuQmCC", "savants": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYCAYAAACSuF9OAAABt0lEQVR42u2WP0wCMRTGvxIGg4ujxME/iXG5BBdxhEEd3BjcTTSSGBlvcSEOToy4YBjc2UxcxEQYgQWSWxgkYSC6yQLrOWBrKW2vvZtM+KZe79r+7r3vtQWW0otEGbyxduDL+kfjTuh541FAXm7bc/3XJ61ZI1vww4KRMDAiCAB03QkA4LHnAQDOb9Zx551ZQ8VsYe6/37XfXKUc1i46NWVaIwNRmP3SqvS9qj+TyFtBkTB+SblAr6Qe034esnZj8AYAaE4rRoaPB1XPZqM8a7z+vdfBqMTm+TW8Co7IQNhgAMd7h8iVzRfmo8NHCAB2Py5Q77fY8zBbWACL8zAiCABUk2nkJFUVRtVkGpefs7nq/dZc1ChULAjGRmJ0VFD8GjQjNDvGVdZ1J2yv0cE8PXxJ02VV9qNxh9B80nACYOHlQWRQIgwPJYpPGe8lmjIjU1Ntr0wW9hxZZABg69SbM7P4sypTE+Oy58RD6sQvLkIYlb0OrujUjCBUvjHdGInN0aGD0hm4Oa0YH7LE9nDNJPLI7hwZV5INjPV9aDTukCbgY2D2vS1M6Bsj9VUmkY/kl39xhV0qSD+HnecMIJ80cgAAAABJRU5ErkJggg=="};
+const LOGO_SVG = "<img class=\"logo-svg\" src=\"/commun/marque/logo.svg\" alt=\"L'Arcade, par La Classe 17\">";
 document.body.style.setProperty('--bgimg', `url(${A.bg})`);
 document.getElementById('logo').innerHTML = LOGO_SVG;
 
@@ -374,157 +410,565 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e) { return null; } };
 const C = () => { const c = read(CAHIER_KEY) || {}; c.seances = c.seances || {}; return c; };
-const info = n => SEANCES.find(s => s.n === n) || {n};
+/* Le Permis de la Souris (séance 0, dossier permis-souris/) : 1er bloc des maternelles et des CP, à réussir avant la séance 1 */
+const needsPermis = () => ADMIN ? ['Maternelle', 'CP'].includes(adminClasse) : !!enfant && ['Maternelle', 'CP'].includes(enfant.classe);
+const permisDone = () => { const f = read('permisNiveauxFaits'); return Array.isArray(f) && ['A', 'B', 'C'].every(x => f.includes(x)); };
+const PERMIS_KEYS = ['permisNiveauxFaits', 'permisDebut', 'permisTempsFinal', 'permisEleveInfo'];
+const info = n => n === 0 ? (needsPermis() && window.PERMIS ? PERMIS : {n:0}) : (SEANCES.find(s => s.n === n) || {n});
 const state = s => (s.cle && read(s.cle)) || null;
-const isDone = n => !!(C().seances[n] && C().seances[n].done);
-const isUnlocked = n => !!(C().unlocked && C().unlocked[n]);
-const isOpen = n => !!info(n).url && (n === 1 || isUnlocked(n));   // séance 1 libre ; les suivantes sont débloquées par l'intervenant
+const isDone = n => n === 0 ? permisDone() : !!(C().seances[n] && C().seances[n].done);
+const isOpen = n => !!info(n).url && (n === 0 || (n === 1 ? (!needsPermis() || permisDone()) : isDone(n - 1)));   // chaque séance s'ouvre quand la précédente est réussie (la 1re après le Permis pour les maternelles et les CP)
 const status = n => isDone(n) ? 'done' : isOpen(n) ? 'open' : 'lock';
 function points(n){
   const r = C().seances[n]; if (r && r.done) return r.pts || 0;
   const st = state(info(n)); return st && st.pts ? Object.values(st.pts).reduce((a,b) => a + b, 0) : 0;
 }
+const LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // outils réservés à l'ordinateur de l'intervenant
+/* 3 périodes de 10 séances (une séance = un atelier d'une heure) ; les 2 dernières séances de chaque période forment le grand projet. */
+const PER = 10, PERIODES = 3;
+const isProjet = n => n % PER === 9 || n % PER === 0;
 let sel = 1;
 
-function render(){
-  if (!$('#accueil').hidden) return;   // la page d'accueil est affichée
+/* ---------- Petit drapeau en haut à droite : change la langue ---------- */
+const FLAG_SVG = {
+  fr: '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>',
+  en: '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>'};
+function drawFlag(){
+  const b = $('#flagBtn'); b.innerHTML = FLAG_SVG[langue] || FLAG_SVG.fr;
+  b.setAttribute('aria-label', langue === 'en' ? 'Passer en français' : 'Switch to English'); b.title = langue === 'en' ? 'Français' : 'English';
+}
+$('#flagBtn').onclick = () => {
+  langue = langue === 'en' ? 'fr' : 'en';
+  try { localStorage.setItem(LANGUE_KEY, langue); } catch(e) {}
+  drawFlag(); if (!$('#accueil').hidden) acLabels(); else render();
+};
+drawFlag();
+
+/* ---------- Carte de progression : 3 anneaux (périodes) de 5 blocs ; un bloc = 2 séances ----------
+   Séances normales : des cercles. Grand projet (5e bloc de chaque période) : un rectangle doré.
+   Maternelle → CE1 : un pictogramme par bloc. À partir du CE2 : pictogramme + titre fun (BLOCS dans parcours.js). */
+const PICTO = {
+  mouse: 'M7 8a5 5 0 0 1 10 0v8a5 5 0 0 1-10 0zM12 3v6M7 9h10',
+  seq: 'M2 12h4M4.5 9.5 7 12l-2.5 2.5M9 12h4M11.5 9.5 14 12l-2.5 2.5M16 12h4M18.5 9.5 21 12l-2.5 2.5',
+  loop: 'M17 2l3 3-3 3M3 11V9a4 4 0 0 1 4-4h13M7 22l-3-3 3-3M21 13v2a4 4 0 0 1-4 4H4',
+  bug: 'M8 10h8v6a4 4 0 0 1-8 0zM9 10a3 3 0 0 1 6 0M12 10v10M4 14h4M16 14h4M5 9l3 2M19 9l-3 2M5 20l3-2M19 20l-3-2',
+  cond: 'M12 2l5 5-5 5-5-5zM12 12v3M12 15l-6 5M12 15l6 5',
+  star: 'M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z',
+  tap: 'M9 12V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v2M17 12a2 2 0 0 1 3 1.5V16a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-5-2.7L4.6 15a1.6 1.6 0 0 1 2.6-1.8L9 15',
+  box: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+  radar: 'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l7-7',
+  msg: 'M4 4h16v11H10l-5 4v-4H4z',
+  puzzle: 'M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4v-4a2 2 0 1 0 0-4z',
+  flow: 'M9 2h6v5H9zM3 17h6v5H3zM15 17h6v5h-6zM12 7v5M6 17v-5h12v5',
+  robot: 'M5 9h14v10H5zM12 5v4M9 13h.01M15 13h.01M9 16h6M2 13v3M22 13v3M12 3.5h.01',
+  pad: 'M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.3 1.9L15 14H9l-1.7 1.9A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01',
+  trophy: 'M8 3h8v6a4 4 0 0 1-8 0zM8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4h-4z',
+};
+const PAR_BLOC = 2, NB_BLOCS = TOTAL / PAR_BLOC;
+const blocSeances = b => (b === 0 && needsPermis() ? [0] : []).concat(Array.from({length:PAR_BLOC}, (_, i) => b * PAR_BLOC + i + 1));   // bloc 1 des maternelles et CP : Permis + séances 1 et 2
+const blocOf = n => n <= 0 ? 0 : Math.floor((n - 1) / PAR_BLOC);
+const isProjetBloc = b => b % 5 === 4;
+function blocStatus(b){
+  const ss = blocSeances(b), real = ss.filter(n => info(n).url);
+  if (ss.some(n => status(n) === 'open')) return 'open';
+  if (real.length && real.every(isDone)) return 'done';
+  return 'lock';
+}
+const avecTitres = () => ADMIN ? ['CE2', 'CM1', 'CM2'].includes(adminClasse) : !!enfant && ['CE2', 'CM1', 'CM2'].includes(enfant.classe);
+const MAP = {cx:500, cy:500, R:[185, 320, 455], OFF:[0, 42, 0]};   // rayons et rotations choisis pour que blocs, titres et étiquettes ne se chevauchent pas
+function blocPos(b){   // bloc 1 (séance 1, ou Permis + séance 1) au centre, à la place du drapeau ; puis 4 blocs sur le 1er anneau, 5 sur les suivants
+  if (b === 0) return {x: MAP.cx, y: MAP.cy, p: 0};
+  const p = Math.floor(b / 5), a = (p === 0 ? MAP.OFF[0] + 90 * (b - 1) : MAP.OFF[p] + 72 * (b % 5)) * Math.PI / 180;
+  return {x: +(MAP.cx + MAP.R[p] * Math.cos(a)).toFixed(1), y: +(MAP.cy + MAP.R[p] * Math.sin(a)).toFixed(1), p};
+}
+function wrapTxt(t, max = 18){
+  const out = [''];
+  String(t).split(' ').forEach(w => { const l = out[out.length - 1]; if (l && !/^[!?:;»]$/.test(w) && (l + ' ' + w).length > max) out.push(w); else out[out.length - 1] = l ? l + ' ' + w : w; });
+  return out;
+}
+const LOCK = '<g class="lk"><circle r="13"/><rect x="-6" y="-2" width="12" height="9" rx="1.5"/><path d="M-4,-2v-4a4,4 0 0 1 8,0v4" fill="none" stroke-width="2.4"/></g>';
+const CHECK = '<g class="ck"><circle r="13"/><path d="M-6,0 -1,5 7,-5" fill="none" stroke-width="3.4"/></g>';
+/* ---------- Zoom de la carte : boutons − / +, pincement à deux doigts, Ctrl + molette, double-clic ; on glisse pour se déplacer ---------- */
+let ZOOM = 1; const ZMIN = 1, ZMAX = 3;
+function carteSkeleton(){
+  if ($('#carte .view')) return;
+  $('#carte').innerHTML = `<div class="zoom">
+      <button type="button" class="zb" data-z="out" aria-label="${esc(tr('zoomOut'))}">−</button>
+      <button type="button" class="zb" data-z="in" aria-label="${esc(tr('zoomIn'))}">+</button>
+      <button type="button" class="zb zr" data-z="reset" aria-label="${esc(tr('zoomReset'))}" hidden>⤢</button>
+    </div>
+    <div class="view" style="--z:1"></div>
+    <div class="leg"></div>`;
+  const v = $('#carte .view'), pts = new Map(); let pinch = null, drag = null;
+  $('#carte .zoom').onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return;
+    setZoom(b.dataset.z === 'in' ? ZOOM + .5 : b.dataset.z === 'out' ? ZOOM - .5 : 1); };
+  const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  v.addEventListener('pointerdown', e => {
+    pts.set(e.pointerId, e);
+    if (pts.size === 2){ const [a, b] = [...pts.values()]; pinch = {d: dist(a, b), z: ZOOM}; drag = null; }
+    else if (e.pointerType === 'mouse' && ZOOM > 1){ drag = {x: e.clientX, y: e.clientY, sl: v.scrollLeft, st: v.scrollTop}; }
+    v.dataset.moved = '';
+  });
+  v.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e);
+    if (pinch && pts.size === 2){ const [a, b] = [...pts.values()]; v.dataset.moved = '1';
+      setZoom(pinch.z * dist(a, b) / pinch.d, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2); }
+    else if (drag){ const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6){ v.dataset.moved = '1'; v.classList.add('grabbing'); }
+      v.scrollLeft = drag.sl - dx; v.scrollTop = drag.st - dy; }
+  });
+  const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; drag = null; v.classList.remove('grabbing'); };
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => v.addEventListener(t, end));
+  v.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); setZoom(ZOOM * (1 - e.deltaY * .01), e.clientX, e.clientY); }, {passive: false});
+  v.addEventListener('dblclick', e => { if (e.target.closest('[data-b]')) return; setZoom(ZOOM > 1 ? 1 : 2, e.clientX, e.clientY); });
+}
+function setZoom(z, fx, fy){
+  const v = $('#carte .view'); if (!v) return;
+  z = Math.round(Math.min(ZMAX, Math.max(ZMIN, z)) * 100) / 100; if (z === ZOOM) return;
+  const r = v.getBoundingClientRect(); fx = fx ?? r.left + r.width / 2; fy = fy ?? r.top + r.height / 2;
+  const px = (v.scrollLeft + fx - r.left) / v.scrollWidth, py = (v.scrollTop + fy - r.top) / v.scrollHeight;
+  ZOOM = z; v.style.setProperty('--z', z); v.classList.toggle('zoomed', z > 1);
+  v.scrollLeft = px * v.scrollWidth - (fx - r.left); v.scrollTop = py * v.scrollHeight - (fy - r.top);
+  zoomBtns();
+}
+function zoomBtns(){
+  const q = s => $('#carte [data-z="' + s + '"]');
+  q('out').disabled = ZOOM <= ZMIN; q('in').disabled = ZOOM >= ZMAX; q('reset').hidden = ZOOM <= 1;
+}
+function drawMap(){
+  const {cx, cy, R} = MAP, titres = avecTitres(), nr = titres ? 46 : 48;
+  const cur = ADMIN ? null : current(), curBloc = cur ? blocOf(cur.n) : -1;
+  // La période en cours (l'anneau du bloc à jouer) est mise en avant ; les autres anneaux sont grisés. Plus de traits entre les blocs.
+  const curP = ADMIN ? -1 : curBloc >= 0 ? blocPos(curBloc).p : PERIODES - 1;   // en admin : tout est affiché normalement
+  let svg = R.map((r, p) => `<circle class="ring${p === curP ? ' cur' : ''}" cx="${cx}" cy="${cy}" r="${r}"/>`).join('');
+  [[356, 384], [517, 820], [476, 46]].forEach(([x, y], p) => svg += `<g class="plab${p === curP ? ' cur' : ''}" transform="translate(${x},${y})"><rect x="-88" y="-18" width="176" height="36" rx="18"/><text y="6">${tr('periode')} ${p + 1}</text></g>`);
+  for (let b = 0; b < NB_BLOCS; b++){
+    const q = blocPos(b), st = ADMIN ? (blocSeances(b).some(n => info(n).url) ? 'open' : 'lock') : blocStatus(b), pj = isProjetBloc(b), B0 = (window.BLOCS || [])[b] || {}, B = b === 0 && needsPermis() ? Object.assign({}, B0, {picto:'mouse'}) : B0;
+    const W = pj ? 150 : 2 * nr, H = pj ? 88 : 2 * nr;
+    const shape = (cls, pad) => pj ? `<rect class="${cls}" x="${-W/2 - pad}" y="${-H/2 - pad}" width="${W + 2*pad}" height="${H + 2*pad}" rx="${18 + pad}"/>` : `<circle class="${cls}" r="${nr + pad}"/>`;
+    const nom = B[UIL()] || B.fr || '', ss = blocSeances(b).filter(n => info(n).url);
+    const label = `${pj ? tr('projet') : tr('bloc')} ${b + 1}${nom ? ' · ' + nom : ''}`;
+    const sz = titres ? 40 : 46;
+    svg += `<g class="node ${st}${pj ? ' projet' : ''}${!ADMIN && q.p !== curP ? ' off' : ''}${b === curBloc ? ' cur' : ''}${blocSeances(b).includes(sel) ? ' sel' : ''}" data-b="${b}" transform="translate(${q.x},${q.y})" role="button" tabindex="0" aria-label="${esc(label)}">
+      ${b === curBloc ? shape('halo', 9) : ''}${shape('bg', 0)}
+      <g class="pic" transform="translate(${-sz/2},${-sz/2}) scale(${sz / 24})"><path d="${PICTO[B.picto] || PICTO.star}"/></g>
+      ${st === 'done' ? `<g transform="translate(${W/2 - 9},${H/2 - 9})">${CHECK}</g>` : st === 'lock' ? `<g transform="translate(${W/2 - 9},${H/2 - 9})">${LOCK}</g>` : ''}
+      ${titres && nom ? `<text class="btitle" y="${H/2 + 26}">${wrapTxt(nom, 16).map((l, i) => `<tspan x="0" dy="${i ? 22 : 0}">${esc(l)}</tspan>`).join('')}</text>`
+        : st === 'done' ? `<text class="ptxt" y="${H/2 + 26}">★ ${ss.reduce((t, n) => t + points(n), 0)}</text>` : ''}
+    </g>`;
+  }
+  carteSkeleton();
+  const v = $('#carte .view'), sl = v.scrollLeft, st0 = v.scrollTop;
+  v.innerHTML = `<svg viewBox="-20 0 1040 1060" role="img" aria-label="${esc(tr('mapTitle'))}">${svg}</svg>`;
+  v.scrollLeft = sl; v.scrollTop = st0; zoomBtns();
+  $('#carte .leg').innerHTML = `<span><i class="d"></i>${tr('lgDone')}</span><span><i class="o"></i>${tr('lgOpen')}</span><span><i class="l"></i>${tr('lgLock')}</span><span><i class="p"></i>${tr('lgProj')}</span>`;
+}
+$('#carte').onclick = e => {
+  const g = e.target.closest('[data-b]'); if (!g) return;
+  const v = $('#carte .view'); if (v && v.dataset.moved){ v.dataset.moved = ''; return; }   // on vient de glisser la carte, pas de toucher un bloc
+  const ss = blocSeances(+g.dataset.b), n = (!ADMIN && ss.find(n => info(n).url && !isDone(n) && isOpen(n))) || ss.find(n => info(n).url) || ss[0];
+  go('seance', n);
+};
+$('#carte').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-b]')){ e.preventDefault(); e.target.closest('[data-b]').dispatchEvent(new MouseEvent('click', {bubbles:true})); } };
+
+/* ---------- Les écrans du cahier : PROGRESSION (la carte) → SÉANCE DU JOUR (la fiche) → chargement → la séance ---------- */
+let ecran = 'carte';   // 'carte' ou 'seance'
+function current(){   // la séance où l'enfant s'est arrêté, sinon la prochaine à faire
   const c = C();
-  $('#lead').textContent = F(NIVEAUX[niveau], 'lead'); $('#foot').textContent = F(NIVEAUX[niveau], 'foot');
-  document.documentElement.lang = UIL(); $('#h1title').textContent = tr('title'); $('#trackTitle').textContent = tr('track'); $('#prev').textContent = tr('prev'); $('#next').textContent = tr('nextBtn'); $('#ptsLbl').textContent = tr('pts');
-  if (enfant){ $('#kid').hidden = !$('#accueil').hidden; $('#kid').textContent = enfant.prenom + (enfant.classe ? ' · ' + enfant.classe : ''); }
-  const doneCount = Array.from({length:TOTAL}, (_,i) => isDone(i+1)).filter(Boolean).length;
+  if (c.last && !isDone(c.last.n) && isOpen(c.last.n)) return {n:c.last.n, screen:c.last.screen};
+  const n = (needsPermis() ? [0] : []).concat(Array.from({length:TOTAL}, (_,i) => i+1)).find(n => status(n) === 'open');
+  return n != null ? {n} : null;
+}
+function fromHash(){
+  const m = /^#seance-(\d+)$/.exec(location.hash);
+  if (m && +m[1] >= (needsPermis() ? 0 : 1) && +m[1] <= TOTAL){ ecran = 'seance'; sel = +m[1]; } else ecran = 'carte';
+}
+function go(e, n, replace){
+  ecran = e; if (n != null) sel = n;
+  const hsh = ADMIN ? (e === 'seance' ? '#admin-seance-' + sel : '#admin') : e === 'seance' ? '#seance-' + sel : '#carte';
+  if (location.hash !== hsh){ try { history[replace ? 'replaceState' : 'pushState'](null, '', hsh); } catch(err) {} }
+  render(); window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => route());
+
+function render(){
+  if (!$('#accueil').hidden || !$('#ecranLogin').hidden) return;   // page d'accueil ou connexion admin affichée
+  document.documentElement.lang = UIL(); $('#ptsLbl').textContent = tr('pts');
   $('#total').textContent = Array.from({length:TOTAL}, (_,i) => points(i+1)).reduce((a,b) => a + b, 0);
-  $('#bar').innerHTML = Array.from({length:TOTAL}, (_,i) => `<i class="${isDone(i+1) ? 'on' : ''}"></i>`).join('');
-  $('#pct').textContent = tr('validated')(doneCount);
+  $('#ecranCarte').hidden = ecran !== 'carte'; $('#ecranSeance').hidden = ecran !== 'seance';
+  if (ecran === 'carte') renderCarte(); else renderSeance();
+}
 
-  // « Tu étais ici la dernière fois » ou « Ta prochaine séance »
-  const nextOpen = Array.from({length:TOTAL}, (_,i) => i+1).find(n => status(n) === 'open');
-  const last = c.last && !isDone(c.last.n) && isOpen(c.last.n) ? c.last : null;
-  const r = $('#resume');
-  if (last || nextOpen){
-    const s = info(last ? last.n : nextOpen);
-    const where = last && F(s, 'ecrans') && F(s, 'ecrans')[last.screen];
-    r.innerHTML = `<img src="${A.prof}" alt="">
-      <div class="txt"><span class="k">${last ? tr('last') : tr('next')}</span>
-        <span class="t">${tr('seance')} ${s.n} · ${esc(F(s, 'titre'))}</span>${where ? `<span class="s">${esc(where)}</span>` : ''}</div>
-      <a class="btn go" href="${esc(s.url)}">${last ? tr('resume') : tr('start')} ▶</a>`;
-    r.hidden = false;
-  } else r.hidden = true;
+function renderCarte(){
+  if (ADMIN) return renderAdminCarte();
+  $('#adminBar').hidden = true; $('#adminEnfants').hidden = true;
+  $('#h1title').textContent = tr('mapTitle');
+  const nDone = Array.from({length:TOTAL}, (_,i) => isDone(i+1)).filter(Boolean).length;
+  $('#lead').textContent = (enfant ? tr('hello')(enfant.prenom) + ' ' : '') + tr('validated')(nDone);
+  drawMap();
+  const cur = current(), box = $('#continuer');
+  if (cur){
+    const s = info(cur.n);
+    box.innerHTML = `<button class="btn go cont" title="${esc(tr('seance') + ' ' + s.n + ' · ' + (F(s, 'titre') || ''))}">▶ ${tr('continueBtn')}</button>`;
+    box.querySelector('.cont').onclick = () => go('seance', cur.n);
+  } else box.innerHTML = `<span class="where">${tr('allDone')}</span>`;
+}
 
-  // Séance mise en avant
-  const s = info(sel), st = status(sel), stt = state(s) || {};
-  const ribbon = {done:tr('rDone'), open:tr('rOpen'), lock: s.url ? tr('rLock') : tr('rSoon')}[st];
-  const pic = s.url ? (s.decor || []).map(([k, st]) => `<img src="${A[k] || A.fusee}" alt="" style="${st}">`).join('')
+function renderSeance(){   // le bloc ouvert : la fiche de chaque séance, dans l'ordre (carte + programme) ; START sur la carte
+  const cur = ADMIN ? null : current(), b = blocOf(sel), ss = blocSeances(b), B = (window.BLOCS || [])[b] || {};
+  const nomBloc = avecTitres() ? (B[UIL()] || B.fr || '') : '';
+  const titreBloc = `${isProjetBloc(b) ? tr('projet') : tr('bloc').toUpperCase()} ${b + 1}${nomBloc ? ' · ' + nomBloc : ''}`;
+  $('#h1seance').textContent = !ADMIN && cur && ss.includes(cur.n) ? tr('today') : titreBloc;
+  $('#backMap').textContent = ADMIN ? '◀ Toutes les cartes' : tr('backMap');
+  $('#feature').classList.toggle('row', !ADMIN);   // élèves : les cartes côte à côte ; admin : fiche complète
+  $('#feature').innerHTML = ss.map(fiche).join('');
+  $('#feature').querySelectorAll('.start').forEach(btn => btn.onclick = () => loadSeance(info(+btn.dataset.n)));
+  $('#feature').querySelectorAll('.edS').forEach(btn => btn.onclick = () => editSeance(+btn.dataset.n));
+  const eb = $('#editBloc'); eb.hidden = !ADMIN; eb.onclick = () => editBloc(b);
+}
+function fiche(n){
+  const c = C(), s = info(n), pr = isProjet(n);
+  const st = ADMIN ? (s.url ? 'open' : 'lock') : status(n), stt = ADMIN ? {} : (state(s) || {}), rec = ADMIN ? {} : (c.seances[n] || {});
+  const ribbon = ADMIN ? (s.url ? 'PROGRAMME' : tr('rSoon')) : {done:tr('rDone'), open:tr('rOpen'), lock: s.url ? tr('rLock') : tr('rSoon')}[st];
+  const pic = s.photo ? `<img src="${esc(s.photo)}" alt="" style="left:0;top:0;width:100%;height:100%;object-fit:cover;image-rendering:auto">` : s.url ? (s.decor || []).map(([k, sty]) => `<img src="${A[k] || A.fusee}" alt="" style="${sty}">`).join('')
                     : `<img src="${A.prof}" alt="" style="left:38%;top:20%;width:24%;opacity:.5">`;
   const enNames = UIL() === 'en' && s.en && s.en.etapes;
   const etapes = (s.etapes || []).map((e, ei) => {
-    const ok = e.pts.every(k => stt.pts && k in stt.pts);
-    const b = ok ? `<span class="badge ok">${tr('bOk')}</span>` : st === 'lock' ? `<span class="badge">${tr('bLock')}</span>` : `<span class="badge todo">${tr('bTodo')}</span>`;
-    return `<li><span class="ic"><img src="${A[e.img] || A.fusee}" alt=""></span><span class="nm">${esc(enNames ? enNames[ei] : e.nom)}</span><span class="lv">${esc(tr(e.niveau) || e.niveau)}</span>${b}</li>`;
+    const ok = !ADMIN && (n === 0 ? (read('permisNiveauxFaits') || []).includes(e.id) : rec.reprise || e.pts.every(k => stt.pts && k in stt.pts));
+    const bdg = ADMIN ? '' : ok ? `<span class="badge ok">${tr('bOk')}</span>` : st === 'lock' ? `<span class="badge">${tr('bLock')}</span>` : `<span class="badge todo">${tr('bTodo')}</span>`;
+    return `<li><span class="ic"><img src="${A[e.img] || A.fusee}" alt=""></span><span class="nm">${esc(enNames ? enNames[ei] : e.nom)}</span><span class="lv">${esc(tr(e.niveau) || e.niveau)}</span>${bdg}</li>`;
   }).join('');
-  const pts = points(sel);
-  $('#feature').innerHTML = `
-    <div class="scard ${st}">
-      <div class="top">${tr('SEANCE')} ${sel}</div>
+  const label = ADMIN ? 'OUVRIR' : st === 'done' ? tr('replay') : (stt.screen && stt.screen !== 'intro' ? tr('resume') : 'START');
+  const pts = ADMIN ? 0 : points(n);
+  const carte = `<div class="scard ${st}">
+      <div class="top">${n === 0 ? tr('permisTop') : `${tr('SEANCE')} ${n}`}</div>
       <div class="ribbon ${st}">${ribbon}</div>
       <div class="pic">${pic}</div>
-      <div class="name">${esc(F(s, 'titre') || tr('soon'))}</div>
-    </div>
+      <div class="cbtn">${s.url && st !== 'lock' ? `<button class="btn go big start" data-n="${n}">${label} ▶</button>` : `<span class="lockl">${s.url ? tr('bLock') : tr('soon')}</span>`}</div>
+    </div>`;
+  if (!ADMIN) return carte;
+  return `<div class="fiche">
+    ${carte}
     <div class="paper detail">
+      <div class="dhead"><h3 class="dtitle">${esc(F(s, 'titre') || (pr ? tr('projet') : tr('soon')))}</h3>${s.url ? `<span class="dbtns"><button class="btn ghost sm edS" data-n="${n}">✎ Modifier</button><a class="btn ghost sm" href="${esc(s.url)}#textes">Contenu de la séance</a></span>` : ''}</div>
       ${s.url ? `
         <p>${esc(F(s, 'resume'))}</p>
         ${s.mot ? `<div class="motdujour">${tr('mot')} <b>${esc(F(s, 'mot'))}</b></div>` : ''}
         ${etapes ? `<ul class="etapes">${etapes}</ul>` : ''}
-        <div class="actions">
-          ${st === 'lock' ? `<span class="locknote">${tr('lockNote')}</span>`
-            : `<a class="btn go" href="${esc(s.url)}">${st === 'done' ? tr('replay') : (stt.screen && stt.screen !== 'intro' ? tr('resume') : tr('play'))} ▶</a>`}
-          ${pts ? `<span class="pts">★ ${pts} / ${s.max || 20} pts</span>` : ''}
-        </div>`
-      : `<p>${tr('soonText')}</p>
-         <span class="locknote">${tr('soonNote')}</span>`}
-    </div>`;
-  $('#pos').textContent = `${sel} / ${TOTAL}`;
-  $('#prev').disabled = sel <= 1; $('#next').disabled = sel >= TOTAL;
+        ${(s.notions || []).length ? `<div class="notions"><h4>Notions abordées</h4><ul class="chips">${s.notions.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        ${(s.competences || []).length ? `<div class="competences"><h4>Compétences acquises</h4><ul>${s.competences.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        ${st === 'lock' && !ADMIN ? `<span class="locknote">${tr('lockNote')}</span>` : ''}
+        ${pts ? `<span class="pts">★ ${pts} / ${s.max || 20} pts</span>` : ''}`
+      : `<p>${pr ? tr('projText') : tr('soonText')}</p>`}
+    </div>
+  </div>`;
 }
 
-$('#prev').onclick = () => { if (sel > 1){ sel--; render(); } };
-$('#next').onclick = () => { if (sel < TOTAL){ sel++; render(); } };
+/* ---------- Espace admin : « Vous êtes admin ? » sur la page d'accueil → connexion → toutes les cartes, par classe, avec le programme de chaque bloc ----------
+   Attention : le site est public, ce code de connexion est une protection légère (le mot de passe n'est stocké que sous forme d'empreinte). */
+let ADMIN = false, adminClasse = null;
+const ADMIN_ID = 'fadwa', ADMIN_HASH = 'e7102505a361bfe9f9705a19b29670efe8be7fac579edee989a1a260558cfab3';
+const isAdminLogged = () => { try { return sessionStorage.getItem('arcade-admin') === '1'; } catch(e) { return false; } };
+async function sha256(t){
+  if (!(window.crypto && crypto.subtle)) return '';
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function setAdminClasse(k){
+  adminClasse = k; try { sessionStorage.setItem('arcade-admin-classe', k); } catch(e) {}
+  niveau = niveauDe(k); SEANCES = NIVEAUX[niveau].seances; CAHIER_KEY = NIVEAUX[niveau].cahier;
+}
+function hideScreens(){ $('#adultBtn').hidden = location.hash.startsWith('#admin'); ['#accueil', '#ecranLogin', '#ecranCarte', '#ecranSeance'].forEach(s => $(s).hidden = true); $('#kid').hidden = true; }
+function route(){
+  const h = location.hash;
+  if (h.startsWith('#admin')){
+    hideScreens();
+    if (!isAdminLogged()){ $('#ecranLogin').hidden = false; $('#lgErr').hidden = true; setTimeout(() => $('#lgId').focus(), 50); return; }
+    ADMIN = true;
+    if (!adminClasse){ let k = 'CP'; try { k = sessionStorage.getItem('arcade-admin-classe') || 'CP'; } catch(e) {} setAdminClasse(k); }
+    const m = /^#admin-seance-(\d+)$/.exec(h);
+    if (m){ ecran = 'seance'; sel = +m[1]; } else ecran = 'carte';
+    render(); return;
+  }
+  if (ADMIN){ location.reload(); return; }   // on quitte l'admin : le cahier de l'enfant repart proprement
+  $('#ecranLogin').hidden = true;
+  if (!enfant){ showAccueil(null, false); return; }
+  if (!$('#accueil').hidden) return;
+  fromHash(); render();
+}
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const ok = $('#lgId').value.trim().toLowerCase() === ADMIN_ID && await sha256($('#lgPw').value) === ADMIN_HASH;
+  if (!ok){ $('#lgErr').hidden = false; $('#lgPw').value = ''; return; }
+  try { sessionStorage.setItem('arcade-admin', '1'); } catch(err) {}
+  $('#lgPw').value = ''; route();
+};
+function renderAdminCarte(){
+  $('#h1title').textContent = 'ESPACE ADMIN';
+  $('#lead').textContent = 'Choisis une classe : sa carte, puis touche un bloc pour voir le programme de chaque séance.';
+  $('#continuer').innerHTML = '<button class="btn ghost sm logout">Se déconnecter</button>';
+  $('#continuer .logout').onclick = () => { try { sessionStorage.removeItem('arcade-admin'); sessionStorage.removeItem('arcade-admin-classe'); } catch(e) {} location.href = location.pathname; };
+  const bar = $('#adminBar'); bar.hidden = false;
+  bar.innerHTML = CLASSES.map(k => `<button class="btn ghost sm" data-ac="${k}" aria-pressed="${k === adminClasse}">${k}</button>`).join('');
+  bar.onclick = e => { const b = e.target.closest('[data-ac]'); if (!b) return; setAdminClasse(b.dataset.ac); render(); };
+  $('#adminEnfants').hidden = false;
+  drawMap();
+}
 
-/* ---------- Menu intervenant : nouvel enfant ---------- */
+/* ---------- Admin : modifier les blocs (pictogramme, titre fun) et les séances (titre, résumé, mot du jour, étapes, image) ----------
+   Enregistré dans parcours-perso.js par le serveur local (python3 server.py), puis mis en ligne avec « Publier ». */
+const PERSO = () => JSON.parse(JSON.stringify(window.PARCOURS_PERSO || {}));
+const persoKey = n => n === 0 ? 'permis' : niveau + ':' + n;
+let EDIT_OK = null;   // le serveur local répond-il ?
+async function canEdit(){
+  if (EDIT_OK !== null) return EDIT_OK;
+  if (!LOCAL || !/^https?:/.test(location.protocol)) return EDIT_OK = false;
+  try { const r = await fetch('api/status', {cache:'no-store'}); EDIT_OK = r.ok; } catch(e) { EDIT_OK = false; }
+  return EDIT_OK;
+}
+async function savePerso(P){
+  const r = await fetch('api/perso', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(P)});
+  let j = {}; try { j = await r.json(); } catch(e) {}
+  if (!r.ok) throw new Error(j.error || ('Erreur ' + r.status));
+  location.reload();   // la page se recharge avec les nouveaux contenus (on reste dans l'admin)
+}
+function modal(html){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  ov.innerHTML = `<div class="panel edit">${html}<p class="err" hidden></p></div>`;
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  document.body.appendChild(ov);
+  ov.querySelectorAll('.close').forEach(b => b.onclick = () => ov.remove());
+  ov.fail = m => { const p = ov.querySelector('.err'); p.textContent = m; p.hidden = false; };
+  return ov;
+}
+const ROLabel = '<p class="small">Lecture seule : pour modifier, ouvre l\'admin sur ton ordinateur avec le serveur local lancé (python3 server.py).</p>';
+async function editBloc(b){
+  const ok = await canEdit(), B = (window.BLOCS || [])[b] || {};
+  const ov = modal(`<h2>${isProjetBloc(b) ? 'GRAND PROJET' : 'BLOC'} ${b + 1}</h2>
+    <p><b>Pictogramme</b></p>
+    <div class="picto-grid">${Object.keys(PICTO).map(k => `<button type="button" class="pk${k === B.picto ? ' on' : ''}" data-k="${k}" aria-label="${k}"><svg viewBox="0 0 24 24" width="34" height="34"><path d="${PICTO[k]}"/></svg></button>`).join('')}</div>
+    <label class="fl">Titre fun (CE2 et +)<input class="ac-input" name="fr" value="${esc(B.fr || '')}"></label>
+    <label class="fl">Titre en anglais<input class="ac-input" name="en" value="${esc(B.en || '')}"></label>
+    ${ok ? '' : ROLabel}
+    <div class="actions">${ok ? '<button class="btn go save">Enregistrer</button>' : ''}<button class="btn ghost close">Fermer</button></div>`);
+  let picto = B.picto;
+  ov.querySelector('.picto-grid').onclick = e => { const k = e.target.closest('[data-k]'); if (!k) return; picto = k.dataset.k; ov.querySelectorAll('.pk').forEach(x => x.classList.toggle('on', x === k)); };
+  const sv = ov.querySelector('.save'); if (sv) sv.onclick = async () => {
+    const P = PERSO(); P.blocs = P.blocs || {};
+    P.blocs[b] = {picto, fr: ov.querySelector('[name=fr]').value.trim(), en: ov.querySelector('[name=en]').value.trim()};
+    try { sv.disabled = true; await savePerso(P); } catch(err) { sv.disabled = false; ov.fail(err.message); }
+  };
+}
+const SPRITES = ['fusee', 'saturne', 'terre', 'mars', 'jupiter', 'asteroides', 'lune', 'savants', 'prof'];
+async function editSeance(n){
+  const ok = await canEdit(), s = info(n);
+  const ov = modal(`<h2>${n === 0 ? 'PERMIS DE LA SOURIS' : 'SÉANCE ' + n}</h2>
+    <label class="fl">Titre<input class="ac-input" name="titre" value="${esc(s.titre || '')}"></label>
+    <label class="fl">Résumé<textarea class="ac-input" name="resume" rows="4">${esc(s.resume || '')}</textarea></label>
+    <label class="fl">Mot du jour<input class="ac-input" name="mot" value="${esc(s.mot || '')}"></label>
+    ${(s.etapes || []).map((e, i) => `<label class="fl">Étape ${i + 1}<input class="ac-input" name="et${i}" value="${esc(e.nom || '')}"></label>`).join('')}
+    <label class="fl">Notions abordées (une par ligne)<textarea class="ac-input" name="notions" rows="5">${esc((s.notions || []).join('\n'))}</textarea></label>
+    <label class="fl">Compétences acquises (une par ligne)<textarea class="ac-input" name="competences" rows="6">${esc((s.competences || []).join('\n'))}</textarea></label>
+    <p><b>Image de la carte</b></p>
+    <div class="sprite-grid">
+      <button type="button" class="sp${!s.photo && !s.decorPerso ? ' on' : ''}" data-sp="">D'origine</button>
+      ${SPRITES.map(k => `<button type="button" class="sp${s.decorPerso === k ? ' on' : ''}" data-sp="${k}"><img src="${A[k]}" alt="${k}"></button>`).join('')}
+    </div>
+    <label class="fl">… ou importer une image (PNG, JPG, WEBP)<input type="file" name="img" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+    ${s.photo ? `<p class="small">Image importée : ${esc(s.photo)}</p>` : ''}
+    ${ok ? '' : ROLabel}
+    <div class="actions">${ok ? '<button class="btn go save">Enregistrer</button>' : ''}<button class="btn ghost close">Fermer</button></div>`);
+  let sprite = s.decorPerso || (s.photo ? null : '');
+  ov.querySelector('.sprite-grid').onclick = e => { const k = e.target.closest('[data-sp]'); if (!k) return; sprite = k.dataset.sp; ov.querySelectorAll('.sp').forEach(x => x.classList.toggle('on', x === k)); };
+  const sv = ov.querySelector('.save'); if (sv) sv.onclick = async () => {
+    const P = PERSO(); P.seances = P.seances || {};
+    const o = {titre: ov.querySelector('[name=titre]').value.trim(), resume: ov.querySelector('[name=resume]').value.trim(), mot: ov.querySelector('[name=mot]').value.trim(),
+               etapesNoms: (s.etapes || []).map((e, i) => ov.querySelector('[name=et' + i + ']').value.trim()),
+               notions: ov.querySelector('[name=notions]').value.split('\n').map(x => x.trim()).filter(Boolean),
+               competences: ov.querySelector('[name=competences]').value.split('\n').map(x => x.trim()).filter(Boolean)};
+    try {
+      sv.disabled = true;
+      const f = ov.querySelector('[name=img]').files[0];
+      if (f){
+        if (f.size > 5e6) throw new Error('Image trop lourde (5 Mo maximum).');
+        const r = await fetch('api/upload?name=' + encodeURIComponent(f.name), {method:'POST', headers:{'Content-Type': f.type || 'application/octet-stream'}, body:f});
+        const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Import impossible');
+        o.photo = j.url;
+      } else if (sprite === null && s.photo) o.photo = s.photo;
+      else if (sprite) o.decorPerso = sprite;
+      P.seances[persoKey(n)] = o;
+      await savePerso(P);
+    } catch(err) { sv.disabled = false; ov.fail(err.message); }
+  };
+}
+/* Les modifications de l'admin s'appliquent aux séances et aux blocs, au chargement de la page */
+(function applyPerso(){
+  const P = window.PARCOURS_PERSO || {};
+  const seanceDe = k => k === 'permis' ? window.PERMIS : (([niv, n]) => NIVEAUX[niv] && NIVEAUX[niv].seances.find(x => x.n === +n))(k.split(':'));
+  Object.entries(window.NOTIONS || {}).forEach(([k, o]) => { const s = seanceDe(k); if (s){ s.notions = (o.notions || []).slice(); s.competences = (o.competences || []).slice(); } });
+  Object.entries(P.blocs || {}).forEach(([b, o]) => { if (window.BLOCS && BLOCS[+b]) Object.assign(BLOCS[+b], o); });
+  Object.entries(P.seances || {}).forEach(([k, o]) => {
+    let s = null;
+    if (k === 'permis') s = window.PERMIS; else { const [niv, n] = k.split(':'); s = NIVEAUX[niv] && NIVEAUX[niv].seances.find(x => x.n === +n); }
+    if (!s) return;
+    ['titre', 'resume', 'mot'].forEach(f => { if (o[f]) { s[f] = o[f]; if (s.en) delete s.en[f]; } });
+    (o.etapesNoms || []).forEach((nm, i) => { if (nm && s.etapes && s.etapes[i]) s.etapes[i].nom = nm; });
+    if (Array.isArray(o.notions)) s.notions = o.notions;
+    if (Array.isArray(o.competences)) s.competences = o.competences;
+    delete s.photo; delete s.decorPerso;   // photo : image importée (« image » sert déjà à autre chose)
+    if (o.photo) s.photo = o.photo;
+    else if (o.decorPerso){ s.decorPerso = o.decorPerso; s.decor = [[o.decorPerso, 'left:8%;top:10%;width:34%'], ['prof', 'left:48%;top:18%;width:26%']]; }
+  });
+})();
+
+$('#backMap').onclick = () => go('carte');
+
+/* ---------- Écran de chargement façon console portable : la barre se remplit bloc par bloc, puis la séance s'ouvre ---------- */
+let gbCtx = null;
+function blip(f, ms = 45){
+  try { gbCtx = gbCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = gbCtx.createOscillator(), g = gbCtx.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.value = .035;
+    o.connect(g); g.connect(gbCtx.destination); o.start(); o.stop(gbCtx.currentTime + ms / 1000); } catch(e) {}
+}
+function loadSeance(s){
+  if (document.querySelector('.gb-load')) return;
+  const N = 16, ov = document.createElement('div'); ov.className = 'gb-load';
+  ov.innerHTML = `<div class="gb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="${esc(tr('loading'))}">
+      <div class="gb-screen">
+        <div class="gb-top">${s.n === 0 ? tr('permisTop') : tr('SEANCE') + ' ' + s.n}</div>
+        <img class="gb-prof" src="${A.prof}" alt="">
+        <div class="gb-title">${esc(F(s, 'titre'))}</div>
+        <div class="gb-bar">${'<i></i>'.repeat(N)}</div>
+        <div class="gb-txt">${tr('loading')}<span class="gb-cur">▮</span><b class="gb-pct">0%</b></div>
+      </div>
+      <div class="gb-brand">ARCADE<i>BOY</i></div>
+    </div>`;
+  document.body.appendChild(ov);
+  const cells = ov.querySelectorAll('.gb-bar i'), pct = ov.querySelector('.gb-pct'), gb = ov.querySelector('.gb');
+  const fast = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // on prépare la séance pendant que la barre avance (elle s'ouvrira plus vite)
+  const ready = Promise.race([fetch(s.url, {cache:'force-cache'}).catch(() => {}), new Promise(r => setTimeout(r, 4000))]);
+  let k = 0;
+  const step = () => {
+    if (k < N){
+      cells[k++].className = 'on'; const p = Math.round(100 * k / N);
+      pct.textContent = p + '%'; gb.setAttribute('aria-valuenow', p); blip(330 + k * 28);
+      setTimeout(step, fast ? 25 : 70 + Math.random() * 110 + (k === 6 || k === 11 ? 280 : 0));
+    } else ready.then(() => {
+      ov.classList.add('done'); blip(988, 90); setTimeout(() => blip(1319, 240), 110);
+      setTimeout(() => { location.href = s.url; }, fast ? 150 : 650);
+    });
+  };
+  setTimeout(step, fast ? 50 : 300);
+}
+
+/* ---------- Menu intervenant : réinit (nouvel enfant, ou enfant qui reprend à une séance) ---------- */
+function wipe(){
+  try { localStorage.removeItem(ENFANT_KEY); PERMIS_KEYS.forEach(k => localStorage.removeItem(k)); Object.values(NIVEAUX).forEach(N => { localStorage.removeItem(N.cahier); N.seances.forEach(s => s.cle && localStorage.removeItem(s.cle)); }); } catch(e) {}
+  enfant = null; ecran = 'carte';
+}
 $('#adultBtn').onclick = () => {
   const ov = document.createElement('div'); ov.className = 'overlay';
-  ov.innerHTML = `<div class="panel"><h2>MENU INTERVENANT</h2>
-    <p><b>Enfant :</b> ${esc(enfant ? enfant.prenom : '—')}${enfant && enfant.classe ? ' (' + esc(enfant.classe) + ')' : ''} · parcours ${esc(NIVEAUX[niveau].nom)}</p>
-    <p class="unl"></p>
-    <div class="actions"><button class="btn go unlock">Débloquer</button></div>
-    ${/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '<div class="actions"><a class="btn ghost" href="deploiement.html">Préparer le déploiement (voix + zip)</a></div>' : ''}
-    <p>« Changer d'enfant » efface le prénom, la classe et les points de toutes les séances sur cette tablette, puis revient à la page d'accueil. Les textes modifiés sont gardés.</p>
-    <div class="actions"><button class="btn reset">Changer d'enfant</button><button class="btn ghost close">Fermer</button></div>
-    <p class="confirm" hidden style="color:var(--pink)">Appuie encore sur « Changer d'enfant » pour confirmer.</p></div>`;
-  let armed = false;
-  ov.querySelector('.close').onclick = () => ov.remove();
-  /* Débloquer la séance suivante (sans condition) */
-  const nextLocked = () => SEANCES.find(s => s.n >= 2 && s.url && !isUnlocked(s.n));
-  const drawUnlock = () => {
-    const s = nextLocked(), u = SEANCES.filter(x => x.n >= 2 && isUnlocked(x.n)).map(x => x.n);
-    ov.querySelector('.unl').innerHTML = '<b>Séances débloquées :</b> ' + (u.length ? 'séance 1, ' + u.join(', ') : 'séance 1 seulement');
-    const b = ov.querySelector('.unlock'); b.hidden = !s; if (s) b.textContent = `Débloquer la séance ${s.n}`;
+  const home = () => {
+    const done = SEANCES.filter(s => isDone(s.n)).map(s => s.n), cur = current();
+    const curNom = cur ? (cur.n === 0 ? 'le Permis de la Souris' : 'la séance ' + cur.n) : '';
+    ov.innerHTML = `<div class="panel"><h2>MENU INTERVENANT</h2>
+      <p><b>Enfant :</b> ${esc(enfant ? enfant.prenom : '—')}${enfant && enfant.classe ? ' (' + esc(enfant.classe) + ')' : ''} · parcours ${esc(NIVEAUX[niveau].nom)}</p>
+      <p><b>Séances réussies :</b> ${done.length ? done.join(', ') : 'aucune'}. La séance suivante s'ouvre toute seule quand l'enfant réussit la précédente.</p>
+      ${LOCAL && cur ? `<div class="actions"><button class="btn valid">✓ Valider ${curNom} et passer à la suite</button></div>
+      <p class="small">Test, sur ton ordinateur seulement : la séance compte comme réussie avec tous les points.</p>` : ''}
+      ${LOCAL ? `<div class="actions"><a class="btn go" href="deploiement.html">Générer les voix et publier ▶</a></div>
+      <p class="small">Sur ton ordinateur seulement : génère les voix qui manquent, puis envoie le site sur GitHub pour le mettre en ligne.</p>` : ''}
+      <p>« Réinit » prépare la tablette pour un enfant : un nouvel enfant commence à la séance 1 ; un enfant qui a déjà commencé reprend à la séance de ton choix. Les textes modifiés sont gardés.</p>
+      <div class="actions"><button class="btn reset">Réinit</button><button class="btn ghost close">Fermer</button></div></div>`;
+    ov.querySelector('.close').onclick = () => ov.remove();
+    ov.querySelector('.reset').onclick = ask;
+    const vb = ov.querySelector('.valid');
+    if (vb) vb.onclick = () => {   // test en local : valider la séance en cours sans la jouer
+      const c2 = current(); if (!c2) return;
+      try {
+        if (c2.n === 0) localStorage.setItem('permisNiveauxFaits', JSON.stringify(['A', 'B', 'C']));
+        else { const c = C(), s = info(c2.n), m = s.max || 20; c.seances[c2.n] = {done:true, pts:m, max:m, t:Date.now(), test:true, reprise:true}; if (c.last && c.last.n === c2.n) delete c.last; localStorage.setItem(CAHIER_KEY, JSON.stringify(c)); }
+      } catch(e) {}
+      pickStart(); go('carte', null, true); home();
+    };
   };
-  ov.querySelector('.unlock').onclick = () => {
-    const s = nextLocked(); if (!s) return;
-    const c = C(); c.unlocked = c.unlocked || {}; c.unlocked[s.n] = true;
-    try { localStorage.setItem(CAHIER_KEY, JSON.stringify(c)); } catch(e) {}
-    sel = s.n; render(); drawUnlock();
+  const ask = () => {
+    ov.innerHTML = `<div class="panel"><h2>RÉINIT</h2>
+      <p style="font-size:24px;font-weight:700">C'est un nouvel enfant ?</p>
+      <p class="warn">La progression${enfant ? ' de ' + esc(enfant.prenom) : ''} sur cette tablette sera effacée.</p>
+      <div class="actions"><button class="btn go yes">Oui, il commence à zéro</button><button class="btn no">Non, il a déjà fait des séances</button></div>
+      <div class="actions"><button class="btn ghost back">◀ Annuler</button></div></div>`;
+    ov.querySelector('.yes').onclick = () => { wipe(); ov.remove(); showAccueil(null, false); };
+    ov.querySelector('.no').onclick = () => { wipe(); ov.remove(); showAccueil(null, true); };
+    ov.querySelector('.back').onclick = home;
   };
-  drawUnlock();
+  home();
   ov.onclick = e => { if (e.target === ov) ov.remove(); };
-  ov.querySelector('.reset').onclick = () => {
-    if (!armed){ armed = true; ov.querySelector('.confirm').hidden = false; return; }
-    try { localStorage.removeItem(ENFANT_KEY); localStorage.removeItem(LANGUE_KEY); langue = 'fr'; Object.values(NIVEAUX).forEach(N => { localStorage.removeItem(N.cahier); N.seances.forEach(s => s.cle && localStorage.removeItem(s.cle)); }); } catch(e) {}
-    ov.remove(); enfant = null; showAccueil(null);
-  };
   document.body.appendChild(ov);
 };
 
 /* Séance affichée au départ : celle en cours, sinon la prochaine à faire */
 function setNiveau(v){ niveau = v; SEANCES = NIVEAUX[v].seances; CAHIER_KEY = NIVEAUX[v].cahier; pickStart(); render(); }
-function pickStart(){ sel = 1; const c = C(); const n = c.last && !isDone(c.last.n) ? c.last.n : Array.from({length:TOTAL}, (_,i) => i+1).find(n => status(n) === 'open'); if (n) sel = n; }
+function pickStart(){ const cur = current(); sel = cur ? cur.n : 1; }
 pickStart();
-/* ---------- Page d'accueil : prénom + classe ---------- */
-let acClasse = null, acLangue = 'fr';
+
+/* ---------- Page d'accueil : prénom + classe (+ séance de reprise après un réinit) ---------- */
+let acClasse = null, acReprise = false, acSeance = null;
+function acSeances(){
+  const list = NIVEAUX[niveauDe(acClasse || '')].seances.filter(s => s.url);
+  if (acSeance && !list.some(s => s.n === acSeance)) acSeance = null;
+  $('#acSeances').innerHTML = list.map(s => `<button class="btn ghost" data-seance="${s.n}" aria-pressed="${s.n === acSeance}">${esc(tr('seance', langue))} ${s.n}</button>`).join('');
+}
 function acLabels(){
-  const l = acLangue;
+  const l = langue;
   $('#acTitle').textContent = tr('welcome', l); $('#acNameQ').textContent = tr('nameQ', l); $('#prenom').placeholder = tr('namePh', l);
-  $('#acClassQ').textContent = tr('classQ', l); $('#acGo').textContent = tr('go', l);
+  $('#acClassQ').textContent = tr('classQ', l); $('#acGo').textContent = tr('go', l); $('#acRepQ').textContent = tr('repQ', l); $('#acRepNote').textContent = tr('repNote', l);
   const u = $('#acClasses .unk'); if (u) u.textContent = tr('unknown', l);
-  $('#acLang').querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  const mb = $('#acClasses [data-classe="Maternelle"]'); if (mb) mb.textContent = tr('materLabel', l);
+  if (acReprise) acSeances();
   document.documentElement.lang = l;
 }
-function showAccueil(pre){
+function showAccueil(pre, reprise){
   document.querySelectorAll('#app > :not(header):not(#accueil)').forEach(e => e.hidden = true);
   $('#kid').hidden = true; $('#accueil').hidden = false;
   $('#acProf').src = A.prof;
   $('#prenom').value = pre ? pre.prenom : ''; acClasse = pre ? pre.classe : null;
+  acReprise = !!reprise; acSeance = null; $('#acReprise').hidden = !acReprise;
   $('#acClasses').innerHTML = CLASSES.map(k => `<button class="btn ghost" data-classe="${k}">${k}</button>`).join('') + '<button class="btn ghost unk" data-classe="">Je ne sais pas</button>';
-  const sync = () => { $('#acClasses').querySelectorAll('[data-classe]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.classe === acClasse))); $('#acGo').disabled = !$('#prenom').value.trim(); };
+  const sync = () => {
+    $('#acClasses').querySelectorAll('[data-classe]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.classe === acClasse)));
+    if (acReprise) acSeances();
+    $('#acGo').disabled = !$('#prenom').value.trim() || (acReprise && !acSeance);
+  };
   $('#acClasses').onclick = e => { const b = e.target.closest('[data-classe]'); if (!b) return; acClasse = b.dataset.classe; sync(); };
+  $('#acSeances').onclick = e => { const b = e.target.closest('[data-seance]'); if (!b) return; acSeance = +b.dataset.seance; sync(); };
   $('#prenom').oninput = sync;
   $('#prenom').onkeydown = e => { if (e.key === 'Enter' && !$('#acGo').disabled) $('#acGo').click(); };
-  acLangue = langue;
-  $('#acLang').onclick = e => { const b = e.target.closest('[data-lang]'); if (!b) return; acLangue = b.dataset.lang; acLabels(); };
   sync(); acLabels(); setTimeout(() => $('#prenom').focus(), 50);
 }
 $('#acGo').onclick = () => {
   const prenom = $('#prenom').value.trim(); if (!prenom) return;
   enfant = {prenom, classe: acClasse || ''};
-  langue = acLangue;
   try { localStorage.setItem(ENFANT_KEY, JSON.stringify(enfant)); localStorage.setItem(LANGUE_KEY, langue); } catch(e) {}
+  // Enfant qui reprend : les séances d'avant sont validées avec tous les points
+  const N = NIVEAUX[niveauDe(enfant.classe)];
+  if (acReprise && needsPermis()) try { localStorage.setItem('permisNiveauxFaits', JSON.stringify(['A', 'B', 'C'])); } catch(e) {}
+  if (acReprise && acSeance > 1){
+    const c = read(N.cahier) || {}; c.seances = c.seances || {};
+    N.seances.filter(s => s.n < acSeance).forEach(s => c.seances[s.n] = {done:true, pts:s.max || 20, max:s.max || 20, t:Date.now(), reprise:true});
+    try { localStorage.setItem(N.cahier, JSON.stringify(c)); } catch(e) {}
+  }
+  acReprise = false;
   $('#accueil').hidden = true;
-  document.querySelectorAll('#app > :not(header):not(#accueil)').forEach(e => e.hidden = false);
-  setNiveau(niveauDe(enfant.classe));
+  niveau = niveauDe(enfant.classe); SEANCES = N.seances; CAHIER_KEY = N.cahier; pickStart();
+  go('carte', null, true);   // après le prénom et la classe : l'écran PROGRESSION
 };
-if (enfant) render(); else showAccueil(null);
-window.addEventListener('pageshow', render);   // à jour quand on revient d'une séance
+route();
+window.addEventListener('pageshow', e => {   // retour depuis une séance : on enlève l'écran de chargement et on met à jour
+  document.querySelectorAll('.gb-load').forEach(x => x.remove());
+  if (e.persisted && $('#accueil').hidden){ fromHash(); render(); }
+});
 </script>
 </body>
 </html>

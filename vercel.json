@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    { "source": "/seance-1", "destination": "/seances/cp/seance-1/", "permanent": true },
+    { "source": "/seance-1/:path*", "destination": "/seances/cp/seance-1/:path*", "permanent": true },
+    { "source": "/seance-2", "destination": "/seances/cp/seance-2/", "permanent": true },
+    { "source": "/seance-2/:path*", "destination": "/seances/cp/seance-2/:path*", "permanent": true },
+    { "source": "/seance-3", "destination": "/seances/cp/seance-3/", "permanent": true },
+    { "source": "/seance-3/:path*", "destination": "/seances/cp/seance-3/:path*", "permanent": true },
+    { "source": "/cm", "destination": "/", "permanent": true },
+    { "source": "/cm/index.html", "destination": "/", "permanent": true },
+    { "source": "/cm/:path*", "destination": "/seances/cm/:path*", "permanent": true },
+    { "source": "/permis-souris", "destination": "/seances/permis-souris/", "permanent": true },
+    { "source": "/permis-souris/:path*", "destination": "/seances/permis-souris/:path*", "permanent": true }
+  ]
+}

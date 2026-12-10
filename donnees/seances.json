@@ -1,0 +1,44 @@
+[
+ {
+  "dir": "seances/cp/seance-1",
+  "langs": [
+   "fr",
+   "en"
+  ]
+ },
+ {
+  "dir": "seances/cm/seance-1",
+  "langs": [
+   "fr",
+   "en"
+  ]
+ },
+ {
+  "dir": "seances/cm/seance-2",
+  "langs": [
+   "fr",
+   "en"
+  ]
+ },
+ {
+  "dir": "seances/cm/seance-3",
+  "langs": [
+   "fr",
+   "en"
+  ]
+ },
+ {
+  "dir": "seances/cp/seance-2",
+  "langs": [
+   "fr",
+   "en"
+  ]
+ },
+ {
+  "dir": "seances/cp/seance-3",
+  "langs": [
+   "fr",
+   "en"
+  ]
+ }
+]
