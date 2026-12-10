@@ -1,6 +1,6 @@
 {
  "theme": {
-  "--nuit": "#041e6c",
+  "--nuit": "#031d6d",
   "--lavande-claire": "#e1e4f4",
   "arrondi": 1.3,
   "taille": 0.8
@@ -13,16 +13,10 @@
    "Générer les voix et publier ▶": "Publier ▶",
    "« ✎ Modifier » : titre, résumé, mot du jour, étapes, notions, compétences, image. « Contenu du jeu » : ce que dit le Professeur (script oral) et la vidéo de l'histoire. Pour les couleurs et les textes du site : le bouton « ✎ Éditeur » en bas à droite.": "« Modifier » : titre, résumé, mot du jour, étapes, notions, compétences, image. \n« Contenu du jeu » : ce que dit le Professeur (script oral) et la vidéo de l'histoire. Pour les couleurs et les textes du site : le bouton « ✎ Éditeur » en bas à droite.",
    "Contenu du jeu": "Tester le j",
-   "PÉRIODE 1": "",
-   "MA PROGRESSION": "Mon K",
-   "CONTENU · CM1 · CM2": "CONTENU · CM2",
-   "CONTENU · CP · CE1": "CONTENU · CP ·",
-   "réussi": "Réussi",
-   "à jouer": "En c",
-   "SÉANCE 3": "Kodequest_3",
-   "SÉANCE 4": "Kodequest_4"
+   "PÉRIODE 1": ""
   },
   "en": {}
  },
- "images": {}
+ "images": {},
+ "masques": {}
 }
