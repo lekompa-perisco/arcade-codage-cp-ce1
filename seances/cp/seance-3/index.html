@@ -591,7 +591,7 @@ try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.res 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 
 /* ---------- Cahier d'activités (page d'accueil commune à toutes les KodeQuests) ---------- */
-const SEANCE_N = 3, CAHIER_KEY = 'arcade-cahier', CAHIER_URL = '../../../index.html';
+const SEANCE_N = 3, CAHIER_KEY = (() => { try { const e = JSON.parse(localStorage.getItem('arcade-enfant') || 'null'); if (e && e.classe === 'CE1') return 'arcade-cahier-ce1'; } catch(_) {} return 'arcade-cahier'; })(), CAHIER_URL = '../../../index.html';
 function cahier(fn){ try { const c = JSON.parse(localStorage.getItem(CAHIER_KEY) || '{}') || {}; c.seances = c.seances || {}; fn(c); localStorage.setItem(CAHIER_KEY, JSON.stringify(c)); } catch(e) {} }
 /* Journal d'activité de l'enfant (lu dans l'espace admin, page de l'élève) : écrans ouverts, défis réussis, erreurs, fin de KodeQuest */
 function journal(e, d){ cahier(c => { const j = c.journal = c.journal || []; j.push({t:Date.now(), n:SEANCE_N, e, s:S.screen, d}); if (j.length > 1500) j.splice(0, j.length - 1500); }); }
@@ -605,7 +605,7 @@ if (SEANCE_N > 1 && !(LOCAL_TEST || ADMIN_TEST)){
   try { const c = JSON.parse(localStorage.getItem(CAHIER_KEY) || '{}') || {}; prevOk = Array.isArray(c.ouvertes) ? c.ouvertes.includes(SEANCE_N) : !!(c.seances && c.seances[SEANCE_N - 1] && c.seances[SEANCE_N - 1].done); } catch(e) { prevOk = true; }
   if (!prevOk){ location.replace(CAHIER_URL); throw new Error('KodeQuest pas encore ouverte'); }
 }
-if (SEANCE_N === 1 && !(LOCAL_TEST || ADMIN_TEST)){   // maternelles et CP : le Permis de la Souris d'abord
+if (false && SEANCE_N === 1 && !(LOCAL_TEST || ADMIN_TEST)){   // VERSION DE TEST : pas besoin du Permis pour la KodeQuest 1   // maternelles et CP : le Permis de la Souris d'abord
   let needP = false;
   try { const e = JSON.parse(localStorage.getItem('arcade-enfant') || 'null'), f = JSON.parse(localStorage.getItem('permisNiveauxFaits') || '[]') || [];
         needP = !!e && ['Maternelle', 'CP'].includes(e.classe) && !['A', 'B', 'C'].every(x => f.includes(x)); } catch(e) {}

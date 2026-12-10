@@ -236,6 +236,9 @@ const NIVEAUX = {
    picto : seq, loop, bug, cond, star, tap, box, radar, msg, puzzle, flow, robot, pad, trophy
    fr / en : titre fun affiché sous le bloc à partir du CE2 (en maternelle → CE1 : pictogramme seul)
    ===================================================================== */
+/* VERSION DE TEST : les CE1 jouent les 3 premières KodeQuests du CP (mêmes jeux, progression séparée dans arcade-cahier-ce1). */
+NIVEAUX.ce1.seances = NIVEAUX.cp.seances.filter(s => s.n <= 3);
+
 const BLOCS = [
   {picto:"seq",    fr:"En avant, marche !",        en:"Forward, march!"},
   {picto:"loop",   fr:"Encore et encore !",        en:"Again and again!"},

@@ -638,6 +638,7 @@ const periodeOuverte = p => p === 0 ? (!needsPermis() || permisDone()) : isDone(
 const isOpen = n => {
   if (!info(n).url) return false;
   if (n === 0) return true;
+  if (n <= 3) return true;   // VERSION DE TEST : les 3 premières KodeQuests sont ouvertes tout de suite
   const p = periodeDe(n);
   if (!periodeOuverte(p)) return false;
   if (n % 10 === 9) return clesPeriode(p).every(isDone);   // 1re KodeQuest du FabriKathon
@@ -1441,15 +1442,15 @@ function exerciceLocal(notions, famille){
   const sol = []; for (let x = dep[0]; x !== cib[0]; x += Math.sign(cib[0] - x)) sol.push(cib[0] > x ? 'd' : 'g'); for (let y = dep[1]; y !== cib[1]; y += Math.sign(cib[1] - y)) sol.push(cib[1] > y ? 'b' : 'h');
   return Object.assign(base, {type: 'grille', mode: 'ecrire', w: 5, h: 4, depart: dep, cible: cib, obstacles: [], solution: sol});
 }
-async function fabriquerExercice(c, st, N){
+async function fabriquerExercice(c, st, N, force){
   const A = analyseNotions(c);
-  let notions = [...new Set(A.notions.map(x => x.notion))];
+  let notions = force && force.notions && force.notions.length ? force.notions.slice() : [...new Set(A.notions.map(x => x.notion))];
   if (!notions.length){ const der = A.finies[A.finies.length - 1] || A.S.seances[0]; notions = der ? notionsDe(der, c) : []; }
   const famille = familleDe(c.classe);
   let exo = null;
   try { const r = await fetch('/api/exercice', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({notions, famille, classe: c.classe})}); if (r.ok) exo = await r.json(); } catch(e) {}
   if (!exo || !exo.type) exo = exerciceLocal(notions, famille);
-  Object.assign(exo, {genere: Date.now(), etat: 'a-faire', essais: 0});
+  Object.assign(exo, {genere: Date.now(), etat: 'a-faire', essais: 0}, force && force.pour ? {pour: force.pour, score: force.score} : {});
   const cah = cahierDe(st, N);
   if (cah.exercice){ const h = cah.exercices = cah.exercices || []; h.push(cah.exercice); if (h.length > 30) h.splice(0, h.length - 30); }
   cah.exercice = exo; st.set(N.cahier, JSON.stringify(cah));
@@ -1458,19 +1459,24 @@ async function fabriquerExercice(c, st, N){
   return exo;
 }
 let EXO_FAB = false;
-function verifierExercice(){   // un atelier vient d'être terminé : on prépare l'exercice de la prochaine connexion
+const SEUIL_EXO = 0.75;   // moins de 15/20 (75 %) à une KodeQuest : exercice de rattrapage avant la KodeQuest suivante
+function verifierExercice(){   // une KodeQuest vient d'être terminée avec moins de 15/20 : on prépare l'exercice tout de suite
   if (EXO_FAB || ADMIN || !enfant || !enfant.compte) return;
-  const c = C(), fin = Math.max(0, ...(c.journal || []).filter(x => x.e === 'fin').map(x => x.t)), g = c.exercice ? c.exercice.genere : 0;
-  if (!(fin > g)) return;
+  const c = C(), fins = (c.journal || []).filter(x => x.e === 'fin'), der = fins[fins.length - 1], g = c.exercice ? c.exercice.genere : 0;
+  if (!der || !(der.t > g)) return;
+  const d = der.d || {}, max = d.max || 20;
+  if (!(max > 0) || (d.pts || 0) / max >= SEUIL_EXO) return;
   const cpt = COMPTES.find(x => x && x.empreinte.slice(0, 16) === enfant.compte); if (!cpt) return;
+  const s = SEANCES.find(x => x.n === der.n) || {};
+  const notions = ((s.notions && s.notions.length) ? s.notions : [(((window.PROGRAMME || {})[niveau] || {})[der.n] || {}).notion]).filter(Boolean);
   EXO_FAB = true;
-  fabriquerExercice(cpt, STORE_LIVE, {seances: SEANCES, cahier: CAHIER_KEY}).catch(() => {}).finally(() => { EXO_FAB = false; });
+  fabriquerExercice(cpt, STORE_LIVE, {seances: SEANCES, cahier: CAHIER_KEY}, {notions, pour: der.n, score: (d.pts || 0) + ' / ' + max})
+    .then(() => render()).catch(() => {}).finally(() => { EXO_FAB = false; });
 }
 function exoBloquant(){
   if (ADMIN || !enfant || !enfant.compte) return null;
-  let t = 0; try { t = +sessionStorage.getItem(CONNEXION_KEY) || 0; } catch(e) {}
-  const e = C().exercice;
-  return e && e.etat !== 'reussi' && e.genere < t ? e : null;
+  const e = C().exercice;   // VERSION DE TEST : l'exercice bloque tout de suite (avant la KodeQuest suivante), pas à la connexion suivante
+  return e && e.etat !== 'reussi' ? e : null;
 }
 function majExo(fn){ const c = C(); if (!c.exercice) return; fn(c.exercice); try { localStorage.setItem(CAHIER_KEY, JSON.stringify(c)); } catch(e) {} }
 const FL = {h: [0, -1, '⬆️'], b: [0, 1, '⬇️'], g: [-1, 0, '⬅️'], d: [1, 0, '➡️']};

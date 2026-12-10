@@ -605,7 +605,7 @@ if (SEANCE_N > 1 && !(LOCAL_TEST || ADMIN_TEST)){
   try { const c = JSON.parse(localStorage.getItem(CAHIER_KEY) || '{}') || {}; prevOk = Array.isArray(c.ouvertes) ? c.ouvertes.includes(SEANCE_N) : !!(c.seances && c.seances[SEANCE_N - 1] && c.seances[SEANCE_N - 1].done); } catch(e) { prevOk = true; }
   if (!prevOk){ location.replace(CAHIER_URL); throw new Error('KodeQuest pas encore ouverte'); }
 }
-if (SEANCE_N === 1 && !(LOCAL_TEST || ADMIN_TEST)){   // maternelles et CP : le Permis de la Souris d'abord
+if (false && SEANCE_N === 1 && !(LOCAL_TEST || ADMIN_TEST)){   // VERSION DE TEST : pas besoin du Permis pour la KodeQuest 1   // maternelles et CP : le Permis de la Souris d'abord
   let needP = false;
   try { const e = JSON.parse(localStorage.getItem('arcade-enfant') || 'null'), f = JSON.parse(localStorage.getItem('permisNiveauxFaits') || '[]') || [];
         needP = !!e && ['Maternelle', 'CP'].includes(e.classe) && !['A', 'B', 'C'].every(x => f.includes(x)); } catch(e) {}
