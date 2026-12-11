@@ -274,7 +274,7 @@ def poser_voix(sdir, lang, url):
     (temps dans histoire-temps.json). L'original muet est gardé dans video/.muet/ (jamais publié) : si les voix
     changent, la vidéo est refaite à partir de lui à la publication suivante."""
     temps = read_json(os.path.join(sdir, 'histoire-temps.json'), {}).get(lang)
-    if not temps or not url.startswith('video/'): return None
+    if not temps or not url.startswith('video/') or not url.lower().endswith(('.mp4', '.m4v', '.mov', '.webm')): return None   # une animation HTML reçoit ses voix pendant la lecture
     fp = os.path.join(sdir, url)
     if not os.path.exists(fp): return None
     if not ffmpeg_bin(): raise RuntimeError('ffmpeg introuvable : installe-le (brew install ffmpeg) pour ajouter les voix aux vidéos')
@@ -447,14 +447,15 @@ class Handler(SimpleHTTPRequestHandler):
         with open(dest, 'wb') as fh: fh.write(data)
         return self.send_json({'url': 'donnees/images/' + os.path.basename(dest)})
     def upload_video(self, n):
-        """Vidéo de l'histoire importée depuis le Script oral → <séance>/video/<nom>.mp4 (lue en continu, jamais gardée en mémoire)."""
+        """Vidéo (ou animation HTML) de l'histoire importée depuis le Script oral → <séance>/video/<nom>.mp4 ou .html (lue en continu, jamais gardée en mémoire)."""
         if n <= 0: return self.send_json({'error': 'Fichier vide.'}, 400)
         if n > 95_000_000: return self.send_json({'error': 'Vidéo trop lourde (95 Mo maximum, limite de GitHub) : mets-la sur Vimeo et colle le lien.'}, 400)
         qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
         sdir = safe_dir(qs.get('dir', [''])[0])
         name = os.path.basename(qs.get('name', ['histoire.mp4'])[0]).lower()
         base, ext = os.path.splitext(name)
-        if ext not in ('.mp4', '.webm', '.m4v'): return self.send_json({'error': 'Format accepté : MP4 (ou WEBM).'}, 400)
+        if ext == '.htm': ext = '.html'
+        if ext not in ('.mp4', '.webm', '.m4v', '.html'): return self.send_json({'error': 'Formats acceptés : vidéo MP4 (ou WEBM), ou animation HTML.'}, 400)
         base = ''.join(c if c.isalnum() or c in '-_' else '-' for c in base).strip('-') or 'histoire'
         vdir = os.path.join(sdir, 'video'); os.makedirs(vdir, exist_ok=True)
         dest, i = os.path.join(vdir, base + ext), 1

@@ -542,6 +542,8 @@ a.btn{text-decoration:none}
 /* Vidéo de l'histoire */
 .vstage{background:#000}
 .vplayer{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:block}
+.hplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.hplayer .hplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
 .videopanel .vprev:empty{display:none}
 </style>
 <link rel="icon" href="/commun/marque/borne.svg" type="image/svg+xml">
@@ -2028,7 +2030,9 @@ function openMenu(){
 /* ---------- Démarrage ---------- */
 /* ---------- Vidéo de l'histoire (réglée dans l'espace admin : Script oral → Vidéo de l'histoire) ----------
    video.json (dans le dossier de la KeyQuest) : {"fr": {"url": "…"}, "en": {"url": "…"}}
-   url = lien Vimeo, lien vers un fichier MP4, ou fichier importé (video/xxx.mp4). Vide = dessin animé. */
+   url = lien Vimeo, lien vers un fichier MP4, ou fichier importé (video/xxx.mp4 ou video/xxx.html). Vide = dessin animé.
+   Une animation HTML est muette : la KeyQuest joue elle-même les voix du projet, chacune au début de sa réplique
+   (temps dans histoire-temps.json). */
 let VIDEO_PUB = {};
 const VIDEO_LS = 'arcade-video-' + (SEANCE_DIR || 'racine');
 const VIDEO_READY = Promise.race([
@@ -2047,8 +2051,34 @@ function vimeoEmbed(url){
   let hash = m[2] || ''; try { hash = hash || new URL(url).searchParams.get('h') || ''; } catch(e) {}
   return `https://player.vimeo.com/video/${m[1]}?${hash ? 'h=' + encodeURIComponent(hash) + '&' : ''}title=0&byline=0&portrait=0&dnt=1&api=1`;
 }
-const isVideoFile = url => /\.(mp4|webm|m4v|mov)(\?|#|$)/i.test(url || '');
+const isVideoFile = url => /\.(mp4|webm|m4v|mov|html?)(\?|#|$)/i.test(url || '');
+const isHtmlFile = url => /\.html?(\?|#|$)/i.test(url || '');
+let HIST_T = null;
+const histTemps = () => HIST_T || (HIST_T = fetch('histoire-temps.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}))); 
+/* Animation HTML (faite avec Claude Design, par exemple) : lancée par un clic, les voix du projet sont posées dessus. */
+function htmlPlayer(url, onEnd){
+  const box = h(`<div class="vplayer hplayer"><iframe title="${UE('ui_i_h')}" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin"></iframe>
+    <button class="btn go hplay">▶ ${UE('ui_i_h')}</button></div>`);
+  const f = $('iframe', box), btn = $('.hplay', box);
+  let run = 0;
+  btn.onclick = async () => {
+    const my = epoch, me = ++run; btn.hidden = true;
+    const tj = await histTemps(), tmap = tj[LANG] || tj.fr || {};
+    const lines = Object.entries(tmap).sort((a, b) => a[1] - b[1]);
+    const fin = (LANG in tj ? tj['fin_' + LANG] : tj.fin_fr) || ((lines.length ? lines[lines.length - 1][1] : 0) + 6);
+    const alive = () => my === epoch && me === run && box.isConnected;
+    f.onload = () => {
+      if (!alive()) return;
+      const t0 = performance.now();
+      lines.forEach(([id, t]) => setTimeout(() => { if (alive()) voice(id); }, Math.max(0, t * 1000 - (performance.now() - t0))));
+      setTimeout(() => { if (!alive()) return; onEnd(); btn.textContent = '↻ ' + UE('ui_i_h'); btn.hidden = false; }, fin * 1000 + 3000);
+    };
+    f.src = url + (url.includes('?') ? '&' : '?') + 'r=' + me;   // recharge : l'animation repart de zéro, avec les voix
+  };
+  return box;
+}
 function videoPlayer(url, onEnd){
+  if (isHtmlFile(url)) return htmlPlayer(url, onEnd);
   const vm = vimeoEmbed(url);
   if (vm){
     const f = h(`<iframe class="vplayer" src="${esc(vm)}" title="${UE('ui_i_h')}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`);
@@ -2105,11 +2135,11 @@ SCREENS.textes = () => {
   const root = screen.querySelector('.textes'); if (!root) return;
   const langName = LANG === 'en' ? 'anglais' : 'français';
   const p = h(`<div class="panel stack videopanel" style="gap:10px"><h2>VIDÉO DE L'HISTOIRE</h2>
-    <p class="small" style="margin:0">Remplace le dessin animé de l'étape « L'histoire du Professeur » par une vidéo (version ${langName}). Colle un <b>lien Vimeo</b> ou un <b>lien vers un fichier MP4</b>, ou importe un fichier MP4 depuis l'ordinateur. Laisse vide pour garder le dessin animé.</p>
+    <p class="small" style="margin:0">Remplace le dessin animé de l'étape « L'histoire du Professeur » par une vidéo (version ${langName}). Colle un <b>lien Vimeo</b> ou un <b>lien vers un fichier MP4</b>, ou importe depuis l'ordinateur une <b>vidéo MP4</b> ou une <b>animation HTML</b> (Claude Design…). Les voix du projet sont ajoutées toutes seules : à la publication pour une vidéo muette, pendant la lecture pour une animation HTML. Laisse vide pour garder le dessin animé.</p>
     <div class="row"><label class="sr" for="vidUrl">Lien de la vidéo</label><input id="vidUrl" class="tx-filter" style="flex:1;min-width:240px;max-width:none" placeholder="https://vimeo.com/123456789 ou https://…/histoire.mp4" autocomplete="off"></div>
     <div class="row">
       <button class="btn go vsave">Enregistrer la vidéo</button>
-      <label class="btn ghost vfile">Importer un MP4<input type="file" accept="video/mp4,video/webm,.mp4,.webm,.m4v" hidden></label>
+      <label class="btn ghost vfile">Importer un MP4 ou un HTML<input type="file" accept="video/mp4,video/webm,.mp4,.webm,.m4v,.html,.htm,text/html" hidden></label>
       <button class="btn ghost vdel">Revenir au dessin animé</button>
     </div>
     <div class="msg vstat" hidden></div>
@@ -2120,7 +2150,7 @@ SCREENS.textes = () => {
   const say = (t, cls='') => { st.hidden = !t; st.className = 'msg vstat ' + cls; st.textContent = t || ''; };
   const preview = () => {
     prev.innerHTML = ''; const u = inp.value.trim(); if (!u) return;
-    if (!vimeoEmbed(u) && !isVideoFile(u)){ say("Ce lien n'est ni un lien Vimeo ni un fichier vidéo (.mp4). Vérifie-le.", 'bad'); return; }
+    if (!vimeoEmbed(u) && !isVideoFile(u)){ say("Ce lien n'est ni un lien Vimeo, ni une vidéo (.mp4), ni une animation (.html). Vérifie-le.", 'bad'); return; }
     const box = h(`<div class="stage vstage" style="max-width:560px"></div>`); box.appendChild(videoPlayer(u, () => {})); prev.appendChild(box);
   };
   const store = async url => {
@@ -2135,7 +2165,7 @@ SCREENS.textes = () => {
   };
   $('.vsave', p).onclick = async () => {
     const u = inp.value.trim();
-    if (u && !vimeoEmbed(u) && !isVideoFile(u)) return say("Ce lien n'est ni un lien Vimeo ni un fichier vidéo (.mp4).", 'bad');
+    if (u && !vimeoEmbed(u) && !isVideoFile(u)) return say("Ce lien n'est ni un lien Vimeo, ni une vidéo (.mp4), ni une animation (.html).", 'bad');
     if (await store(u)) say(u ? 'Vidéo enregistrée : elle remplace le dessin animé. Pense à publier le site.' : 'Dessin animé rétabli.', 'good');
     preview();
   };
@@ -2151,7 +2181,7 @@ SCREENS.textes = () => {
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || ('Erreur ' + r.status));
       inp.value = j.url;
-      if (await store(j.url)) say('Vidéo importée et enregistrée : elle remplace le dessin animé. Pense à publier le site.', 'good');
+      if (await store(j.url)) say((isHtmlFile(j.url) ? 'Animation importée' : 'Vidéo importée') + ' et enregistrée : elle remplace le dessin animé. Pense à publier le site.', 'good');
       preview();
     } catch(err) { say("Import impossible : " + err.message + " (le serveur local est-il lancé ?)", 'bad'); }
   };
