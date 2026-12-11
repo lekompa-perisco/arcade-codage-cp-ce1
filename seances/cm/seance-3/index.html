@@ -2067,11 +2067,40 @@ function htmlPlayer(url, onEnd){
     const lines = Object.entries(tmap).sort((a, b) => a[1] - b[1]);
     const fin = (LANG in tj ? tj['fin_' + LANG] : tj.fin_fr) || ((lines.length ? lines[lines.length - 1][1] : 0) + 6);
     const alive = () => my === epoch && me === run && box.isConnected;
+    /* Départ commun de l'image et des voix. Une animation Claude Design (scène « om ») est pilotée seconde par seconde
+       par la KeyQuest : elle ne peut pas prendre d'avance ni de retard sur les voix, même si elle met du temps à charger. */
+    const lancer = scene => {
+      if (!alive()) return;
+      const t0 = performance.now(), dur = scene ? (+scene.getAttribute('data-om-exportable-video-with-duration-secs') || fin + 3) : fin + 3;
+      lines.forEach(([id, t]) => setTimeout(() => { if (alive()) voice(id); }, Math.max(0, t * 1000 - (performance.now() - t0))));
+      if (scene){
+        const tick = () => {
+          if (!alive()) return;
+          const t = Math.min(dur, (performance.now() - t0) / 1000);
+          scene.dispatchEvent(new CustomEvent('data-om-seek-to-time-frame', {detail: {time: t, playing: t < dur}}));
+          if (t < dur) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+      setTimeout(() => { if (!alive()) return; onEnd(); btn.textContent = '↻ ' + UE('ui_i_h'); btn.hidden = false; }, dur * 1000);
+    };
     f.onload = () => {
       if (!alive()) return;
-      const t0 = performance.now();
-      lines.forEach(([id, t]) => setTimeout(() => { if (alive()) voice(id); }, Math.max(0, t * 1000 - (performance.now() - t0))));
-      setTimeout(() => { if (!alive()) return; onEnd(); btn.textContent = '↻ ' + UE('ui_i_h'); btn.hidden = false; }, fin * 1000 + 3000);
+      let n = 0;
+      const attendre = () => {   // une animation Claude Design se prépare quelques secondes avant d'exister
+        if (!alive()) return;
+        let doc = null; try { doc = f.contentDocument; } catch(e) {}
+        const scene = doc && doc.querySelector('svg[data-om-exportable-video-with-duration-secs]');
+        if (scene){
+          const st = doc.createElement('style');   // cache la barre de lecture de Claude Design
+          st.textContent = 'div[data-om-starter] > div:last-child:not(:first-child){display:none!important}';
+          doc.head.appendChild(st);
+          return lancer(scene);
+        }
+        if (++n > 100 || (doc && n > 6 && !doc.querySelector('x-dc, script[src*="support.js"]'))) return lancer(null);   // simple page HTML : départ tout de suite
+        setTimeout(attendre, 200);
+      };
+      attendre();
     };
     f.src = url + (url.includes('?') ? '&' : '?') + 'r=' + me;   // recharge : l'animation repart de zéro, avec les voix
   };
