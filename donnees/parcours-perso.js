@@ -24,7 +24,7 @@ window.PARCOURS_PERSO = {
     "Utiliser le clic droit et la molette",
     "Se servir de l'ordinateur en autonomie pour la suite du parcours"
    ],
-   "decorPerso": "saturne"
+   "photo": "donnees/images/cp-permis-souris.png"
   },
   "cp:1": {
    "titre": "Le voyage du Professeur Pile Poil",
@@ -160,6 +160,31 @@ window.PARCOURS_PERSO = {
     "Savoir comment voyageait le courrier autrefois"
    ],
    "photo": "donnees/images/ce1-seance-3.png"
+  },
+  "cp:3": {
+   "titre": "Les piles du cockpit",
+   "resume": "La nuit tombe et le cockpit de la fusée est tout noir : les piles sont vides ! Ramasse les piles neuves en chemin avant de revenir à la fusée, étape par étape.",
+   "mot": "ÉTAPE",
+   "etapesNoms": [
+    "La devinette : le bon chemin",
+    "Défi 1 · Une pile",
+    "Défi 2 · Deux piles et un rocher",
+    "Défi 3 · La flèche oubliée",
+    "La grande chasse aux piles"
+   ],
+   "notions": [
+    "Découper un problème en étapes",
+    "Point de passage : aller d'abord à la pile, ensuite à la fusée",
+    "L'ordre des étapes compte",
+    "Bug : une flèche oubliée"
+   ],
+   "competences": [
+    "Planifier un trajet en plusieurs étapes",
+    "Passer par plusieurs points de passage en évitant les obstacles",
+    "Compléter un programme auquel il manque une flèche",
+    "Écrire un programme long sans se perdre, étape par étape"
+   ],
+   "photo": "donnees/images/cp-seance-3.png"
   }
  },
  "cles": {
