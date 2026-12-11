@@ -9,3 +9,4 @@ __pycache__/
 
 # originaux muets des vidéos (les voix y sont ajoutées à la publication)
 .muet/
+.progression.json

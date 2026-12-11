@@ -16,12 +16,13 @@ Le push utilise ta configuration git habituelle (clé SSH du Mac) : lance le ser
 La clé reste sur ton ordinateur : elle n'est jamais envoyée au navigateur, ni mise dans le zip.
 Aucune installation n'est nécessaire (Python 3 suffit).
 """
-import hashlib, json, os, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request, zipfile
+import hashlib, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request, zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = int(os.environ.get('PORT', '8000'))
 SETTINGS = os.path.join(ROOT, '.arcade-voix.json')
+PROGRESSION = os.path.join(ROOT, '.progression.json')   # sauvegardes des enfants quand le site tourne en local
 ZIP_NAME = 'arcade-site.zip'
 EXCLUDE = {'server.py', ZIP_NAME, 'deploiement.html'}
 
@@ -429,6 +430,7 @@ class Handler(SimpleHTTPRequestHandler):
             if path == '/api/upload': return self.upload(n)
             if path == '/api/upload_video': return self.upload_video(n)
             body = json.loads(self.rfile.read(n) or b'{}') if n else {}
+            if path == '/api/progression': return self.progression_post(body)
             return self.api_post(path, body)
         except Exception as e:
             return self.send_json({'error': str(e)}, 400)
@@ -446,6 +448,24 @@ class Handler(SimpleHTTPRequestHandler):
         data = self.rfile.read(n)
         with open(dest, 'wb') as fh: fh.write(data)
         return self.send_json({'url': 'donnees/images/' + os.path.basename(dest)})
+    # sauvegarde de la progression des enfants, en local (en ligne : api/progression.js sur Vercel)
+    def progression_get(self):
+        qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query); db = read_json(PROGRESSION, {})
+        if qs.get('tous'):
+            h = re.search(r"ADMIN_HASH = '([0-9a-f]{64})'", open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read())
+            if not h or hashlib.sha256((self.headers.get('x-admin') or '').encode()).hexdigest() != h.group(1):
+                return self.send_json({'error': "Réservé à l'espace admin."}, 403)
+            return self.send_json(db)
+        return self.send_json(db.get(qs.get('compte', [''])[0]) or {'t': 0, 'data': None})
+    def progression_post(self, b):
+        cid = str(b.get('compte', ''))
+        ids = {c.get('empreinte', '')[:16] for c in lire_comptes()}
+        if not re.fullmatch(r'[0-9a-f]{16}', cid) or cid not in ids: return self.send_json({'error': 'Compte inconnu.'}, 403)
+        with _file_lock:
+            db = read_json(PROGRESSION, {}); t = b.get('t') or time.time() * 1000
+            if (db.get(cid) or {}).get('t', 0) > t: return self.send_json({'ok': True, 'ignore': True})
+            db[cid] = {'t': t, 'data': b.get('data') or {}}; write_json(PROGRESSION, db)
+        return self.send_json({'ok': True, 't': t})
     def upload_video(self, n):
         """Vidéo (ou animation HTML) de l'histoire importée depuis le Script oral → <séance>/video/<nom>.mp4 ou .html (lue en continu, jamais gardée en mémoire)."""
         if n <= 0: return self.send_json({'error': 'Fichier vide.'}, 400)
@@ -507,6 +527,7 @@ class Handler(SimpleHTTPRequestHandler):
         return True
     def api_get(self, path):
         d, lang = self.q()
+        if path == '/api/progression': return self.progression_get()
         if path == '/api/status': return self.send_json({'key': bool(api_key()), 'voice_id': voice_for(lang), 'voice_fr': voice_for('fr'), 'voice_en': voice_for('en'), 'model': MODEL()})
         if path == '/api/voices':
             key = api_key()

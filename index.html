@@ -446,6 +446,7 @@ details.fe-s[open] > summary b::before{content:'▾ '}
 </style>
 <link rel="icon" href="/commun/marque/borne.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/commun/arcade-theme.css">
+<script src="/commun/sauvegarde.js"></script>
 <script src="/commun/editeur.js"></script>
 </head>
 <body>
@@ -1056,11 +1057,25 @@ function route(){
   if (!$('#accueil').hidden || !$('#entree').hidden) return;
   fromHash(); render();
 }
+/* Espace admin : récupère la progression de tous les enfants sauvegardée en ligne (onglet Élèves), quel que soit l'appareil utilisé. */
+async function recupererTous(pw){
+  if (!window.Sauvegarde) return;
+  try {
+    const tous = await Sauvegarde.tout(pw); let n = 0;
+    Object.entries(tous).forEach(([id, v]) => {
+      if (!v || !v.data || (enfant && enfant.compte === id)) return;
+      if (v.t <= +(localStorage.getItem('arcade-sync-' + id) || 0)) return;
+      localStorage.setItem(PROFIL(id), JSON.stringify(v.data)); localStorage.setItem('arcade-sync-' + id, String(v.t)); n++;
+    });
+    if (n && ADMIN && location.hash.startsWith('#admin')) render();
+  } catch(e) {}
+}
 $('#loginForm').onsubmit = async e => {
   e.preventDefault();
   const ok = $('#lgId').value.trim().toLowerCase() === ADMIN_ID && await sha256($('#lgPw').value) === ADMIN_HASH;
   if (!ok){ $('#lgErr').hidden = false; $('#lgPw').value = ''; return; }
   try { sessionStorage.setItem('arcade-admin', '1'); } catch(err) {}
+  recupererTous($('#lgPw').value);   // la progression de tous les enfants, enregistrée en ligne
   window.dispatchEvent(new Event('arcade-admin'));   // affiche le bouton « ✎ Éditeur » sans recharger la page
   $('#lgPw').value = ''; route();
 };
@@ -1843,7 +1858,7 @@ function viderProgression(){ try { clesProgression().forEach(k => localStorage.r
 function reprendreProgression(id){
   try { const snap = JSON.parse(localStorage.getItem(PROFIL(id)) || '{}') || {}; Object.entries(snap).forEach(([k, v]) => localStorage.setItem(k, v)); } catch(e) {}
 }
-function deconnecter(){ rangerProgression(); viderProgression(); enfant = null; ecran = 'carte'; showEntree(); }
+function deconnecter(){ if (window.Sauvegarde) Sauvegarde.envoyer(); rangerProgression(); viderProgression(); enfant = null; ecran = 'carte'; showEntree(); }
 /* Remise à zéro d'un compte sur toutes les tablettes : ajouter "remise": "<date>" à sa ligne dans donnees/comptes.js.
    Chaque appareil efface une fois la progression de ce compte (puis retient la date pour ne pas recommencer). */
 (function appliquerRemises(){
@@ -1904,11 +1919,13 @@ $('#enForm').onsubmit = async e => {
   }
   const id = emp.slice(0, 16);
   if (!(enfant && enfant.compte === id)){   // autre enfant : on range sa progression et on reprend celle de ce compte
+    if (window.Sauvegarde) Sauvegarde.envoyer();
     rangerProgression(); viderProgression(); reprendreProgression(id);
   }
   if (c.permis && !read('permisNiveauxFaits') && !read('permisRetire')) try { localStorage.setItem('permisNiveauxFaits', JSON.stringify(['A', 'B', 'C'])); } catch(err) {}   // comptes test : Permis déjà validé
   enfant = {prenom: c.prenom, classe: c.classe || '', compte: id};
   try { localStorage.setItem(ENFANT_KEY, JSON.stringify(enfant)); localStorage.setItem(LANGUE_KEY, langue); } catch(err) {}
+  if (window.Sauvegarde) await Sauvegarde.recuperer();   // son travail fait sur un autre ordinateur ou une autre tablette
   $('#entree').hidden = true;
   const N = NIVEAUX[niveauDe(enfant.classe)];
   niveau = niveauDe(enfant.classe); SEANCES = N.seances; CAHIER_KEY = N.cahier; pickStart();
