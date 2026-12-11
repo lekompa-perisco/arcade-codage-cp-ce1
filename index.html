@@ -1844,6 +1844,22 @@ function reprendreProgression(id){
   try { const snap = JSON.parse(localStorage.getItem(PROFIL(id)) || '{}') || {}; Object.entries(snap).forEach(([k, v]) => localStorage.setItem(k, v)); } catch(e) {}
 }
 function deconnecter(){ rangerProgression(); viderProgression(); enfant = null; ecran = 'carte'; showEntree(); }
+/* Remise à zéro d'un compte sur toutes les tablettes : ajouter "remise": "<date>" à sa ligne dans donnees/comptes.js.
+   Chaque appareil efface une fois la progression de ce compte (puis retient la date pour ne pas recommencer). */
+(function appliquerRemises(){
+  let recharger = false;
+  COMPTES.forEach(c => {
+    if (!c || !c.remise || !c.empreinte) return;
+    const id = c.empreinte.slice(0, 16), k = 'arcade-remise-' + id;
+    try {
+      if (localStorage.getItem(k) === String(c.remise)) return;
+      localStorage.removeItem(PROFIL(id));
+      if (enfant && enfant.compte === id){ viderProgression(); recharger = true; }
+      localStorage.setItem(k, String(c.remise));
+    } catch(e) {}
+  });
+  if (recharger) location.reload();
+})();
 
 let enCode = '';
 function enDots(){ $('#enDots').querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i < enCode.length)); $('#enOk').disabled = enCode.length !== 4 || !$('#enPrenom').value.trim(); }
