@@ -1,16 +1,16 @@
-# KodeQuest 2 (CP) · « Les ailerons perdus »
+# KeyQuest 2 (CP) · « Les ailerons perdus »
 ## Déroulé exact du dessin animé, pour générer la vidéo par IA
 
 **Durée : 34 s** (0:30,6 d'histoire, puis 3 s sur l'image finale).
-Ce déroulé reprend **exactement** ce que joue la KodeQuest : mêmes répliques, mêmes temps, mêmes actions.
+Ce déroulé reprend **exactement** ce que joue la KeyQuest : mêmes répliques, mêmes temps, mêmes actions.
 
-**Audio** : utilise ta piste. Les temps ci-dessous sont ceux de la KodeQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
+**Audio** : utilise ta piste. Les temps ci-dessous sont ceux de la KeyQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
 
 ---
 
 ## 1. Style
 
-Même style que la KodeQuest 1 CP : dessin animé 3D « low poly » (facettes comme du papier plié). La bible de style complète et les images de référence sont dans [`../animation-kodequest1/script-animation.md`](../animation-kodequest1/script-animation.md) et [`../animation-kodequest1/references/`](../animation-kodequest1/references/).
+Même style que la KeyQuest 1 CP : dessin animé 3D « low poly » (facettes comme du papier plié). La bible de style complète et les images de référence sont dans [`../animation-kodequest1/script-animation.md`](../animation-kodequest1/script-animation.md) et [`../animation-kodequest1/references/`](../animation-kodequest1/references/).
 Donne `professeur-low-poly-pied.jpg` comme image de référence pour chaque plan.
 
 **Univers de cet épisode** : Un grand parc sur Terre, en plein jour : herbe verte, arbres, gros rochers gris. La fusée blanche posée dans l'herbe.
@@ -45,7 +45,7 @@ Décor : Le parc vu un peu de haut.
 | 4 | 0:21,0 → 0:26,4 | Les 3 ailerons rouges sont dans l'herbe. Trois **gros rochers** apparaissent (« pop ») entre le Professeur et les ailerons. Il montre un rocher du doigt et fait « non » de la tête, puis montre qu'il faut le contourner. | **s3_a** · « Ils sont tombés dans le parc. Mais attention : je ne peux pas marcher sur les rochers. Il faut passer à côté ! » |
 | 5 | 0:26,7 → 0:30,4 | Il se tourne vers la caméra, mains jointes, et demande de l'aide aux enfants. | **s3_b** · « Kompagnon, aide-moi à programmer mon chemin pour retrouver mes trois ailerons ! » |
 
-| Fin | 0:30,6 → 0:33,6 | Le Professeur dans le parc à côté de sa fusée sans ailerons, qui se balance doucement en attendant. (Dans la KodeQuest, le bouton pour commencer apparaît ici : ne pas le mettre dans la vidéo.) | — |
+| Fin | 0:30,6 → 0:33,6 | Le Professeur dans le parc à côté de sa fusée sans ailerons, qui se balance doucement en attendant. (Dans la KeyQuest, le bouton pour commencer apparaît ici : ne pas le mettre dans la vidéo.) | — |
 
 ---
 
@@ -68,9 +68,9 @@ Fin. [3 s] `The professor in the park next to his rocket without fins, gently sw
 2. **Animation** : image → vidéo, de la durée indiquée. Les plans de plus de 8 s peuvent se faire en 2 clips.
 3. **Montage** sur ta piste audio : cale le début de chaque plan sur le début de sa réplique, ajoute musique et bruitages.
 4. **Export** : MP4, 1920×1080, 25 images/s, moins de 50 Mo.
-5. **Mise en ligne** : mets la vidéo dans `seances/cp/seance-2/video/` (ou sur Vimeo), puis écris dans `seances/cp/seance-2/video.json` : `{"fr": {"url": "video/kodequest.mp4"}}` (ou le lien Vimeo, comme pour la KodeQuest 1 CP). La vidéo remplace alors le dessin animé.
+5. **Mise en ligne** : mets la vidéo dans `seances/cp/seance-2/video/` (ou sur Vimeo), puis écris dans `seances/cp/seance-2/video.json` : `{"fr": {"url": "video/kodequest.mp4"}}` (ou le lien Vimeo, comme pour la KeyQuest 1 CP). La vidéo remplace alors le dessin animé.
 
-### Temps exacts de chaque réplique (dans la KodeQuest)
+### Temps exacts de chaque réplique (dans la KeyQuest)
 
 | Réplique | Début | Fin |
 |---|---|---|
@@ -80,4 +80,4 @@ Fin. [3 s] `The professor in the park next to his rocket without fins, gently sw
 | s3_a | 21,0 s | 26,4 s |
 | s3_b | 26,7 s | 30,4 s |
 
-Ces temps ont été mesurés en jouant le dessin animé de la KodeQuest avec ses vraies voix (une pause de 0,25 s après chaque réplique).
+Ces temps ont été mesurés en jouant le dessin animé de la KeyQuest avec ses vraies voix (une pause de 0,25 s après chaque réplique).

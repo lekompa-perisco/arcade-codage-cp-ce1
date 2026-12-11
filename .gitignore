@@ -6,3 +6,6 @@ dist/
 .arcade-voix.json
 arcade-site.zip
 __pycache__/
+
+# originaux muets des vidéos (les voix y sont ajoutées à la publication)
+.muet/

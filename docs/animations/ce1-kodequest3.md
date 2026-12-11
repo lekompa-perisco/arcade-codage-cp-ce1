@@ -1,10 +1,10 @@
-# KodeQuest 3 (CE1) · « L'itinéraire du facteur »
+# KeyQuest 3 (CE1) · « L'itinéraire du facteur »
 ## Déroulé exact du dessin animé, pour générer la vidéo par IA
 
 **Durée : 35 s** (0:31,6 d'histoire, puis 3 s sur l'image finale).
-Ce déroulé reprend **exactement** ce que joue la KodeQuest : mêmes répliques, mêmes temps, mêmes actions.
+Ce déroulé reprend **exactement** ce que joue la KeyQuest : mêmes répliques, mêmes temps, mêmes actions.
 
-**Audio** : utilise ta piste. Les temps ci-dessous sont ceux de la KodeQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
+**Audio** : utilise ta piste. Les temps ci-dessous sont ceux de la KeyQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
 
 Colette est un **nouveau personnage** : génère d'abord une image de référence d'elle seule (prompt : `friendly postwoman in a blue uniform and cap with a big yellow satchel, low-poly faceted style, full body, plain background`) et donne-la à l'outil pour chaque plan où elle apparaît, comme pour le Professeur.
 
@@ -12,7 +12,7 @@ Colette est un **nouveau personnage** : génère d'abord une image de référenc
 
 ## 1. Style
 
-Même style que la KodeQuest 1 CP : dessin animé 3D « low poly » (facettes comme du papier plié). La bible de style complète et les images de référence sont dans [`../animation-kodequest1/script-animation.md`](../animation-kodequest1/script-animation.md) et [`../animation-kodequest1/references/`](../animation-kodequest1/references/).
+Même style que la KeyQuest 1 CP : dessin animé 3D « low poly » (facettes comme du papier plié). La bible de style complète et les images de référence sont dans [`../animation-kodequest1/script-animation.md`](../animation-kodequest1/script-animation.md) et [`../animation-kodequest1/references/`](../animation-kodequest1/references/).
 Donne `professeur-low-poly-pied.jpg` comme image de référence pour chaque plan.
 
 **Univers de cet épisode** : Un quartier de petite ville en plein jour : maisons, **La Poste** (bâtiment jaune avec le logo), boîtes aux lettres. **Colette, la factrice** : uniforme bleu, casquette, grande sacoche jaune.
@@ -48,7 +48,7 @@ Décor : Même rue.
 | 5 | 0:24,1 → 0:27,3 | Le Professeur pointe un « ? », une flèche vient se placer dedans et la case devient verte ✓. | **s3_a** · « Un bon programmeur trouve l'erreur, et la répare. C'est déboguer ! » |
 | 6 | 0:27,5 → 0:31,3 | Le Professeur et Colette se tournent vers la caméra et demandent de l'aide aux enfants. | **s3_b** · « Kompagnon, aide-nous à réparer l'itinéraire, et à retrouver les trois lettres ! » |
 
-| Fin | 0:31,6 → 0:34,6 | Le Professeur devant la Poste, qui se balance en attendant. (Dans la KodeQuest, le bouton pour commencer apparaît ici : ne pas le mettre dans la vidéo.) | — |
+| Fin | 0:31,6 → 0:34,6 | Le Professeur devant la Poste, qui se balance en attendant. (Dans la KeyQuest, le bouton pour commencer apparaît ici : ne pas le mettre dans la vidéo.) | — |
 
 ---
 
@@ -72,9 +72,9 @@ Fin. [3 s] `The professor in front of the post office, gently swaying, waiting.`
 2. **Animation** : image → vidéo, de la durée indiquée. Les plans de plus de 8 s peuvent se faire en 2 clips.
 3. **Montage** sur ta piste audio : cale le début de chaque plan sur le début de sa réplique, ajoute musique et bruitages.
 4. **Export** : MP4, 1920×1080, 25 images/s, moins de 50 Mo.
-5. **Mise en ligne** : mets la vidéo dans `seances/ce1/seance-3/video/` (ou sur Vimeo), puis écris dans `seances/ce1/seance-3/video.json` : `{"fr": {"url": "video/kodequest.mp4"}}` (ou le lien Vimeo, comme pour la KodeQuest 1 CP). La vidéo remplace alors le dessin animé.
+5. **Mise en ligne** : mets la vidéo dans `seances/ce1/seance-3/video/` (ou sur Vimeo), puis écris dans `seances/ce1/seance-3/video.json` : `{"fr": {"url": "video/kodequest.mp4"}}` (ou le lien Vimeo, comme pour la KeyQuest 1 CP). La vidéo remplace alors le dessin animé.
 
-### Temps exacts de chaque réplique (dans la KodeQuest)
+### Temps exacts de chaque réplique (dans la KeyQuest)
 
 | Réplique | Début | Fin |
 |---|---|---|
@@ -85,4 +85,4 @@ Fin. [3 s] `The professor in front of the post office, gently swaying, waiting.`
 | s3_a | 24,1 s | 27,3 s |
 | s3_b | 27,5 s | 31,3 s |
 
-Ces temps ont été mesurés en jouant le dessin animé de la KodeQuest avec ses vraies voix (une pause de 0,25 s après chaque réplique).
+Ces temps ont été mesurés en jouant le dessin animé de la KeyQuest avec ses vraies voix (une pause de 0,25 s après chaque réplique).

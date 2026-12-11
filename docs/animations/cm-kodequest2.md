@@ -1,16 +1,16 @@
-# KodeQuest 2 (CM1-CM2) · « Les lunes de Jupiter »
+# KeyQuest 2 (CM1-CM2) · « Les lunes de Jupiter »
 ## Déroulé exact du dessin animé, pour générer la vidéo par IA
 
 **Durée : 48 s** (0:44,8 d'histoire, puis 3 s sur l'image finale).
-Ce déroulé reprend **exactement** ce que joue la KodeQuest : mêmes répliques, mêmes temps, mêmes actions.
+Ce déroulé reprend **exactement** ce que joue la KeyQuest : mêmes répliques, mêmes temps, mêmes actions.
 
-**Audio** : utilise ta piste. Les temps ci-dessous sont ceux de la KodeQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
+**Audio** : utilise ta piste. Les temps ci-dessous sont ceux de la KeyQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
 
 ---
 
 ## 1. Style
 
-Même style que la KodeQuest 1 CP : dessin animé 3D « low poly » (facettes comme du papier plié). La bible de style complète et les images de référence sont dans [`../animation-kodequest1/script-animation.md`](../animation-kodequest1/script-animation.md) et [`../animation-kodequest1/references/`](../animation-kodequest1/references/).
+Même style que la KeyQuest 1 CP : dessin animé 3D « low poly » (facettes comme du papier plié). La bible de style complète et les images de référence sont dans [`../animation-kodequest1/script-animation.md`](../animation-kodequest1/script-animation.md) et [`../animation-kodequest1/references/`](../animation-kodequest1/references/).
 Donne `professeur-low-poly-pied.jpg` comme image de référence pour chaque plan.
 
 **Univers de cet épisode** : L'espace près de **Jupiter** (énorme planète à bandes orange et beige, avec des lunes), puis le labo dans l'espace.
@@ -46,7 +46,7 @@ Décor : Le labo, grand écran « MESSAGE DE LA PLANÈTE DES SAVANTS ».
 | 5 | 0:27,6 → 0:34,0 | Sur l'écran, 3 savants **rient** et se moquent (4 petits rires). | **s3_a** · « « Ha ha ha ! Le Professeur est perdu près de Jupiter ! Ses petits Terriens ne sauront jamais tout reprogrammer ! » » |
 | 6 | 0:34,3 → 0:44,6 | Ils arrêtent de rire. Le Professeur, poing levé, se tourne vers les enfants. On peut montrer les 4 modules : navigation, bouclier, énergie, antivirus. | **s3_b** · « Ah oui ? Kompagnon, on va leur montrer ! Reprogrammons ensemble les quatre modules de l'ordinateur : navigation, bouclier, énergie et antivirus. » |
 
-| Fin | 0:44,8 → 0:47,8 | Le Professeur près de Jupiter, qui se balance en attendant. (Dans la KodeQuest, le bouton pour commencer apparaît ici : ne pas le mettre dans la vidéo.) | — |
+| Fin | 0:44,8 → 0:47,8 | Le Professeur près de Jupiter, qui se balance en attendant. (Dans la KeyQuest, le bouton pour commencer apparaît ici : ne pas le mettre dans la vidéo.) | — |
 
 ---
 
@@ -70,9 +70,9 @@ Fin. [3 s] `The professor near Jupiter, gently swaying, waiting.`
 2. **Animation** : image → vidéo, de la durée indiquée. Les plans de plus de 8 s peuvent se faire en 2 clips.
 3. **Montage** sur ta piste audio : cale le début de chaque plan sur le début de sa réplique, ajoute musique et bruitages.
 4. **Export** : MP4, 1920×1080, 25 images/s, moins de 50 Mo.
-5. **Mise en ligne** : mets la vidéo dans `seances/cm/seance-2/video/` (ou sur Vimeo), puis écris dans `seances/cm/seance-2/video.json` : `{"fr": {"url": "video/kodequest.mp4"}}` (ou le lien Vimeo, comme pour la KodeQuest 1 CP). La vidéo remplace alors le dessin animé.
+5. **Mise en ligne** : mets la vidéo dans `seances/cm/seance-2/video/` (ou sur Vimeo), puis écris dans `seances/cm/seance-2/video.json` : `{"fr": {"url": "video/kodequest.mp4"}}` (ou le lien Vimeo, comme pour la KeyQuest 1 CP). La vidéo remplace alors le dessin animé.
 
-### Temps exacts de chaque réplique (dans la KodeQuest)
+### Temps exacts de chaque réplique (dans la KeyQuest)
 
 | Réplique | Début | Fin |
 |---|---|---|
@@ -83,4 +83,4 @@ Fin. [3 s] `The professor near Jupiter, gently swaying, waiting.`
 | s3_a | 27,6 s | 34,0 s |
 | s3_b | 34,3 s | 44,6 s |
 
-Ces temps ont été mesurés en jouant le dessin animé de la KodeQuest avec ses vraies voix (une pause de 0,25 s après chaque réplique).
+Ces temps ont été mesurés en jouant le dessin animé de la KeyQuest avec ses vraies voix (une pause de 0,25 s après chaque réplique).

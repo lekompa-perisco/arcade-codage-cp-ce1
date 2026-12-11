@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arcade · Mon cahier de code</title>
 <style>
-/* Cahier d'activités Arcade : même univers pixel que les KodeQuests, mise en page « Mes jeux ». */
+/* Cahier d'activités Arcade : même univers pixel que les KeyQuests, mise en page « Mes jeux ». */
 :root{
   --space:#140c3c; --panel:#2a1a78; --panel-hi:#4630b4; --panel-lo:#211563; --ink:#120a2e;
   --text:#ffffff; --muted:#cfc6ff; --yellow:#ffd23f; --yellow-lo:#e09a1a;
@@ -63,7 +63,7 @@ h2{font-size:clamp(12px,1.8vw,17px);color:var(--cyan);text-shadow:3px 3px 0 var(
 .nav{margin-left:auto;display:flex;align-items:center;gap:10px}
 .nav .pos{font-family:var(--f-pixel);font-size:10px;color:var(--muted)}
 
-/* KodeQuest mise en avant */
+/* KeyQuest mise en avant */
 .feature{display:grid;grid-template-columns:minmax(220px,.42fr) minmax(0,1fr);gap:22px;align-items:start}
 @media (max-width:820px){.feature{grid-template-columns:minmax(0,1fr)}}
 .scard{display:flex;flex-direction:column;border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);background:var(--green);overflow:hidden;position:relative}
@@ -207,7 +207,7 @@ h2{font-size:clamp(12px,1.8vw,17px);color:var(--cyan);text-shadow:3px 3px 0 var(
 @keyframes gbon{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 @keyframes gbflash{50%{background:#0f380f;color:#9bbc0f}}
 
-/* Le bloc ouvert : cartes à collectionner, une par KodeQuest */
+/* Le bloc ouvert : cartes à collectionner, une par KeyQuest */
 #ecranSeance #feature{display:flex;flex-direction:column;gap:34px}
 #ecranSeance #feature.row{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:30px}
 #feature.row .scard{width:min(300px,100%)}
@@ -495,7 +495,7 @@ details.fe-s[open] > summary b::before{content:'▾ '}
       <input id="prenom" class="ac-input" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Ton prénom">
       <div class="ac-q" id="acClassQ">Tu es en quelle classe ?</div>
       <div class="ac-classes" id="acClasses"></div>
-      <div class="ac-reprise" id="acReprise" hidden><div class="ac-q" id="acRepQ">Il reprend à quelle KodeQuest ?</div><p class="note" id="acRepNote"></p><div class="ac-classes" id="acSeances"></div></div>
+      <div class="ac-reprise" id="acReprise" hidden><div class="ac-q" id="acRepQ">Il reprend à quelle KeyQuest ?</div><p class="note" id="acRepNote"></p><div class="ac-classes" id="acSeances"></div></div>
       <div class="actions"><button class="btn go" id="acGo" disabled>C'est parti ▶</button></div>
     </div>
     <p class="admin-link"><a href="#" id="acAvecCode">◀ J'ai un code secret</a> · Vous êtes admin ? <a href="#admin">Cliquez ici</a></p>
@@ -520,13 +520,13 @@ details.fe-s[open] > summary b::before{content:'▾ '}
     <div class="carte" id="carte"></div>
   </section>
 
-  <!-- Admin : la page d'un élève (statistiques, notions à approfondir, valider une KodeQuest) -->
+  <!-- Admin : la page d'un élève (statistiques, notions à approfondir, valider une KeyQuest) -->
   <section class="ecran" id="ecranEleve" hidden></section>
 
   <!-- Enfant : l'exercice de rattrapage, imposé à la connexion tant qu'il n'est pas réussi -->
   <section class="ecran" id="ecranExo" hidden></section>
 
-  <!-- Écran KODEQUEST DU JOUR : la fiche de la KodeQuest + « Commencer » -->
+  <!-- Écran KEYQUEST DU JOUR : la fiche de la KeyQuest + « Commencer » -->
   <!-- Connexion admin -->
   <section class="paper login" id="ecranLogin" hidden>
     <h2 style="color:var(--purple);text-shadow:none">ESPACE ADMIN</h2>
@@ -540,7 +540,7 @@ details.fe-s[open] > summary b::before{content:'▾ '}
 
   <section class="ecran" id="ecranSeance" hidden>
     <div class="row"><button class="btn ghost sm" id="backMap">◀ Mon KodeBook</button></div>
-    <div class="row"><h1 id="h1seance" style="flex:1">LA KODEQUEST DU JOUR</h1><button class="btn ghost sm" id="editBloc" hidden>✎ Pictogramme et titre du KodeLab</button></div>
+    <div class="row"><h1 id="h1seance" style="flex:1">LA KEYQUEST DU JOUR</h1><button class="btn ghost sm" id="editBloc" hidden>✎ Pictogramme et titre du KodeLab</button></div>
     <div class="feature" id="feature"></div>
   </section>
 </div>
@@ -568,33 +568,33 @@ let langue = 'fr';
 try { if (localStorage.getItem(LANGUE_KEY) === 'en') langue = 'en'; } catch(e) {}
 const UIL = () => langue;   // langue du cahier
 const I18N = {
-  fr: {last:"TU ÉTAIS ICI LA DERNIÈRE FOIS", next:"TA PROCHAINE KODEQUEST", seance:"KodeQuest", SEANCE:"KODEQUEST", resume:"Reprendre", start:"Commencer",
-       rDone:"KODEQUEST VALIDÉE ★", rOpen:"À TOI DE JOUER !", rLock:"PAS ENCORE TON TOUR", rSoon:"BIENTÔT", bOk:"RÉUSSI ✓", bLock:"PAS ENCORE", bTodo:"À FAIRE",
-       soon:"Bientôt", mot:"Le mot du jour :", lockNote:"Cette KodeQuest s'ouvre plus tard : réussis d'abord les KodeQuests d'avant.", replay:"↺ Rejouer", play:"Start",
-       soonText:"Cette KodeQuest arrive bientôt ! Le Professeur Pile Poil prépare la suite de l'aventure.", soonNote:"Continue les KodeQuests d'avant en attendant.",
-       validated: n => `${n} / ${TOTAL} validée${n > 1 ? 's' : ''}`, title:"MON CAHIER DE CODE", track:"PARCOURS CODAGE", prev:"◀ KodeQuest précédente", nextBtn:"KodeQuest suivante ▶", pts:"KodXP",
+  fr: {last:"TU ÉTAIS ICI LA DERNIÈRE FOIS", next:"TA PROCHAINE KEYQUEST", seance:"KeyQuest", SEANCE:"KEYQUEST", resume:"Reprendre", start:"Commencer",
+       rDone:"KEYQUEST VALIDÉE ★", rOpen:"À TOI DE JOUER !", rLock:"PAS ENCORE TON TOUR", rSoon:"BIENTÔT", bOk:"RÉUSSI ✓", bLock:"PAS ENCORE", bTodo:"À FAIRE",
+       soon:"Bientôt", mot:"Le mot du jour :", lockNote:"Cette KeyQuest s'ouvre plus tard : réussis d'abord les KeyQuests d'avant.", replay:"↺ Rejouer", play:"Start",
+       soonText:"Cette KeyQuest arrive bientôt ! Le Professeur Pile Poil prépare la suite de l'aventure.", soonNote:"Continue les KeyQuests d'avant en attendant.",
+       validated: n => `${n} / ${TOTAL} validée${n > 1 ? 's' : ''}`, title:"MON CAHIER DE CODE", track:"PARCOURS CODAGE", prev:"◀ KeyQuest précédente", nextBtn:"KeyQuest suivante ▶", pts:"KodXP",
        facile:"facile", moyen:"moyen", difficile:"difficile",
        welcome:"BIENVENUE DANS L'ARCADE !", nameQ:"Comment tu t'appelles ?", namePh:"Ton prénom", classQ:"Tu es en quelle classe ?", unknown:"Je ne sais pas", materLabel:"Maternelle", permisTop:"PERMIS DE LA SOURIS", go:"C'est parti ▶", langQ:"Langue",
-       periode:"PÉRIODE", projet:"FABRIKATHON", projetMin:"FabriKathon", projText:"Le FabriKathon de fin de période, sur 2 KodeQuests. Il arrive bientôt !",
+       periode:"PÉRIODE", projet:"FABRIKATHON", projetMin:"FabriKathon", projText:"Le FabriKathon de fin de période, sur 2 KeyQuests. Il arrive bientôt !",
        lgDone:"réussi", lgOpen:"à jouer", lgLock:"à venir", lgProj:"FabriKathon", bloc:"KODE_LAB",
-       repQ:"Il reprend à quelle KodeQuest ?", repNote:"Les KodeQuests d'avant seront validées avec tous les KodXP.",
-       mapTitle:"MON KODEBOOK", hello: p => `Bonjour ${p} !`, continueBtn:"Continuer", allDone:"Bravo, tu as fini toutes les KodeQuests qui existent pour l'instant !",
-       zoomIn:"Zoomer", zoomOut:"Dézoomer", zoomReset:"Revenir à la carte entière", today:"LA KODEQUEST DU JOUR", backMap:"◀ Mon KodeBook", loading:"CHARGEMENT",
+       repQ:"Il reprend à quelle KeyQuest ?", repNote:"Les KeyQuests d'avant seront validées avec tous les KodXP.",
+       mapTitle:"MON KODEBOOK", hello: p => `Bonjour ${p} !`, continueBtn:"Continuer", allDone:"Bravo, tu as fini toutes les KeyQuests qui existent pour l'instant !",
+       zoomIn:"Zoomer", zoomOut:"Dézoomer", zoomReset:"Revenir à la carte entière", today:"LA KEYQUEST DU JOUR", backMap:"◀ Mon KodeBook", loading:"CHARGEMENT",
        enTitle:"TON CODE SECRET", enLead:"Pour entrer dans l'Arcade, il te faut juste ton prénom et ton code à quatre chiffres.", enName:"Ton prénom", enNamePh:"Écris ton prénom",
        enHelp:"Tu n'as pas ton code ? Demande-le à ton parent ou à ton école.", enNone:"Je n'ai pas encore de code", enAdult:"Tu es un adulte ? Entre par ici.",
        enErr:"Ce prénom et ce code ne vont pas ensemble. Réessaie !", enDel:"Effacer le dernier chiffre", enHave:"◀ J'ai un code secret", logout:"Déconnexion"},
-  en: {last:"YOU WERE HERE LAST TIME", next:"YOUR NEXT KODEQUEST", seance:"KodeQuest", SEANCE:"KODEQUEST", resume:"Resume", start:"Start",
-       rDone:"KODEQUEST COMPLETE ★", rOpen:"YOUR TURN TO PLAY!", rLock:"NOT YOUR TURN YET", rSoon:"COMING SOON", bOk:"DONE ✓", bLock:"NOT YET", bTodo:"TO DO",
-       soon:"Coming soon", mot:"Word of the day:", lockNote:"This KodeQuest opens later: complete the KodeQuests before it first.", replay:"↺ Play again", play:"Start",
-       soonText:"This KodeQuest is coming soon! Professor Pile Poil is preparing the next part of the adventure.", soonNote:"Keep playing the earlier KodeQuests in the meantime.",
-       validated: n => `${n} / ${TOTAL} complete`, title:"MY CODING NOTEBOOK", track:"CODING PATH", prev:"◀ Previous KodeQuest", nextBtn:"Next KodeQuest ▶", pts:"KodXP",
+  en: {last:"YOU WERE HERE LAST TIME", next:"YOUR NEXT KEYQUEST", seance:"KeyQuest", SEANCE:"KEYQUEST", resume:"Resume", start:"Start",
+       rDone:"KEYQUEST COMPLETE ★", rOpen:"YOUR TURN TO PLAY!", rLock:"NOT YOUR TURN YET", rSoon:"COMING SOON", bOk:"DONE ✓", bLock:"NOT YET", bTodo:"TO DO",
+       soon:"Coming soon", mot:"Word of the day:", lockNote:"This KeyQuest opens later: complete the KeyQuests before it first.", replay:"↺ Play again", play:"Start",
+       soonText:"This KeyQuest is coming soon! Professor Pile Poil is preparing the next part of the adventure.", soonNote:"Keep playing the earlier KeyQuests in the meantime.",
+       validated: n => `${n} / ${TOTAL} complete`, title:"MY CODING NOTEBOOK", track:"CODING PATH", prev:"◀ Previous KeyQuest", nextBtn:"Next KeyQuest ▶", pts:"KodXP",
        facile:"easy", moyen:"medium", difficile:"hard",
        welcome:"WELCOME TO THE ARCADE!", nameQ:"What's your name?", namePh:"Your first name", classQ:"What class are you in?", unknown:"I don't know", materLabel:"Preschool", permisTop:"MOUSE LICENCE", go:"Let's go ▶", langQ:"Language",
-       periode:"TERM", projet:"FABRIKATHON", projetMin:"FabriKathon", projText:"The end-of-term FabriKathon, over 2 KodeQuests. Coming soon!",
+       periode:"TERM", projet:"FABRIKATHON", projetMin:"FabriKathon", projText:"The end-of-term FabriKathon, over 2 KeyQuests. Coming soon!",
        lgDone:"done", lgOpen:"to play", lgLock:"to come", lgProj:"FabriKathon", bloc:"KODE_LAB",
-       repQ:"Which KodeQuest does the child restart from?", repNote:"Earlier KodeQuests will be marked complete with full KodXP.",
-       mapTitle:"MY KODEBOOK", hello: p => `Hello ${p}!`, continueBtn:"Continue", allDone:"Well done, you've finished all the KodeQuests available so far!",
-       zoomIn:"Zoom in", zoomOut:"Zoom out", zoomReset:"Show the whole map", today:"TODAY'S KODEQUEST", backMap:"◀ My KodeBook", loading:"LOADING",
+       repQ:"Which KeyQuest does the child restart from?", repNote:"Earlier KeyQuests will be marked complete with full KodXP.",
+       mapTitle:"MY KODEBOOK", hello: p => `Hello ${p}!`, continueBtn:"Continue", allDone:"Well done, you've finished all the KeyQuests available so far!",
+       zoomIn:"Zoom in", zoomOut:"Zoom out", zoomReset:"Show the whole map", today:"TODAY'S KEYQUEST", backMap:"◀ My KodeBook", loading:"LOADING",
        enTitle:"YOUR SECRET CODE", enLead:"To enter the Arcade, you just need your first name and your four-digit code.", enName:"Your first name", enNamePh:"Type your first name",
        enHelp:"Don't have your code? Ask your parent or your school.", enNone:"I don't have a code yet", enAdult:"Are you a grown-up? Come in here.",
        enErr:"That name and code don't match. Try again!", enDel:"Delete the last digit", enHave:"◀ I have a secret code", logout:"Log out"},
@@ -604,12 +604,12 @@ const tr = (k, l) => { const L = l || UIL(); if (fabri() && FABRI[L][k]) return 
 /* CM1 et CM2 : les FabriKathons s'appellent « FabriKathon », et les blocs montrent leur titre à la place du pictogramme. */
 const fabri = () => { try { return ADMIN ? ['CM1', 'CM2'].includes(adminClasse) : !!enfant && ['CM1', 'CM2'].includes(enfant.classe); } catch(e) { return false; } };
 const sansProjet = (t, pj) => pj ? t.replace(/^(Projet|Project)\s*:\s*/i, '') : t;   // « Projet : ma fusée » → « ma fusée » (le nom FabriKathon est déjà affiché)
-const FABRI = {fr: {projet:"FABRIKATHON", projetMin:"FabriKathon", lgProj:"FabriKathon", projText:"Le FabriKathon de fin de période, sur 2 KodeQuests. Il arrive bientôt !"},
-               en: {projet:"FABRIKATHON", projetMin:"FabriKathon", lgProj:"FabriKathon", projText:"The end-of-term FabriKathon, over 2 KodeQuests. Coming soon!"}};
-const F = (s, k) => (UIL() === 'en' && s.en && s.en[k] != null) ? s.en[k] : s[k];   // champ d'une KodeQuest dans la langue du cahier
+const FABRI = {fr: {projet:"FABRIKATHON", projetMin:"FabriKathon", lgProj:"FabriKathon", projText:"Le FabriKathon de fin de période, sur 2 KeyQuests. Il arrive bientôt !"},
+               en: {projet:"FABRIKATHON", projetMin:"FabriKathon", lgProj:"FabriKathon", projText:"The end-of-term FabriKathon, over 2 KeyQuests. Coming soon!"}};
+const F = (s, k) => (UIL() === 'en' && s.en && s.en[k] != null) ? s.en[k] : s[k];   // champ d'une KeyQuest dans la langue du cahier
 
 
-/* ---------- Images et logo (repris de la KodeQuest 1) ---------- */
+/* ---------- Images et logo (repris de la KeyQuest 1) ---------- */
 const A = {"bg": "data:image/png;base64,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", "prof": "/commun/marque/professeur.webp", "fusee": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAOCAYAAAAWo42rAAAAiUlEQVR42mNgQAPSAqb/pQVM/zPgA9ICpv9hAKdimKL67xCMrpiJgUjAgi7QwIFdIYaJLw21GV4aahM2Ufz8Vdwm4gsOmByTtIDp/7MKX3F64qzCVwZpAdP/pPv6rMJXBhlBM5ymMiK75ckhLhQFMnbfGJ5+OM2IEjxPP5xmlLH7hlURTl9iCwUA9qxDALxectQAAAAASUVORK5CYII=", "saturne": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYCAYAAACSuF9OAAABmklEQVR42u2Wv0/CQBTHv9fgQKpJNxIh1sVVEwkuDv4BzE78Af4FMtTJgQ71n3DhT2BnlmAMgyEyCEkZSExkAQcHHMyVa+/ae1eUie/0cnm9+/T9yHvATtlim3xcdmor1fl03mNbBeIgYfcydj57egYAVJtfucFYHpgkiAqKg5lCWX8JAwCli/PI7gfF1LRuHKGyU1uFL9ck3+WwG9mjwRh13yZHyqKASDDurVGaO94iukfnW9B1T9/fkx0mD8aNwO+peuu7VVFjKhARotRoAu9d8sNiUQPA8PUjsq/ufczawbrovW8JrCDCSCAAKm4LukKmquK2EE7ufsHbQSxqHMrSwZgoGZ00KPENnhGenQLpJeeQ1FkHR/uxs9FgTPlU7rLpvMd4Pnk4AUThNWlzncSUibXEU0Yraq7PNzLMaDCO7LMbX/rZtKJmedo+BplVU8LjSQhS22fB9YMiCUJsc1GNR5s0cI1GRxZUGgiHoY4OZjpcO94CJ6fHylpRyWSO5V4/Ot6C5GsKs/GClgZW9+3tLWj/vcLupNMPyqnQvbHT5qEAAAAASUVORK5CYII=", "terre": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAABF0lEQVR42mNgoBFgJKRAWsD0Pzbxpx9O49XLQsjA2B2nUMS3b/sIYUxy/Y/PAkZchqIbiNVwBgaGN5NcsRrORKqhDAwMDJ5e/HC2SN5urMHFRKqh2MBfg2oMw5lwGdpuTpnhTLgUVp7EFONQSGTgUEgkyiImYoMA2cA9HxwZWK0C8LqaiRjbcbkSm+EEgwKXoVsuPCA+KIgF2Ax9eegAeQb/eDCfJJdiGIycm9DB+mkTsIo/6SggXAhJC5j+F8nbjdcVsMj6fWwD1iBgvtAKz94spHjv97ENeMMVZyFEyNX4DER2LdbSTVrA9P9fg2oGcTsHogzEZijeYvOvQTVRwYPNULw1CCxr4rKA+UIrA8kFPTWqJpoBAJjvgTRLuapBAAAAAElFTkSuQmCC", "mars": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAxUlEQVR42mNgoDJgxCcpLWD6H5v40w+nGUkyEGbQk/ensGqSETQjaDCKYcQCXD4gyzBchjIiG/akSpqogH957A6cfeDGB4biF5Jw7zPh1FW6nqBh2AATTtd1BxKdVHolnsMjkomSNHfgxgfsLiQWEPIuSQYSYxiKgfg0YJPD5l0GBgYGFnJchcswjHR41uE7WRFBXDok0WVYCwdpAdP/vRLPGRw0BIg2CNl1WEsbmKHEAHTDCBZfuAwufiGJs/iiegFLdQAAcm67ZGTTdckAAAAASUVORK5CYII=", "jupiter": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAYAAACpSkzOAAABjElEQVR42mNgoBNgJFahtIDpf2ziTz+cZqTYImTDn2ywRpH7eOUcAwMDA4N2zXeiLGXEZwm64egAZhkDAwPDhTNvGKI3cOO0jJFcS7BZBvMhNssYsVlyd0Ew0ZH84MQhFP6hSw8YGo9h+oyJEkuwATs9BYZ6q68YiYcRJbgezCbZ4G+PLmCIPT4HEXMuOAr3GRNBk/j1qZKPCFv08SL1MiwpqYxQqoMldRiAJXkmSlxJyBJkwAJj/PwgQZIlkGTNgyF+69UbMuOIBHDo0gOcciykGoaeQYkFcIv+KkkwcMkZYFdV0MDAwMDA8PDCLQbZRWVYlTw+d4HBTkMNU+LYUcwMe+tQNqplSBYgA1E0y2AZFB0gZ1gWfDn9NZoFcPG4LrhluCzBG0e/D81DkRRIEWH4MAczFQmkiDD8PjQPZ1JGAG7spbe0gOn/qy2cRLmQkCXodRPWamJvhihZSRgGsFUTOCu+equvZCVjbJbgzLBPP5xmbDzGTTVLSGqc7J1gjTMJU9Q4oXZzi24AALwFvmKx0IOeAAAAAElFTkSuQmCC", "asteroides": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAYAAABB7B6eAAABEUlEQVR42r1UKxKDMBBdOnEYPIIDoBksN+AIHKAGH43PFXoEHHJNRcHU1LczRReDTgUTJpAPoTN0ZxBhsm/fvpddgIPD25sQBgmXz/3QWTHIXvBrc57P2CBQBtxW5KQDkb81eJQWi/t55itdGTtwYfi6XXZJejKBi6jKWMsQG3QqQNbgUVooLPPMhxpHBbS9P90KyGGTgLIH5Jm/+FfjCP3QeabXZXxFgq3Msh86r0YVKAwS/v60MznZO2LTdC2BbQZMnRNxkTLgVRlrwWscAQDAZQawwUUukdlQBlynsQBfP4DJ/KkrnaSKBzaNbTIIck4mb+0Wk1+mPOdd9MsM7NqmYZDwqowV87c69o5c1X+JL7H9yHyojXQxAAAAAElFTkSuQmCC", "lune": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAA4UlEQVR42mNgoBJgxCUhLWD6H5v40w+nGYk2SFrA9P/pa7tRxA4dusDAwMDAUJxRitUwJmIMYWBgYLCzM2BgYGBg6J3RjdW1TMQYgg6wGcaEzRBJSX6ChvlH+aMYxoTNJc+ff2TYtesEw65dJ4g2jIla0c+CS8LNzQJrrEHYR4g3CN2QS5eu4FXDhM1GfIZcu3YFv0GYzr8A5+vp6cDFpaRk8GcRaQHT/70zuvF4DzNcNi7bCE/lTMh5qDijlCxDsOY1aQHT//5R/ngDFt0QrOno6YfTjBuXbSTJEKoWI1QDANBadNAci6TAAAAAAElFTkSuQmCC", "savants": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAYCAYAAACSuF9OAAABt0lEQVR42u2WP0wCMRTGvxIGg4ujxME/iXG5BBdxhEEd3BjcTTSSGBlvcSEOToy4YBjc2UxcxEQYgQWSWxgkYSC6yQLrOWBrKW2vvZtM+KZe79r+7r3vtQWW0otEGbyxduDL+kfjTuh541FAXm7bc/3XJ61ZI1vww4KRMDAiCAB03QkA4LHnAQDOb9Zx551ZQ8VsYe6/37XfXKUc1i46NWVaIwNRmP3SqvS9qj+TyFtBkTB+SblAr6Qe034esnZj8AYAaE4rRoaPB1XPZqM8a7z+vdfBqMTm+TW8Co7IQNhgAMd7h8iVzRfmo8NHCAB2Py5Q77fY8zBbWACL8zAiCABUk2nkJFUVRtVkGpefs7nq/dZc1ChULAjGRmJ0VFD8GjQjNDvGVdZ1J2yv0cE8PXxJ02VV9qNxh9B80nACYOHlQWRQIgwPJYpPGe8lmjIjU1Ntr0wW9hxZZABg69SbM7P4sypTE+Oy58RD6sQvLkIYlb0OrujUjCBUvjHdGInN0aGD0hm4Oa0YH7LE9nDNJPLI7hwZV5INjPV9aDTukCbgY2D2vS1M6Bsj9VUmkY/kl39xhV0qSD+HnecMIJ80cgAAAABJRU5ErkJggg=="};
 const LOGO_SVG = "<img class=\"logo-svg\" src=\"/commun/marque/logo.svg\" alt=\"L'Arcade, par La Classe 17\">";
 document.body.style.setProperty('--bgimg', `url(${A.bg})`);
@@ -621,16 +621,16 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e) { return null; } };
 const C = () => { const c = read(CAHIER_KEY) || {}; c.seances = c.seances || {}; return c; };
-/* Le Permis de la Souris (KodeQuest 0, dossier permis-souris/) : 1er bloc des maternelles et des CP, à réussir avant la KodeQuest 1 */
+/* Le Permis de la Souris (KeyQuest 0, dossier permis-souris/) : 1er bloc des maternelles et des CP, à réussir avant la KeyQuest 1 */
 const needsPermis = () => ADMIN ? ['Maternelle', 'CP'].includes(adminClasse) : !!enfant && ['Maternelle', 'CP'].includes(enfant.classe);
 const permisDone = () => { const f = read('permisNiveauxFaits'); return Array.isArray(f) && ['A', 'B', 'C'].every(x => f.includes(x)); };
 const PERMIS_KEYS = ['permisNiveauxFaits', 'permisDebut', 'permisTempsFinal', 'permisEleveInfo', 'permisRetire'];
 const info = n => n === 0 ? (needsPermis() && window.PERMIS ? PERMIS : {n:0}) : (SEANCES.find(s => s.n === n) || {n});
 const state = s => (s.cle && read(s.cle)) || null;
 const isDone = n => n === 0 ? permisDone() : !!(C().seances[n] && C().seances[n].done);
-/* Ouverture des KodeQuests (carte en cercles = périodes de 10 KodeQuests, blocs de 2) :
-   - tous les blocs d'un cercle s'ouvrent en même temps ; dans un bloc, la 2e KodeQuest s'ouvre après la 1re ;
-   - le FabriKathon (2 dernières KodeQuests du cercle) s'ouvre quand les KodeQuests clés du cercle sont validées (SEANCES_CLES, parcours.js) ;
+/* Ouverture des KeyQuests (carte en cercles = périodes de 10 KeyQuests, blocs de 2) :
+   - tous les blocs d'un cercle s'ouvrent en même temps ; dans un bloc, la 2e KeyQuest s'ouvre après la 1re ;
+   - le FabriKathon (2 dernières KeyQuests du cercle) s'ouvre quand les KeyQuests clés du cercle sont validées (SEANCES_CLES, parcours.js) ;
    - le cercle suivant s'ouvre quand le FabriKathon est validé ; le 1er cercle, après le Permis pour les maternelles et les CP. */
 const periodeDe = n => Math.floor((n - 1) / 10);
 const clesPeriode = p => (((window.SEANCES_CLES || {})[niveau]) || []).filter(k => periodeDe(k) === p && !isProjet(k));
@@ -638,19 +638,19 @@ const periodeOuverte = p => p === 0 ? (!needsPermis() || permisDone()) : isDone(
 const isOpen = n => {
   if (!info(n).url) return false;
   if (n === 0) return true;
-  if (n <= 3) return true;   // VERSION DE TEST : les 3 premières KodeQuests sont ouvertes tout de suite
+  if (n <= 3) return true;   // VERSION DE TEST : les 3 premières KeyQuests sont ouvertes tout de suite
   const p = periodeDe(n);
   if (!periodeOuverte(p)) return false;
-  if (n % 10 === 9) return clesPeriode(p).every(isDone);   // 1re KodeQuest du FabriKathon
-  return (n - 1) % 2 === 0 ? true : isDone(n - 1);         // 1re KodeQuest d'un bloc : ouverte ; 2e : après la 1re
+  if (n % 10 === 9) return clesPeriode(p).every(isDone);   // 1re KeyQuest du FabriKathon
+  return (n - 1) % 2 === 0 ? true : isDone(n - 1);         // 1re KeyQuest d'un bloc : ouverte ; 2e : après la 1re
 };
 const isCle = n => (((window.SEANCES_CLES || {})[niveau]) || []).includes(n);
-/* Admin : case « 🔑 KodeQuest clé » (dans le bloc et dans la fiche). Enregistrée dans parcours-perso.js (clé « cles »), sans recharger la page. */
-const cleBox = n => n > 0 && !isProjet(n) ? `<label class="cle-box" title="KodeQuest obligatoire : à valider pour ouvrir le FabriKathon de la période"><input type="checkbox" class="cle-cb" data-n="${n}"${isCle(n) ? ' checked' : ''}> 🔑 KodeQuest clé</label>` : '';
+/* Admin : case « 🔑 KeyQuest clé » (dans le bloc et dans la fiche). Enregistrée dans parcours-perso.js (clé « cles »), sans recharger la page. */
+const cleBox = n => n > 0 && !isProjet(n) ? `<label class="cle-box" title="KeyQuest obligatoire : à valider pour ouvrir le FabriKathon de la période"><input type="checkbox" class="cle-cb" data-n="${n}"${isCle(n) ? ' checked' : ''}> 🔑 KeyQuest clé</label>` : '';
 document.addEventListener('change', async e => {
   const cb = e.target.closest && e.target.closest('.cle-cb'); if (!cb || !ADMIN) return;
   const n = +cb.dataset.n, on = cb.checked;
-  if (!(await canEdit())){ cb.checked = !on; alert('Pour changer les KodeQuests clés, ouvre l\'admin sur ton ordinateur avec le serveur local lancé (python3 server.py), puis publie.'); return; }
+  if (!(await canEdit())){ cb.checked = !on; alert('Pour changer les KeyQuests clés, ouvre l\'admin sur ton ordinateur avec le serveur local lancé (python3 server.py), puis publie.'); return; }
   const SC = window.SEANCES_CLES = window.SEANCES_CLES || {}, cur = new Set(SC[niveau] || []);
   on ? cur.add(n) : cur.delete(n);
   const liste = [...cur].sort((a, b) => a - b), P = PERSO(); P.cles = P.cles || {}; P.cles[niveau] = liste;
@@ -667,7 +667,7 @@ function points(n){
   const st = state(info(n)); return st && st.pts ? Object.values(st.pts).reduce((a,b) => a + b, 0) : 0;
 }
 const LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // outils réservés à l'ordinateur de l'intervenant
-/* 3 périodes de 10 KodeQuests (une KodeQuest = un atelier d'une heure) ; les 2 dernières KodeQuests de chaque période forment le FabriKathon. */
+/* 3 périodes de 10 KeyQuests (une KeyQuest = un atelier d'une heure) ; les 2 dernières KeyQuests de chaque période forment le FabriKathon. */
 const PER = 10, PERIODES = 3;
 const isProjet = n => n % PER === 9 || n % PER === 0;
 let sel = 1;
@@ -687,8 +687,8 @@ $('#flagBtn').onclick = () => {
 };
 drawFlag();
 
-/* ---------- Carte de progression : 3 anneaux (périodes) de 5 blocs ; un bloc = 2 KodeQuests ----------
-   KodeQuests normales : des cercles. FabriKathon (5e bloc de chaque période) : un rectangle doré.
+/* ---------- Carte de progression : 3 anneaux (périodes) de 5 blocs ; un bloc = 2 KeyQuests ----------
+   KeyQuests normales : des cercles. FabriKathon (5e bloc de chaque période) : un rectangle doré.
    Maternelle → CE1 : un pictogramme par bloc. À partir du CE2 : pictogramme + titre fun (BLOCS dans parcours.js). */
 const PICTO = {
   mouse: 'M7 8a5 5 0 0 1 10 0v8a5 5 0 0 1-10 0zM12 3v6M7 9h10',
@@ -708,7 +708,7 @@ const PICTO = {
   trophy: 'M8 3h8v6a4 4 0 0 1-8 0zM8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4h-4z',
 };
 const PAR_BLOC = 2, NB_BLOCS = TOTAL / PAR_BLOC;
-const blocSeances = b => (b === 0 && needsPermis() ? [0] : []).concat(Array.from({length:PAR_BLOC}, (_, i) => b * PAR_BLOC + i + 1));   // bloc 1 des maternelles et CP : Permis + KodeQuests 1 et 2
+const blocSeances = b => (b === 0 && needsPermis() ? [0] : []).concat(Array.from({length:PAR_BLOC}, (_, i) => b * PAR_BLOC + i + 1));   // bloc 1 des maternelles et CP : Permis + KeyQuests 1 et 2
 const blocOf = n => n <= 0 ? 0 : Math.floor((n - 1) / PAR_BLOC);
 const isProjetBloc = b => b % 5 === 4;
 /* Un bloc de la carte : pictogramme commun (BLOCS, parcours.js) + titre propre au niveau quand il existe (BLOCS_NIVEAU, programmes.js). */
@@ -721,7 +721,7 @@ function blocStatus(b){
 }
 const avecTitres = () => ADMIN ? ['CE2', 'CM1', 'CM2'].includes(adminClasse) : !!enfant && ['CE2', 'CM1', 'CM2'].includes(enfant.classe);
 const MAP = {cx:500, cy:500, R:[185, 320, 455], OFF:[0, 42, 0]};   // rayons et rotations choisis pour que blocs, titres et étiquettes ne se chevauchent pas
-function blocPos(b){   // bloc 1 (KodeQuest 1, ou Permis + KodeQuest 1) au centre, à la place du drapeau ; puis 4 blocs sur le 1er anneau, 5 sur les suivants
+function blocPos(b){   // bloc 1 (KeyQuest 1, ou Permis + KeyQuest 1) au centre, à la place du drapeau ; puis 4 blocs sur le 1er anneau, 5 sur les suivants
   if (b === 0) return {x: MAP.cx, y: MAP.cy, p: 0};
   const p = Math.floor(b / 5), a = (p === 0 ? MAP.OFF[0] + 90 * (b - 1) : MAP.OFF[p] + 72 * (b % 5)) * Math.PI / 180;
   return {x: +(MAP.cx + MAP.R[p] * Math.cos(a)).toFixed(1), y: +(MAP.cy + MAP.R[p] * Math.sin(a)).toFixed(1), p};
@@ -818,9 +818,9 @@ $('#carte').onclick = e => {
 };
 $('#carte').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-b]')){ e.preventDefault(); e.target.closest('[data-b]').dispatchEvent(new MouseEvent('click', {bubbles:true})); } };
 
-/* ---------- Les écrans du cahier : PROGRESSION (la carte) → KODEQUEST DU JOUR (la fiche) → chargement → la KodeQuest ---------- */
+/* ---------- Les écrans du cahier : PROGRESSION (la carte) → KEYQUEST DU JOUR (la fiche) → chargement → la KeyQuest ---------- */
 let ecran = 'carte';   // 'carte' ou 'seance'
-function current(){   // la KodeQuest où l'enfant s'est arrêté, sinon la prochaine à faire
+function current(){   // la KeyQuest où l'enfant s'est arrêté, sinon la prochaine à faire
   const c = C();
   if (c.last && !isDone(c.last.n) && isOpen(c.last.n)) return {n:c.last.n, screen:c.last.screen};
   const n = (needsPermis() ? [0] : []).concat(Array.from({length:TOTAL}, (_,i) => i+1)).find(n => status(n) === 'open');
@@ -845,7 +845,7 @@ function render(){
   $('#ecranCarte').hidden = ecran !== 'carte'; $('#ecranSeance').hidden = ecran !== 'seance'; $('#ecranEleve').hidden = ecran !== 'eleve'; $('#ecranExo').hidden = true;
   if (ecran === 'eleve'){ renderEleve(); return; }
   const exo = exoBloquant();
-  if (!ADMIN && enfant){   // les pages des KodeQuests lisent cette liste pour savoir si elles sont ouvertes (aucune tant que l'exercice du jour n'est pas réussi)
+  if (!ADMIN && enfant){   // les pages des KeyQuests lisent cette liste pour savoir si elles sont ouvertes (aucune tant que l'exercice du jour n'est pas réussi)
     try { const c = C(), ouv = exo ? [] : Array.from({length:TOTAL}, (_,i) => i+1).filter(isOpen); if (JSON.stringify(c.ouvertes) !== JSON.stringify(ouv)){ c.ouvertes = ouv; localStorage.setItem(CAHIER_KEY, JSON.stringify(c)); } } catch(e) {}
   }
   if (exo){ $('#ecranCarte').hidden = $('#ecranSeance').hidden = true; $('#ecranExo').hidden = false; renderExo(exo); return; }
@@ -869,7 +869,7 @@ function renderCarte(){
   } else box.innerHTML = `<span class="where">${tr('allDone')}</span>`;
 }
 
-function renderSeance(){   // le bloc ouvert : la fiche de chaque KodeQuest, dans l'ordre (carte + programme) ; START sur la carte
+function renderSeance(){   // le bloc ouvert : la fiche de chaque KeyQuest, dans l'ordre (carte + programme) ; START sur la carte
   const cur = ADMIN ? null : current(), b = blocOf(sel), ss = blocSeances(b), B = blocDe(b);
   const nomBloc = avecTitres() ? sansProjet(B[UIL()] || B.fr || '', isProjetBloc(b)) : '';
   const titreBloc = `${isProjetBloc(b) ? tr('projet') + ' ' + (b + 1) : nomLab(b)}${nomBloc ? ' · ' + nomBloc : ''}`;
@@ -877,7 +877,7 @@ function renderSeance(){   // le bloc ouvert : la fiche de chaque KodeQuest, dan
   $('#backMap').textContent = ADMIN ? (ficheN != null ? '◀ Retour' : '◀ Toutes les cartes') : tr('backMap');
   if (ADMIN && ficheN != null){   // page d'une seule fiche (« Voir la fiche »)
     const s = info(ficheN);
-    $('#h1seance').textContent = ficheN === 0 ? 'PERMIS DE LA SOURIS' : (isProjet(ficheN) ? 'PROJET · ' : '') + 'KODEQUEST ' + ficheN;
+    $('#h1seance').textContent = ficheN === 0 ? 'PERMIS DE LA SOURIS' : (isProjet(ficheN) ? 'PROJET · ' : '') + 'KEYQUEST ' + ficheN;
     $('#feature').classList.remove('row'); $('#feature').innerHTML = fiche(ficheN);
     $('#feature').querySelectorAll('.start').forEach(btn => btn.onclick = () => loadSeance(info(+btn.dataset.n)));
     $('#feature').querySelectorAll('.edS').forEach(btn => btn.onclick = () => editSeance(+btn.dataset.n));
@@ -892,13 +892,13 @@ function renderSeance(){   // le bloc ouvert : la fiche de chaque KodeQuest, dan
   $('#feature').querySelectorAll('.ae-fiche').forEach(box => {
     const go = fn => () => { const id = box.querySelector('.ae-qui').value, c = COMPTES.find(x => x && x.empreinte.slice(0, 16) === id); if (!c) return; const n = +box.dataset.n, st = storeCompte(id), N = NIVEAUX[niveauDe(c.classe)];
       if (fn === 'ok') validerDans(st, N, PERMIS_CLASSES.includes(c.classe), n); else { retirerDans(st, N, n); if (n === 0){ st.set('permisRetire', '1'); st.save(); } }
-      const m = box.querySelector('.ae-msg'); m.textContent = (fn === 'ok' ? '✓ Validé pour ' : 'Retiré pour ') + c.prenom + (fn === 'ok' && n > 1 ? ' (avec les KodeQuests d\'avant)' : '') + '.'; m.hidden = false; };
+      const m = box.querySelector('.ae-msg'); m.textContent = (fn === 'ok' ? '✓ Validé pour ' : 'Retiré pour ') + c.prenom + (fn === 'ok' && n > 1 ? ' (avec les KeyQuests d\'avant)' : '') + '.'; m.hidden = false; };
     box.querySelector('.ae-ok').onclick = go('ok'); box.querySelector('.ae-no').onclick = go('no');
   });
   const eb = $('#editBloc'); eb.hidden = !ADMIN; eb.onclick = () => editBloc(b);
 }
-/* Admin : un bloc touché sur la carte → pour chaque KodeQuest, seulement la notion et l'objectif (programme de la feuille CP, sinon la fiche de la KodeQuest) */
-/* Liens avec les autres matières, pour chaque KodeQuest du programme (champs de PROGRAMME, parcours.js / programmes.js). */
+/* Admin : un bloc touché sur la carte → pour chaque KeyQuest, seulement la notion et l'objectif (programme de la feuille CP, sinon la fiche de la KeyQuest) */
+/* Liens avec les autres matières, pour chaque KeyQuest du programme (champs de PROGRAMME, parcours.js / programmes.js). */
 const LIENS = [['maths', 'Maths'], ['francais', 'Français'], ['anglais', 'Anglais'], ['monde', 'Découverte du monde']];
 function progBloc(ss){
   const P = ((window.PROGRAMME || {})[niveau]) || {};
@@ -908,7 +908,7 @@ function progBloc(ss){
     const notion = p.notion || (s.notions || []).join(' · ') || '—';
     const objectif = s.objectif || p.objectif || '—';
     return `<div class="pb-s${pret ? '' : ' pb-soon'}">
-      <div class="pb-h"><span class="pb-n">${n === 0 ? 'PERMIS' : 'KODEQUEST ' + n}</span><b>${esc(titre)}</b>${p.sujet ? `<span class="pb-sujet">${esc(p.sujet)}</span>` : ''}${cleBox(n)}
+      <div class="pb-h"><span class="pb-n">${n === 0 ? 'PERMIS' : 'KEYQUEST ' + n}</span><b>${esc(titre)}</b>${p.sujet ? `<span class="pb-sujet">${esc(p.sujet)}</span>` : ''}${cleBox(n)}
         <span class="badge${pret ? ' ok' : ''}">${pret ? 'PRÊTE' : 'À CONSTRUIRE'}</span>${pret ? `<button class="btn ghost sm pb-fi" data-n="${n}">Voir la fiche</button>` : ''}</div>
       <p><span class="pb-l">Notion</span>${esc(notion)}</p>
       <p><span class="pb-l">Objectif</span>${esc(objectif)}</p>
@@ -928,7 +928,7 @@ function fiche(n){
     return `<li><span class="ic"><img src="${A[e.img] || A.fusee}" alt=""></span><span class="nm">${esc(enNames ? enNames[ei] : e.nom)}</span><span class="lv">${esc(tr(e.niveau) || e.niveau)}</span>${bdg}</li>`;
   }).join('');
   const pts = ADMIN ? 0 : points(n);
-  /* KodeQuest validée : le bouton dit « Rejouer » (et la carte change de style) */
+  /* KeyQuest validée : le bouton dit « Rejouer » (et la carte change de style) */
   const label = ADMIN ? 'OUVRIR' : st === 'done' ? tr('replay') : (stt.screen && stt.screen !== 'intro' ? tr('resume') : 'START');
   const carte = `<div class="scard ${st}">
       <div class="top">${n === 0 ? tr('permisTop') : `${tr('SEANCE')} ${n}`}</div>
@@ -940,7 +940,7 @@ function fiche(n){
   return `<div class="fiche">
     ${carte}
     <div class="paper detail">
-      <div class="dhead"><h3 class="dtitle">${esc(F(s, 'titre') || (pr ? tr('projet') : tr('soon')))}</h3>${s.url ? `<span class="dbtns">${ADMIN ? cleBox(n) : ''}<button class="btn ghost sm edS" data-n="${n}">✎ Modifier</button><a class="btn ghost sm" href="${esc(s.url)}#textes">Contenu de la KodeQuest</a></span>` : ''}</div>
+      <div class="dhead"><h3 class="dtitle">${esc(F(s, 'titre') || (pr ? tr('projet') : tr('soon')))}</h3>${s.url ? `<span class="dbtns">${ADMIN ? cleBox(n) : ''}<button class="btn ghost sm edS" data-n="${n}">✎ Modifier</button><a class="btn ghost sm" href="${esc(s.url)}#textes">Contenu de la KeyQuest</a></span>` : ''}</div>
       ${s.url ? `
         <p>${esc(F(s, 'resume'))}</p>
         ${s.mot ? `<div class="motdujour">${tr('mot')} <b>${esc(F(s, 'mot'))}</b></div>` : ''}
@@ -954,7 +954,7 @@ function fiche(n){
   </div>`;
 }
 
-/* ---------- Fiche détaillée d'une KodeQuest (clic sur l'image d'une carte) ----------
+/* ---------- Fiche détaillée d'une KeyQuest (clic sur l'image d'une carte) ----------
    Défis réussis ou non par l'enfant connecté, objectif, notions et compétences,
    plus un petit bilan prêt à copier pour écrire le retour aux familles. */
 function detailSeance(n){
@@ -968,19 +968,19 @@ function detailSeance(n){
   });
   const nbOk = defis.filter(d => d.ok).length, pts = points(n), prenom = (enfant && enfant.prenom) || "L'enfant";
   const titre = F(s, 'titre') || '', st = status(n);
-  const etatTxt = st === 'done' ? (valideeAdulte && rec.validee ? 'KodeQuest validée (par l\'adulte)' : 'KodeQuest réussie') : st === 'open' ? 'KodeQuest en cours' : 'KodeQuest pas encore ouverte';
+  const etatTxt = st === 'done' ? (valideeAdulte && rec.validee ? 'KeyQuest validée (par l\'adulte)' : 'KeyQuest réussie') : st === 'open' ? 'KeyQuest en cours' : 'KeyQuest pas encore ouverte';
   const reussis = defis.filter(d => d.ok).map(d => d.nom), restants = defis.filter(d => !d.ok).map(d => d.nom);
   const bilan = [
-    `${prenom} · ${n === 0 ? 'Permis de la Souris' : 'KodeQuest ' + n + ' « ' + titre + ' »'}`,
+    `${prenom} · ${n === 0 ? 'Permis de la Souris' : 'KeyQuest ' + n + ' « ' + titre + ' »'}`,
     `${etatTxt} : ${nbOk} défi${nbOk > 1 ? 's' : ''} réussi${nbOk > 1 ? 's' : ''} sur ${defis.length}${pts ? ', ' + pts + ' KodXP' : ''}.`,
     reussis.length ? `Réussi : ${reussis.join(' ; ')}.` : '',
     restants.length ? `À retravailler : ${restants.join(' ; ')}.` : '',
-    s.objectif ? `Objectif de la KodeQuest : ${s.objectif}` : '',
+    s.objectif ? `Objectif de la KeyQuest : ${s.objectif}` : '',
     (s.competences || []).length ? `Compétences travaillées : ${s.competences.join(' ; ')}.` : '',
   ].filter(Boolean).join('\n');
   const badge = d => d.etat === 'ok' ? `<span class="badge ok">RÉUSSI</span>` : d.etat === 'encours' ? `<span class="badge todo">COMMENCÉ</span>` : `<span class="badge">PAS ENCORE</span>`;
   const ov = modal(`<div class="dt">
-    <p class="dt-top">${n === 0 ? 'PERMIS DE LA SOURIS' : 'KODEQUEST ' + n} · ${esc(prenom)}</p>
+    <p class="dt-top">${n === 0 ? 'PERMIS DE LA SOURIS' : 'KEYQUEST ' + n} · ${esc(prenom)}</p>
     <h2>${esc(titre)}</h2>
     <p class="dt-etat ${st}">${esc(etatTxt)} · ${nbOk} / ${defis.length} défis${pts ? ` · ★ ${pts} / ${s.max || 20} ${tr('pts')}` : ''}</p>
     ${s.objectif ? `<div class="dt-bloc"><h4>Objectif</h4><p>${esc(s.objectif)}</p></div>` : ''}
@@ -1052,7 +1052,7 @@ function route(){
   }
   if (ADMIN){ location.reload(); return; }   // on quitte l'admin : le cahier de l'enfant repart proprement
   $('#ecranLogin').hidden = true;
-  if (!enfant){ if (isAdminLogged() && !ACCUEIL_CONNEXION){ location.replace('#admin'); return; } showEntree(); return; }   // un admin qui revient d'une KodeQuest retrouve l'espace admin
+  if (!enfant){ if (isAdminLogged() && !ACCUEIL_CONNEXION){ location.replace('#admin'); return; } showEntree(); return; }   // un admin qui revient d'une KeyQuest retrouve l'espace admin
   if (!$('#accueil').hidden || !$('#entree').hidden) return;
   fromHash(); render();
 }
@@ -1065,9 +1065,9 @@ $('#loginForm').onsubmit = async e => {
   $('#lgPw').value = ''; route();
 };
 /* Espace admin : un petit menu à 3 onglets (Élèves · Contenu · Programme / diagramme), pour la classe choisie */
-const ONGLETS = [['eleves', '👧 Élèves', 'Les élèves de la classe : nom, code et progression. Touche un élève pour voir ses statistiques et valider une KodeQuest.'],
-                 ['contenu', '📚 Contenu', 'Les KodeQuests de la classe : modifier leur texte, leurs notions et compétences, ou le contenu du jeu (script, vidéo).'],
-                 ['programme', '🗺 Programme / diagramme', 'La carte de la classe : touche un KodeLab pour voir le programme de chaque KodeQuest.']];
+const ONGLETS = [['eleves', '👧 Élèves', 'Les élèves de la classe : nom, code et progression. Touche un élève pour voir ses statistiques et valider une KeyQuest.'],
+                 ['contenu', '📚 Contenu', 'Les KeyQuests de la classe : modifier leur texte, leurs notions et compétences, ou le contenu du jeu (script, vidéo).'],
+                 ['programme', '🗺 Programme / diagramme', 'La carte de la classe : touche un KodeLab pour voir le programme de chaque KeyQuest.']];
 let adminOnglet = (() => { try { return sessionStorage.getItem('arcade-admin-onglet') || 'programme'; } catch(e) { return 'programme'; } })();
 function renderAdminCarte(){
   if (!ONGLETS.some(o => o[0] === adminOnglet)) adminOnglet = 'programme';
@@ -1098,18 +1098,18 @@ function renderContenu(){
       <td>${pret ? '<span class="badge ok">PRÊTE</span>' : '<span class="badge">À CONSTRUIRE</span>'}</td>
       <td class="ae-act">${pret ? `<button class="btn ghost sm ac-ed" data-n="${n}">✎ Modifier</button><a class="btn ghost sm" href="${esc(s.url)}#textes">Contenu du jeu</a><button class="btn ghost sm ac-fi" data-n="${n}">Voir la fiche</button>` : s.nouvelle ? `<button class="btn ghost sm ac-ed" data-n="${n}">✎ Modifier</button>` : ''}</td></tr>`;
   };
-  box.innerHTML = `<div class="ac-head"><h2 style="color:var(--purple);text-shadow:none">CONTENU PÉDAGOGIQUE</h2><button type="button" class="btn go sm ac-plus" id="acPlus" title="Ajouter une KodeQuest" aria-label="Ajouter une KodeQuest">+</button></div>
+  box.innerHTML = `<div class="ac-head"><h2 style="color:var(--purple);text-shadow:none">CONTENU PÉDAGOGIQUE</h2><button type="button" class="btn go sm ac-plus" id="acPlus" title="Ajouter une KeyQuest" aria-label="Ajouter une KeyQuest">+</button></div>
     <p class="small" style="margin:6px 0 12px">${esc(PRESENTATION[adminClasse] || '')}</p>
-    <div class="ae-wrap"><table class="ae"><thead><tr><th>N°</th><th>KodeQuest</th><th>État</th><th></th></tr></thead><tbody>${liste.map(ligne).join('')}</tbody></table></div>`;
+    <div class="ae-wrap"><table class="ae"><thead><tr><th>N°</th><th>KeyQuest</th><th>État</th><th></th></tr></thead><tbody>${liste.map(ligne).join('')}</tbody></table></div>`;
   box.querySelectorAll('.ac-ed').forEach(b => b.onclick = () => editSeance(+b.dataset.n));
   $('#acPlus').onclick = () => ajouterSeance();
   box.querySelectorAll('.ac-fi').forEach(b => b.onclick = () => ficheSeule(+b.dataset.n));
 }
-/* « Voir la fiche » : une page avec la fiche de cette KodeQuest seule (#admin-fiche-N) ; « ◀ Retour » revient là où on était */
+/* « Voir la fiche » : une page avec la fiche de cette KeyQuest seule (#admin-fiche-N) ; « ◀ Retour » revient là où on était */
 let ficheN = null, ficheRetour = '#admin';
 function ficheSeule(n){ ficheRetour = location.hash || '#admin'; location.hash = '#admin-fiche-' + n; }
 
-/* ---------- Admin : modifier les blocs (pictogramme, titre fun) et les KodeQuests (titre, résumé, mot du jour, étapes, image) ----------
+/* ---------- Admin : modifier les blocs (pictogramme, titre fun) et les KeyQuests (titre, résumé, mot du jour, étapes, image) ----------
    Enregistré dans parcours-perso.js par le serveur local (python3 server.py), puis mis en ligne avec « Publier ». */
 const PERSO = () => JSON.parse(JSON.stringify(window.PARCOURS_PERSO || {}));
 const persoKey = n => n === 0 ? 'permis' : niveau + ':' + n;
@@ -1158,10 +1158,10 @@ async function editBloc(b){
   };
 }
 const SPRITES = ['fusee', 'saturne', 'terre', 'mars', 'jupiter', 'asteroides', 'lune', 'savants', 'prof'];
-/* « + » de l'onglet Contenu : créer une KodeQuest dans une place libre du parcours (titre, résumé, mot du jour, notions, compétences, lien du jeu) */
+/* « + » de l'onglet Contenu : créer une KeyQuest dans une place libre du parcours (titre, résumé, mot du jour, notions, compétences, lien du jeu) */
 /* Présentation du contenu pédagogique de chaque niveau (onglet Contenu de l'espace admin). */
 const PRESENTATION = {
-  Maternelle: "Premiers pas dans la pensée informatique : se repérer dans l'espace, suivre et donner des consignes de déplacement, reconnaître une suite logique. Chaque KodeQuest part d'une histoire du Professeur Pile Poil et passe beaucoup par le jeu.",
+  Maternelle: "Premiers pas dans la pensée informatique : se repérer dans l'espace, suivre et donner des consignes de déplacement, reconnaître une suite logique. Chaque KeyQuest part d'une histoire du Professeur Pile Poil et passe beaucoup par le jeu.",
   CP: "Les bases du codage : un programme est une suite d'instructions dans un ordre précis. Les enfants écrivent des trajets avec des flèches, ramassent des objets, trouvent et réparent les bugs, puis découvrent les boucles et les événements. Chaque période se termine par un FabriKathon.",
   CE1: "On consolide les bases avec des programmes plus longs : séquences, débogage, obstacles et objets à ramasser. Les enfants apprennent à prévoir leur trajet avant de lancer le programme, puis à le raccourcir avec des boucles.",
   CE2: "Les enfants passent des flèches aux blocs : boucles « répéter », premiers événements et débogage de programmes plus longs. Chaque KodeLab de la carte porte un titre pour se repérer dans les notions.",
@@ -1173,17 +1173,17 @@ async function ajouterSeance(){
   const libres = Array.from({length: TOTAL}, (_, i) => i + 1).filter(n => !N.seances.some(s => s.n === n));
   if (!libres.length){ alert('Toutes les places du parcours sont déjà prises.'); return; }
   const prog = n => ((window.PROGRAMME || {})[niv] || {})[n] || {};
-  const ov = modal(`<h2>NOUVELLE KODEQUEST · ${esc(N.nom || adminClasse)}</h2>
-    <label class="fl">Place dans le parcours<select class="ac-input" name="n">${libres.map(n => `<option value="${n}">KodeQuest ${n}${isProjet(n) ? ' (FabriKathon)' : ''}${prog(n).titre ? ' · ' + esc(prog(n).titre) : ''}</option>`).join('')}</select></label>
+  const ov = modal(`<h2>NOUVELLE KEYQUEST · ${esc(N.nom || adminClasse)}</h2>
+    <label class="fl">Place dans le parcours<select class="ac-input" name="n">${libres.map(n => `<option value="${n}">KeyQuest ${n}${isProjet(n) ? ' (FabriKathon)' : ''}${prog(n).titre ? ' · ' + esc(prog(n).titre) : ''}</option>`).join('')}</select></label>
     <label class="fl">Titre<input class="ac-input" name="titre"></label>
     <label class="fl">Résumé<textarea class="ac-input" name="resume" rows="3"></textarea></label>
     <label class="fl">Mot du jour<input class="ac-input" name="mot"></label>
     <label class="fl">Notions abordées (une par ligne)<textarea class="ac-input" name="notions" rows="4"></textarea></label>
     <label class="fl">Compétences acquises (une par ligne)<textarea class="ac-input" name="competences" rows="4"></textarea></label>
     <label class="fl">Adresse du jeu<input class="ac-input" name="url" placeholder="seances/${niv}/seance-${libres[0]}/index.html"></label>
-    <p class="small">Tous les champs sont obligatoires pour créer la KodeQuest.</p>
+    <p class="small">Tous les champs sont obligatoires pour créer la KeyQuest.</p>
     ${ok ? '' : ROLabel}
-    <div class="actions">${ok ? '<button class="btn go save">Créer la KodeQuest</button>' : ''}<button class="btn ghost close">Fermer</button></div>`);
+    <div class="actions">${ok ? '<button class="btn go save">Créer la KeyQuest</button>' : ''}<button class="btn ghost close">Fermer</button></div>`);
   const sel = ov.querySelector('[name=n]');
   const remplir = () => { const p = prog(+sel.value); ov.querySelector('[name=titre]').value = p.titre || ''; ov.querySelector('[name=notions]').value = p.notion || ''; ov.querySelector('[name=resume]').value = p.objectif || ''; };
   const CHAMPS = [['titre', 'le titre'], ['resume', 'le résumé'], ['mot', 'le mot du jour'], ['notions', 'les notions'], ['competences', 'les compétences'], ['url', "l'adresse du jeu"]];
@@ -1204,7 +1204,7 @@ async function ajouterSeance(){
 }
 async function editSeance(n){
   const ok = await canEdit(), s = info(n);
-  const ov = modal(`<h2>${n === 0 ? 'PERMIS DE LA SOURIS' : 'KODEQUEST ' + n}</h2>
+  const ov = modal(`<h2>${n === 0 ? 'PERMIS DE LA SOURIS' : 'KEYQUEST ' + n}</h2>
     <label class="fl">Titre<input class="ac-input" name="titre" value="${esc(s.titre || '')}"></label>
     <label class="fl">Résumé<textarea class="ac-input" name="resume" rows="4">${esc(s.resume || '')}</textarea></label>
     <label class="fl">Mot du jour<input class="ac-input" name="mot" value="${esc(s.mot || '')}"></label>
@@ -1219,9 +1219,9 @@ async function editSeance(n){
     <label class="fl">… ou importer une image (PNG, JPG, WEBP)<input type="file" name="img" accept="image/png,image/jpeg,image/webp,image/gif"></label>
     ${s.photo ? `<p class="small">Image importée : ${esc(s.photo)}</p>` : ''}
     ${ok ? '' : ROLabel}
-    <div class="actions">${ok ? '<button class="btn go save">Enregistrer</button>' : ''}${ok && s.nouvelle ? '<button class="btn ghost del">🗑 Supprimer cette KodeQuest</button>' : ''}<button class="btn ghost close">Fermer</button></div>`);
+    <div class="actions">${ok ? '<button class="btn go save">Enregistrer</button>' : ''}${ok && s.nouvelle ? '<button class="btn ghost del">🗑 Supprimer cette KeyQuest</button>' : ''}<button class="btn ghost close">Fermer</button></div>`);
   const del = ov.querySelector('.del'); if (del) del.onclick = async () => {
-    if (!confirm('Supprimer la KodeQuest ' + n + ' « ' + (s.titre || '') + ' » ?')) return;
+    if (!confirm('Supprimer la KeyQuest ' + n + ' « ' + (s.titre || '') + ' » ?')) return;
     const P = PERSO(); delete (P.seances || {})[persoKey(n)];
     try { del.disabled = true; await savePerso(P); } catch(err) { del.disabled = false; ov.fail(err.message); }
   };
@@ -1250,19 +1250,19 @@ async function editSeance(n){
     } catch(err) { sv.disabled = false; ov.fail(err.message); }
   };
 }
-/* Les modifications de l'admin s'appliquent aux KodeQuests et aux blocs, au chargement de la page */
+/* Les modifications de l'admin s'appliquent aux KeyQuests et aux blocs, au chargement de la page */
 (function applyPerso(){
   const P = window.PARCOURS_PERSO || {};
   const seanceDe = k => k === 'permis' ? window.PERMIS : (([niv, n]) => NIVEAUX[niv] && NIVEAUX[niv].seances.find(x => x.n === +n))(k.split(':'));
   Object.entries(window.NOTIONS || {}).forEach(([k, o]) => { const s = seanceDe(k); if (s){ s.notions = (o.notions || []).slice(); s.competences = (o.competences || []).slice(); if (o.objectif) s.objectif = o.objectif; } });
-  if (P.cles) window.SEANCES_CLES = Object.assign(window.SEANCES_CLES || {}, P.cles);   // KodeQuests clés cochées dans l'admin
+  if (P.cles) window.SEANCES_CLES = Object.assign(window.SEANCES_CLES || {}, P.cles);   // KeyQuests clés cochées dans l'admin
   Object.entries(P.blocs || {}).forEach(([b, o]) => { if (window.BLOCS && BLOCS[+b]) Object.assign(BLOCS[+b], o); });
   Object.entries(P.blocsNiveau || {}).forEach(([niv, l]) => Object.entries(l || {}).forEach(([b, o]) => { const BN = (window.BLOCS_NIVEAU = window.BLOCS_NIVEAU || {}); if (BN[niv] && BN[niv][+b]) Object.assign(BN[niv][+b], o); }));
   Object.entries(P.seances || {}).forEach(([k, o]) => {
     let s = null;
     if (k === 'permis') s = window.PERMIS; else {
       const [niv, n] = k.split(':'); s = NIVEAUX[niv] && NIVEAUX[niv].seances.find(x => x.n === +n);
-      if (!s && o.nouvelle && NIVEAUX[niv] && +n >= 1){   // KodeQuest créée avec « + » dans l'onglet Contenu
+      if (!s && o.nouvelle && NIVEAUX[niv] && +n >= 1){   // KeyQuest créée avec « + » dans l'onglet Contenu
         s = {n: +n, titre: o.titre, url: o.url || '', cle: 'arcade-' + niv + '-seance' + n, max: 20, image: 'fusee', resume: '', mot: '', etapes: [], notions: [], competences: [], nouvelle: true};
         NIVEAUX[niv].seances.push(s); NIVEAUX[niv].seances.sort((a, b) => a.n - b.n);
       }
@@ -1280,7 +1280,7 @@ async function editSeance(n){
 
 $('#backMap').onclick = () => { if (ADMIN && ficheN != null){ location.hash = ficheRetour.startsWith('#admin-fiche') ? '#admin' : ficheRetour; return; } go('carte'); };
 
-/* ---------- Écran de chargement façon console portable : la barre se remplit bloc par bloc, puis la KodeQuest s'ouvre ---------- */
+/* ---------- Écran de chargement façon console portable : la barre se remplit bloc par bloc, puis la KeyQuest s'ouvre ---------- */
 let gbCtx = null;
 function blip(f, ms = 45){
   try { gbCtx = gbCtx || new (window.AudioContext || window.webkitAudioContext)();
@@ -1303,7 +1303,7 @@ function loadSeance(s){
   document.body.appendChild(ov);
   const cells = ov.querySelectorAll('.gb-bar i'), pct = ov.querySelector('.gb-pct'), gb = ov.querySelector('.gb');
   const fast = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // on prépare la KodeQuest pendant que la barre avance (elle s'ouvrira plus vite)
+  // on prépare la KeyQuest pendant que la barre avance (elle s'ouvrira plus vite)
   const ready = Promise.race([fetch(s.url, {cache:'force-cache'}).catch(() => {}), new Promise(r => setTimeout(r, 4000))]);
   let k = 0;
   const step = () => {
@@ -1319,12 +1319,12 @@ function loadSeance(s){
   setTimeout(step, fast ? 50 : 300);
 }
 
-/* ---------- Valider une KodeQuest à la main (admin connecté, ou ordinateur de l'intervenant) ----------
-   Valider la KodeQuest n valide aussi le Permis et les KodeQuests d'avant (sinon la carte aurait des trous).
-   « Retirer » enlève la KodeQuest n et celles d'après. */
+/* ---------- Valider une KeyQuest à la main (admin connecté, ou ordinateur de l'intervenant) ----------
+   Valider la KeyQuest n valide aussi le Permis et les KeyQuests d'avant (sinon la carte aurait des trous).
+   « Retirer » enlève la KeyQuest n et celles d'après. */
 const peutValider = () => LOCAL || isAdminLogged();
 const listeAValider = () => [...(needsPermis() ? [0] : []), ...SEANCES.filter(s => s.url).map(s => s.n)];
-/* Valider / retirer des KodeQuests, sur la progression en cours (STORE_LIVE) ou sur celle d'un compte rangé sur cette tablette (storeCompte) */
+/* Valider / retirer des KeyQuests, sur la progression en cours (STORE_LIVE) ou sur celle d'un compte rangé sur cette tablette (storeCompte) */
 const PERMIS_CLASSES = ['Maternelle', 'CP'];
 const STORE_LIVE = {get: k => localStorage.getItem(k), set: (k, v) => v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v), save(){}};
 function storeCompte(id){
@@ -1333,7 +1333,7 @@ function storeCompte(id){
   return {get: k => k in snap ? snap[k] : null, set: (k, v) => { if (v == null) delete snap[k]; else snap[k] = v; }, save: () => { try { localStorage.setItem(PROFIL(id), JSON.stringify(snap)); } catch(e) {} }};
 }
 const cahierDe = (st, N) => { let c = null; try { c = JSON.parse(st.get(N.cahier) || 'null'); } catch(e) {} c = c || {}; c.seances = c.seances || {}; return c; };
-/* Journal d'activité : ajouté au cahier du niveau (les KodeQuests y écrivent aussi) */
+/* Journal d'activité : ajouté au cahier du niveau (les KeyQuests y écrivent aussi) */
 function journalDans(st, N, e, n, d){ const c = cahierDe(st, N), j = c.journal = c.journal || []; j.push({t:Date.now(), n, e, d}); if (j.length > 1500) j.splice(0, j.length - 1500); st.set(N.cahier, JSON.stringify(c)); }
 function validerDans(st, N, avecPermis, n){
   journalDans(st, N, 'admin-valide', n);
@@ -1357,11 +1357,11 @@ function retirerDans(st, N, n){
 function validerSeance(n){ try { validerDans(STORE_LIVE, {seances: SEANCES, cahier: CAHIER_KEY}, needsPermis(), n); } catch(e) {} }
 function retirerSeance(n){ try { retirerDans(STORE_LIVE, {seances: SEANCES, cahier: CAHIER_KEY}, n); } catch(e) {} }
 
-/* Dans la fiche d'une KodeQuest (admin) : valider ou retirer cette KodeQuest pour un enfant de la classe */
+/* Dans la fiche d'une KeyQuest (admin) : valider ou retirer cette KeyQuest pour un enfant de la classe */
 function aeFiche(n){
   if (!ADMIN || !info(n).url) return '';
   const liste = COMPTES.filter(c => c && c.classe === adminClasse);
-  if (!liste.length) return `<p class="small ae-fiche-vide">Aucun enfant en ${esc(adminClasse || '')} pour valider cette KodeQuest.</p>`;
+  if (!liste.length) return `<p class="small ae-fiche-vide">Aucun enfant en ${esc(adminClasse || '')} pour valider cette KeyQuest.</p>`;
   return `<div class="ae-fiche" data-n="${n}"><h4>Valider pour un enfant</h4>
     <div class="ae-act"><select class="ac-input ae-sel ae-qui">${liste.map(c => `<option value="${c.empreinte.slice(0, 16)}">${esc(c.prenom)}${c.test ? ' (test)' : ''}</option>`).join('')}</select>
     <button class="btn go sm ae-ok">✓ Valider</button><button class="btn ghost sm ae-no">Retirer</button></div>
@@ -1387,7 +1387,7 @@ function statsEleve(c){
       const etat = rec.validee && !fait ? 'valide' : !fait ? (e.pts.some(k => k in pts) ? 'encours' : 'non') : gagne <= plancher ? 'revoir' : 'ok';
       return {nom: e.nom, etat, gagne};
     });
-    // fin du travail : la fin de la KodeQuest ; sinon (en cours, ou validée à la main) le dernier geste de l'enfant dans le journal
+    // fin du travail : la fin de la KeyQuest ; sinon (en cours, ou validée à la main) le dernier geste de l'enfant dans le journal
     const t0 = stt.t0, fin = rec.done && !rec.validee ? rec.t : (dernier[s.n] || (cah.last && cah.last.n === s.n ? cah.last.t : null));
     const temps = t0 && fin && fin > t0 ? fin - t0 : 0;
     const gagnes = Object.values(pts).reduce((a, b) => a + b, 0);
@@ -1401,7 +1401,7 @@ function statsEleve(c){
 /* ---------- Notions à approfondir et exercice de rattrapage ----------
    À la fin de chaque atelier (évènement « fin » du journal), le cahier demande un exercice au serveur
    (/api/exercice : « IA de test » gratuite, ia_test.py), à partir des notions fragiles de l'enfant.
-   À sa connexion suivante, l'enfant doit réussir cet exercice avant de retrouver la carte et les KodeQuests. */
+   À sa connexion suivante, l'enfant doit réussir cet exercice avant de retrouver la carte et les KeyQuests. */
 const CONNEXION_KEY = 'arcade-connexion';   // heure de la connexion en cours (cet onglet)
 try { if (enfant && !sessionStorage.getItem(CONNEXION_KEY)) sessionStorage.setItem(CONNEXION_KEY, String(Date.now())); } catch(e) {}
 const pctS = x => x.max ? Math.round(100 * (x.pts || 0) / x.max) : 0;
@@ -1421,7 +1421,7 @@ function analyseNotions(c, S){
     const mt = moyT(x.n); if (mt && x.temps > 1.5 * mt) raisons.push(`plus lent que la classe (${duree(x.temps)} contre ${duree(mt)})`);
     if (raisons.length) fragiles.push({x, raisons, notions: notionsDe(x, c)});
   });
-  // une notion = une ligne, avec toutes ses raisons (sans parler de KodeQuest)
+  // une notion = une ligne, avec toutes ses raisons (sans parler de KeyQuest)
   const parNotion = new Map();
   fragiles.forEach(f => f.notions.forEach(no => { const r = parNotion.get(no) || new Set(); f.raisons.forEach(x => r.add(x)); parNotion.set(no, r); }));
   const finies = S.faites.filter(x => !x.validee);
@@ -1460,8 +1460,8 @@ async function fabriquerExercice(c, st, N, force){
   return exo;
 }
 let EXO_FAB = false;
-const SEUIL_EXO = 0.75;   // moins de 15/20 (75 %) à une KodeQuest : exercice de rattrapage avant la KodeQuest suivante
-function verifierExercice(){   // une KodeQuest vient d'être terminée avec moins de 15/20 : on prépare l'exercice tout de suite
+const SEUIL_EXO = 0.75;   // moins de 15/20 (75 %) à une KeyQuest : exercice de rattrapage avant la KeyQuest suivante
+function verifierExercice(){   // une KeyQuest vient d'être terminée avec moins de 15/20 : on prépare l'exercice tout de suite
   if (EXO_FAB || ADMIN || !enfant || !enfant.compte) return;
   const c = C(), fins = (c.journal || []).filter(x => x.e === 'fin'), der = fins[fins.length - 1], g = c.exercice ? c.exercice.genere : 0;
   if (!der || !(der.t > g)) return;
@@ -1476,7 +1476,7 @@ function verifierExercice(){   // une KodeQuest vient d'être terminée avec moi
 }
 function exoBloquant(){
   if (ADMIN || !enfant || !enfant.compte) return null;
-  const e = C().exercice;   // VERSION DE TEST : l'exercice bloque tout de suite (avant la KodeQuest suivante), pas à la connexion suivante
+  const e = C().exercice;   // VERSION DE TEST : l'exercice bloque tout de suite (avant la KeyQuest suivante), pas à la connexion suivante
   return e && e.etat !== 'reussi' ? e : null;
 }
 function majExo(fn){ const c = C(); if (!c.exercice) return; fn(c.exercice); try { localStorage.setItem(CAHIER_KEY, JSON.stringify(c)); } catch(e) {} }
@@ -1577,25 +1577,25 @@ function renderEnfants(){
     return `<tr class="ae-row" data-i="${i}" tabindex="0" title="Voir la fiche de ${esc(c.prenom)}">
       <td><b>${esc(c.prenom)}</b>${c.test ? ' <span class="tag-test">test</span>' : ''}${enfant && enfant.compte === S.id ? ' <span class="tag-live">connecté</span>' : ''}</td>
       <td><code class="ae-code">${esc(c.code || '—')}</code></td>
-      <td><div class="ae-prog"><div class="ae-pc"><b>${S.pc} %</b><div class="ae-bar"><i style="width:${S.pc}%"></i></div></div><span>${S.avecPermis ? (S.permisOk ? 'Permis ✓ · ' : 'Permis — · ') : ''}${S.faites.length} / ${TOTAL} KodeQuests</span></div></td>
-      <td>${S.enCours ? `<span class="ae-encours">${S.enCours.n === 0 ? 'Permis' : isProjet(S.enCours.n) ? 'FabriKathon · S' + S.enCours.n : 'KodeQuest ' + S.enCours.n}</span><br><span class="small">${esc(S.enCours.titre)}</span>` : '<span class="small">Tout est fini ✓</span>'}</td>
+      <td><div class="ae-prog"><div class="ae-pc"><b>${S.pc} %</b><div class="ae-bar"><i style="width:${S.pc}%"></i></div></div><span>${S.avecPermis ? (S.permisOk ? 'Permis ✓ · ' : 'Permis — · ') : ''}${S.faites.length} / ${TOTAL} KeyQuests</span></div></td>
+      <td>${S.enCours ? `<span class="ae-encours">${S.enCours.n === 0 ? 'Permis' : isProjet(S.enCours.n) ? 'FabriKathon · S' + S.enCours.n : 'KeyQuest ' + S.enCours.n}</span><br><span class="small">${esc(S.enCours.titre)}</span>` : '<span class="small">Tout est fini ✓</span>'}</td>
       <td class="ae-voir">Voir la fiche ▶</td></tr>`;
   };
   box.innerHTML = `<h2 style="color:var(--purple);text-shadow:none">LES ÉLÈVES · ${esc(adminClasse || '')}</h2>
-    <p class="small" style="margin:6px 0 12px">Touche un enfant pour voir ses statistiques : temps par KodeQuest, défis réussis, notions à revoir, et pour valider une KodeQuest. La progression est enregistrée automatiquement sur la tablette où l'enfant joue.</p>
+    <p class="small" style="margin:6px 0 12px">Touche un enfant pour voir ses statistiques : temps par KeyQuest, défis réussis, notions à revoir, et pour valider une KeyQuest. La progression est enregistrée automatiquement sur la tablette où l'enfant joue.</p>
     ${liste.length ? `<div class="ae-wrap"><table class="ae"><thead><tr><th>Nom</th><th>Code</th><th>Progression</th><th>En ce moment</th><th></th></tr></thead><tbody>${liste.map(ligne).join('')}</tbody></table></div>`
       : `<p>Aucun élève en ${esc(adminClasse || '')}. Pour en créer un : <code>python3 server.py --compte "Prénom" ${esc(adminClasse || 'CP')}</code></p>`}`;
   box.querySelectorAll('.ae-row').forEach(tr => { const open = () => { location.hash = '#admin-eleve-' + liste[+tr.dataset.i].empreinte.slice(0, 16); }; tr.onclick = open; tr.onkeydown = e => { if (e.key === 'Enter') open(); }; });
 }
 let eleveId = null;
-const ELEVE_OUVERTS = new Set();   // blocs et KodeQuests ouverts sur la page de l'élève (gardés quand on valide)
-/* Journal d'activité d'un élève, replié : un bloc par jour (connexions, écrans, défis réussis, erreurs, fins de KodeQuest, actions de l'admin) */
+const ELEVE_OUVERTS = new Set();   // blocs et KeyQuests ouverts sur la page de l'élève (gardés quand on valide)
+/* Journal d'activité d'un élève, replié : un bloc par jour (connexions, écrans, défis réussis, erreurs, fins de KeyQuest, actions de l'admin) */
 const ECRANS = {intro:"l'histoire", step2:'la devinette et le mot du jour', step4:'le défi final', hub:"l'écran des défis", final:'le défi final', bilan:'le bilan'};
 const nomEcran = k => ECRANS[k] || (/^(d|defi|step)(\d)/.test(k || '') ? 'le défi ' + k.match(/\d/)[0] : (k || '?'));
 function journalHtml(S){
   const j = (cahierDe(S.st, S.N).journal || []).slice().sort((a, b) => a.t - b.t);
   if (!j.length) return `<details class="jr"><summary>Journal d'activité (vide)</summary><p class="small">Rien d'enregistré pour l'instant sur cette tablette. Le journal se remplit à partir d'aujourd'hui, pendant que l'enfant joue.</p></details>`;
-  const titre = n => n === 0 ? 'Permis' : n ? 'KodeQuest ' + n : '';
+  const titre = n => n === 0 ? 'Permis' : n ? 'KeyQuest ' + n : '';
   const defi = (n, k) => { const s = S.N.seances.find(x => x.n === n), e = s && (s.etapes || []).find(e => e.pts.includes(k)); return e ? e.nom : k; };
   const ligne = x => {
     const h = new Date(x.t).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}), d = x.d || {};
@@ -1605,11 +1605,11 @@ function journalHtml(S){
       points: ['★', `${titre(x.n)} · ${defi(x.n, d.k)} : +${d.pts} KodXP`, 'jr-ok'],
       erreur: ['✗', `${titre(x.n)} · erreur${x.s ? ' dans ' + nomEcran(x.s) : ''}`, 'jr-ko'],
       fin: ['🏁', `${titre(x.n)} terminée : ${d.pts} / ${d.max} KodXP`, 'jr-ok'],
-      'admin-valide': ['✓', `Admin : ${titre(x.n) || 'KodeQuest'} validée${x.n > 1 ? ' (avec celles d\'avant)' : ''}`, ''],
+      'admin-valide': ['✓', `Admin : ${titre(x.n) || 'KeyQuest'} validée${x.n > 1 ? ' (avec celles d\'avant)' : ''}`, ''],
       'exo-genere': ['🎯', 'Exercice de rattrapage préparé pour la prochaine connexion', ''],
       'exo-rate': ['✗', 'Exercice de rattrapage : essai raté', 'jr-ko'],
       'exo-reussi': ['🏆', `Exercice de rattrapage réussi${d.essais ? ' (après ' + d.essais + ' essai' + (d.essais > 1 ? 's' : '') + ' raté' + (d.essais > 1 ? 's' : '') + ')' : ' du premier coup'}`, 'jr-ok'],
-      'admin-retire': ['↩', `Admin : ${titre(x.n) || 'KodeQuest'} retirée${x.n > 0 ? ' (et les suivantes)' : ''}`, ''],
+      'admin-retire': ['↩', `Admin : ${titre(x.n) || 'KeyQuest'} retirée${x.n > 0 ? ' (et les suivantes)' : ''}`, ''],
     }[x.e] || ['·', x.e, ''];
     return `<li class="${cls}"><time>${h}</time><span class="jr-ic">${ic}</span>${esc(txt)}</li>`;
   };
@@ -1636,11 +1636,11 @@ function renderEleve(){
   // Moyenne de la classe (élèves dont la progression est sur cette tablette)
   const autres = COMPTES.filter(x => x && x.classe === c.classe && x !== c).map(statsEleve).flatMap(o => o.seances.filter(x => x.done && !x.validee));
   const moyClasse = n => { const l = autres.filter(x => x.n === n); return l.length ? {pc: Math.round(l.reduce((a, x) => a + pct(x), 0) / l.length), t: l.reduce((a, x) => a + x.temps, 0) / l.length} : null; };
-  // Évolution : scores des KodeQuests finies, dans l'ordre
+  // Évolution : scores des KeyQuests finies, dans l'ordre
   const finies = S.faites.filter(x => !x.validee), sc = finies.map(pct);
-  let tendance = 'Pas encore assez de KodeQuests pour voir une évolution.';
-  if (sc.length >= 2){ const der = sc[sc.length - 1], av = sc.slice(0, -1).reduce((a, b) => a + b, 0) / (sc.length - 1); tendance = der >= av + 10 ? `En progrès : ${der} % à la dernière KodeQuest, contre ${Math.round(av)} % en moyenne avant.` : der <= av - 10 ? `En baisse : ${der} % à la dernière KodeQuest, contre ${Math.round(av)} % en moyenne avant.` : `Stable : autour de ${Math.round(sc.reduce((a, b) => a + b, 0) / sc.length)} % par KodeQuest.`; }
-  // Notions à approfondir : ce qu'il faut revoir (une ligne par notion, avec les raisons), sans parler de KodeQuest
+  let tendance = 'Pas encore assez de KeyQuests pour voir une évolution.';
+  if (sc.length >= 2){ const der = sc[sc.length - 1], av = sc.slice(0, -1).reduce((a, b) => a + b, 0) / (sc.length - 1); tendance = der >= av + 10 ? `En progrès : ${der} % à la dernière KeyQuest, contre ${Math.round(av)} % en moyenne avant.` : der <= av - 10 ? `En baisse : ${der} % à la dernière KeyQuest, contre ${Math.round(av)} % en moyenne avant.` : `Stable : autour de ${Math.round(sc.reduce((a, b) => a + b, 0) / sc.length)} % par KeyQuest.`; }
+  // Notions à approfondir : ce qu'il faut revoir (une ligne par notion, avec les raisons), sans parler de KeyQuest
   const A = analyseNotions(c, S), forts = A.forts, exo = cahierDe(S.st, S.N).exercice;
   const exoTxt = !exo ? '' : exo.type === 'qcm' ? `${exo.questions.length} questions : ${exo.questions.map(q => q.q).join(' / ')}`
     : exo.mode === 'ecrire' ? `Écrire un programme de ${exo.solution.length} flèches pour mener le robot à l'étoile${exo.obstacles.length ? ' en contournant ' + exo.obstacles.length + ' rocher' + (exo.obstacles.length > 1 ? 's' : '') : ''}.`
@@ -1651,7 +1651,7 @@ function renderEleve(){
   const badge = e => ({ok: '<span class="badge ok">RÉUSSI</span>', revoir: '<span class="badge todo">À REVOIR</span>', encours: '<span class="badge todo">COMMENCÉ</span>', valide: '<span class="badge">VALIDÉ À LA MAIN</span>', non: '<span class="badge">PAS ENCORE</span>'})[e];
   box.innerHTML = `
     <div class="row"><a class="btn ghost sm" href="#admin">◀ Les élèves</a></div>
-    <div class="ev-head"><div><h1>${esc(c.prenom.toUpperCase())}</h1><p class="lead">${esc(c.classe)} · code <b>${esc(c.code || '—')}</b>${S.enCours ? ` · en ce moment : ${S.enCours.n === 0 ? 'Permis de la Souris' : (isProjet(S.enCours.n) ? 'FabriKathon, ' : '') + 'KodeQuest ' + S.enCours.n + ' · ' + esc(S.enCours.titre)}` : ' · parcours terminé'}</p></div>
+    <div class="ev-head"><div><h1>${esc(c.prenom.toUpperCase())}</h1><p class="lead">${esc(c.classe)} · code <b>${esc(c.code || '—')}</b>${S.enCours ? ` · en ce moment : ${S.enCours.n === 0 ? 'Permis de la Souris' : (isProjet(S.enCours.n) ? 'FabriKathon, ' : '') + 'KeyQuest ' + S.enCours.n + ' · ' + esc(S.enCours.titre)}` : ' · parcours terminé'}</p></div>
       <div class="ev-pc"><b>${S.pc} %</b><span>du parcours</span><div class="ae-bar"><i style="width:${S.pc}%"></i></div></div></div>
     <div class="ev-grid">
       <section class="paper ev-bulle">
@@ -1668,21 +1668,21 @@ function renderEleve(){
       <section class="paper">
         <h2>Réussites et difficultés</h2>
         <div class="fe-kpis">
-          <div><b>${S.faites.length}</b><span>KodeQuests réussies</span></div>
+          <div><b>${S.faites.length}</b><span>KeyQuests réussies</span></div>
           <div><b>${dTent ? Math.round(100 * dOk / dTent) : 0} %</b><span>défis réussis facilement</span></div>
           <div><b>${dRev + dEnc}</b><span>défis difficiles</span></div>
           <div><b>${erreurs}</b><span>erreurs</span></div>
           <div><b>${duree(tTotal)}</b><span>temps de travail</span></div>
-          <div><b>${avecT.length ? duree(tTotal / avecT.length) : '—'}</b><span>par KodeQuest</span></div>
+          <div><b>${avecT.length ? duree(tTotal / avecT.length) : '—'}</b><span>par KeyQuest</span></div>
         </div>
       </section>
     </div>
     <section class="paper"><h2>Évolution</h2><p>${esc(tendance)}</p>
-      ${finies.length ? `<div class="ev-charts"><div><h4>Score par KodeQuest (%)</h4>${barres(finies.map(x => ({n: x.n, val: pct(x)})), 100, v => v.val, v => `KodeQuest ${v.n} : ${v.val} %`)}</div>
-        <div><h4>Temps par KodeQuest (min)</h4>${barres(finies.map(x => ({n: x.n, val: Math.round(x.temps / 60000)})), Math.max(1, ...finies.map(x => Math.round(x.temps / 60000))), v => v.val || '—', v => `KodeQuest ${v.n} : ${v.val} min`)}</div></div>` : ''}
+      ${finies.length ? `<div class="ev-charts"><div><h4>Score par KeyQuest (%)</h4>${barres(finies.map(x => ({n: x.n, val: pct(x)})), 100, v => v.val, v => `KeyQuest ${v.n} : ${v.val} %`)}</div>
+        <div><h4>Temps par KeyQuest (min)</h4>${barres(finies.map(x => ({n: x.n, val: Math.round(x.temps / 60000)})), Math.max(1, ...finies.map(x => Math.round(x.temps / 60000))), v => v.val || '—', v => `KeyQuest ${v.n} : ${v.val} min`)}</div></div>` : ''}
     </section>
-    <section class="paper"><h2>KodeQuest par KodeQuest</h2>
-      <p class="small" style="margin:-4px 0 12px">Touche un KodeLab ou une KodeQuest pour l'ouvrir ou la replier. « ✓ Valider » compte la KodeQuest comme réussie ; « Retirer » l'enlève (seulement cette KodeQuest).</p>
+    <section class="paper"><h2>KeyQuest par KeyQuest</h2>
+      <p class="small" style="margin:-4px 0 12px">Touche un KodeLab ou une KeyQuest pour l'ouvrir ou la replier. « ✓ Valider » compte la KeyQuest comme réussie ; « Retirer » l'enlève (seulement cette KeyQuest).</p>
       ${blocsHtml()}
     </section>
     <section class="paper">${journalHtml(S)}</section>`;
@@ -1690,7 +1690,7 @@ function renderEleve(){
     const mc = moyClasse(x.n), ouvert = ELEVE_OUVERTS.has('s' + x.n);
     const etat = x.done ? (x.validee ? '<span class="badge">VALIDÉE À LA MAIN</span>' : '<span class="badge ok">RÉUSSIE</span>') : x.commence ? '<span class="badge todo">EN COURS</span>' : '<span class="badge">PAS COMMENCÉE</span>';
     const btn = x.done ? `<button class="btn ghost sm ev-act" data-act="no" data-n="${x.n}">Retirer</button>` : `<button class="btn go sm ev-act" data-act="ok" data-n="${x.n}">✓ Valider</button>`;
-    return `<details class="fe-s" data-k="s${x.n}"${ouvert ? ' open' : ''}><summary class="fe-sh"><b>KodeQuest ${x.n} · ${esc(x.titre || '')}</b><span>${etat} · ⏱ ${duree(x.temps)} · ★ ${x.pts || 0} / ${x.max}${x.bugs ? ` · ${x.bugs} erreur${x.bugs > 1 ? 's' : ''}` : ''}${mc ? ` · classe : ${mc.pc} %, ${duree(mc.t)}` : ''} ${btn}</span></summary>
+    return `<details class="fe-s" data-k="s${x.n}"${ouvert ? ' open' : ''}><summary class="fe-sh"><b>KeyQuest ${x.n} · ${esc(x.titre || '')}</b><span>${etat} · ⏱ ${duree(x.temps)} · ★ ${x.pts || 0} / ${x.max}${x.bugs ? ` · ${x.bugs} erreur${x.bugs > 1 ? 's' : ''}` : ''}${mc ? ` · classe : ${mc.pc} %, ${duree(mc.t)}` : ''} ${btn}</span></summary>
       ${x.commence || x.done ? `<ul class="fe-defis">${x.defis.map(d => `<li><span>${esc(d.nom)}</span>${badge(d.etat)}</li>`).join('')}</ul>` : '<p class="small" style="margin:8px 0 0">Pas encore jouée sur cette tablette.</p>'}</details>`;
   }
   function blocsHtml(){
@@ -1707,7 +1707,7 @@ function renderEleve(){
   const nx = box.querySelector('#evExoNew');
   if (nx) nx.onclick = async () => { nx.disabled = true; nx.textContent = 'Préparation…'; await fabriquerExercice(c, S.st, S.N); renderEleve(); };
   box.querySelectorAll('.ev-act').forEach(b => b.onclick = e => {
-    e.preventDefault(); e.stopPropagation();   // le bouton est dans le titre repliable : il ne doit pas ouvrir/fermer la KodeQuest
+    e.preventDefault(); e.stopPropagation();   // le bouton est dans le titre repliable : il ne doit pas ouvrir/fermer la KeyQuest
     const n = +b.dataset.n, st = storeCompte(S.id);
     box.querySelectorAll('details[data-k]').forEach(d => d.open ? ELEVE_OUVERTS.add(d.dataset.k) : ELEVE_OUVERTS.delete(d.dataset.k));
     if (b.dataset.act === 'ok'){
@@ -1721,7 +1721,7 @@ function renderEleve(){
   });
 }
 
-/* ---------- Menu intervenant : réinit (nouvel enfant, ou enfant qui reprend à une KodeQuest) ---------- */
+/* ---------- Menu intervenant : réinit (nouvel enfant, ou enfant qui reprend à une KeyQuest) ---------- */
 function wipe(){
   try { localStorage.removeItem(ENFANT_KEY); PERMIS_KEYS.forEach(k => localStorage.removeItem(k)); Object.values(NIVEAUX).forEach(N => { localStorage.removeItem(N.cahier); N.seances.forEach(s => s.cle && localStorage.removeItem(s.cle)); }); } catch(e) {}
   enfant = null; ecran = 'carte';
@@ -1731,18 +1731,18 @@ const menuIntervenant = () => {   // ancien menu ⚙ (plus affiché : l'admin pa
   const ov = document.createElement('div'); ov.className = 'overlay';
   const home = () => {
     const done = SEANCES.filter(s => isDone(s.n)).map(s => s.n), cur = current();
-    const curNom = cur ? (cur.n === 0 ? 'le Permis de la Souris' : 'la KodeQuest ' + cur.n) : '';
+    const curNom = cur ? (cur.n === 0 ? 'le Permis de la Souris' : 'la KeyQuest ' + cur.n) : '';
     ov.innerHTML = `<div class="panel"><h2>MENU INTERVENANT</h2>
       <p><b>Enfant :</b> ${esc(enfant ? enfant.prenom : '—')}${enfant && enfant.classe ? ' (' + esc(enfant.classe) + ')' : ''} · parcours ${esc(NIVEAUX[niveau].nom)}</p>
-      <p><b>KodeQuests réussies :</b> ${done.length ? done.join(', ') : 'aucune'}. La KodeQuest suivante s'ouvre toute seule quand l'enfant réussit la précédente.</p>
-      ${peutValider() ? `<div class="valider"><p style="margin:0"><b>Valider une KodeQuest</b> (elle compte comme réussie avec tous les points, et les KodeQuests d'avant aussi) :</p>
-        <div class="vlist">${listeAValider().map(n => `<span class="vitem"><span>${n === 0 ? 'Permis de la Souris' : 'KodeQuest ' + n}</span>${isDone(n)
+      <p><b>KeyQuests réussies :</b> ${done.length ? done.join(', ') : 'aucune'}. La KeyQuest suivante s'ouvre toute seule quand l'enfant réussit la précédente.</p>
+      ${peutValider() ? `<div class="valider"><p style="margin:0"><b>Valider une KeyQuest</b> (elle compte comme réussie avec tous les points, et les KeyQuests d'avant aussi) :</p>
+        <div class="vlist">${listeAValider().map(n => `<span class="vitem"><span>${n === 0 ? 'Permis de la Souris' : 'KeyQuest ' + n}</span>${isDone(n)
           ? `<b class="vok">✓ réussie</b><button class="btn ghost sm vno" data-n="${n}">Retirer</button>`
           : `<button class="btn go sm vyes" data-n="${n}">✓ Valider</button>`}</span>`).join('')}</div></div>`
-        : `<p class="small">Pour valider une KodeQuest à la main, connecte-toi d'abord en admin (« Tu es un adulte ? Entre par ici »).</p>`}
+        : `<p class="small">Pour valider une KeyQuest à la main, connecte-toi d'abord en admin (« Tu es un adulte ? Entre par ici »).</p>`}
       ${LOCAL ? `<div class="actions"><a class="btn go" href="deploiement.html">Générer les voix et publier ▶</a></div>
       <p class="small">Sur ton ordinateur seulement : génère les voix qui manquent, puis envoie le site sur GitHub pour le mettre en ligne.</p>` : ''}
-      <p>« Réinit » prépare la tablette pour un enfant : un nouvel enfant commence à la KodeQuest 1 ; un enfant qui a déjà commencé reprend à la KodeQuest de ton choix. Les textes modifiés sont gardés.</p>
+      <p>« Réinit » prépare la tablette pour un enfant : un nouvel enfant commence à la KeyQuest 1 ; un enfant qui a déjà commencé reprend à la KeyQuest de ton choix. Les textes modifiés sont gardés.</p>
       <p>« Changer d'enfant » revient à l'écran du code secret : la progression de chaque enfant reste gardée sur la tablette et revient quand il retape son code.</p>
       <div class="actions"><button class="btn go switch">Changer d'enfant</button><button class="btn reset">Réinit</button><button class="btn ghost close">Fermer</button></div></div>`;
     ov.querySelector('.close').onclick = () => ov.remove();
@@ -1755,7 +1755,7 @@ const menuIntervenant = () => {   // ancien menu ⚙ (plus affiché : l'admin pa
     ov.innerHTML = `<div class="panel"><h2>RÉINIT</h2>
       <p style="font-size:24px;font-weight:700">C'est un nouvel enfant ?</p>
       <p class="warn">La progression${enfant ? ' de ' + esc(enfant.prenom) : ''} sur cette tablette sera effacée.</p>
-      <div class="actions"><button class="btn go yes">Oui, il commence à zéro</button><button class="btn no">Non, il a déjà fait des KodeQuests</button></div>
+      <div class="actions"><button class="btn go yes">Oui, il commence à zéro</button><button class="btn no">Non, il a déjà fait des KeyQuests</button></div>
       <div class="actions"><button class="btn ghost back">◀ Annuler</button></div></div>`;
     ov.querySelector('.yes').onclick = () => { wipe(); ov.remove(); showEntree(); };
     ov.querySelector('.no').onclick = () => { wipe(); ov.remove(); showAccueil(null, true); };
@@ -1766,12 +1766,12 @@ const menuIntervenant = () => {   // ancien menu ⚙ (plus affiché : l'admin pa
   document.body.appendChild(ov);
 };
 
-/* KodeQuest affichée au départ : celle en cours, sinon la prochaine à faire */
+/* KeyQuest affichée au départ : celle en cours, sinon la prochaine à faire */
 function setNiveau(v){ niveau = v; SEANCES = NIVEAUX[v].seances; CAHIER_KEY = NIVEAUX[v].cahier; pickStart(); render(); }
 function pickStart(){ const cur = current(); sel = cur ? cur.n : 1; }
 pickStart();
 
-/* ---------- Page d'accueil : prénom + classe (+ KodeQuest de reprise après un réinit) ---------- */
+/* ---------- Page d'accueil : prénom + classe (+ KeyQuest de reprise après un réinit) ---------- */
 let acClasse = null, acReprise = false, acSeance = null;
 function acSeances(){
   const list = NIVEAUX[niveauDe(acClasse || '')].seances.filter(s => s.url);
@@ -1809,7 +1809,7 @@ $('#acGo').onclick = () => {
   const prenom = $('#prenom').value.trim(); if (!prenom) return;
   enfant = {prenom, classe: acClasse || ''};
   try { localStorage.setItem(ENFANT_KEY, JSON.stringify(enfant)); localStorage.setItem(LANGUE_KEY, langue); } catch(e) {}
-  // Enfant qui reprend : les KodeQuests d'avant sont validées avec tous les points
+  // Enfant qui reprend : les KeyQuests d'avant sont validées avec tous les points
   const N = NIVEAUX[niveauDe(enfant.classe)];
   if (acReprise && needsPermis()) try { localStorage.setItem('permisNiveauxFaits', JSON.stringify(['A', 'B', 'C'])); } catch(e) {}
   if (acReprise && acSeance > 1){
@@ -1904,18 +1904,18 @@ $('#enForm').onsubmit = async e => {
 $('#acAvecCode').onclick = e => { e.preventDefault(); showEntree(); };
 
 /* La page principale est l'écran de connexion : en ouvrant le site (adresse sans #), on repart toujours du code secret.
-   On garde la session seulement au retour d'une KodeQuest (ou du Permis) et quand on recharge une page du cahier (#carte, #admin…). */
+   On garde la session seulement au retour d'une KeyQuest (ou du Permis) et quand on recharge une page du cahier (#carte, #admin…). */
 let ACCUEIL_CONNEXION = false;
 (function(){
-  let depuisKodeQuest = false;
-  try { const r = document.referrer ? new URL(document.referrer) : null; depuisKodeQuest = !!r && r.origin === location.origin && /\/seances\//.test(r.pathname); } catch(e) {}
-  if (location.hash || depuisKodeQuest) return;
+  let depuisKeyQuest = false;
+  try { const r = document.referrer ? new URL(document.referrer) : null; depuisKeyQuest = !!r && r.origin === location.origin && /\/seances\//.test(r.pathname); } catch(e) {}
+  if (location.hash || depuisKeyQuest) return;
   ACCUEIL_CONNEXION = true;
   if (enfant){ rangerProgression(); viderProgression(); enfant = null; }   // sa progression est rangée sous son compte et revient à sa prochaine connexion
 })();
 route();
 ACCUEIL_CONNEXION = false;
-window.addEventListener('pageshow', e => {   // retour depuis une KodeQuest : on enlève l'écran de chargement et on met à jour
+window.addEventListener('pageshow', e => {   // retour depuis une KeyQuest : on enlève l'écran de chargement et on met à jour
   document.querySelectorAll('.gb-load').forEach(x => x.remove());
   if (e.persisted && $('#accueil').hidden && $('#entree').hidden){ fromHash(); render(); }
 });

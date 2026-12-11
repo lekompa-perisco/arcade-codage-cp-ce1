@@ -21,7 +21,7 @@ const MOUSE_SRC="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjAwIDcwMCIge
 /* Mascotte Professeur Pile Poil — PLACEHOLDER temporaire.
    Pour remettre ta vraie mascotte : remplace la valeur ci-dessous
    par "data:image/png;base64,XXXX" (ta vraie image). */
-KOMPA_SRC="assets/images/professeur-contour.webp";   // même Professeur que dans les KodeQuests, contour net pour le fond nuit
+KOMPA_SRC="assets/images/professeur-contour.webp";   // même Professeur que dans les KeyQuests, contour net pour le fond nuit
 
 /* Nom affiché/lu de la mascotte. Les identifiants techniques (kompaEl, kompaPeekImg, KOMPA_SRC,
    classes CSS .kompa-*, noms de fichiers) restent inchangés : seul le texte visible porte ce nom. */

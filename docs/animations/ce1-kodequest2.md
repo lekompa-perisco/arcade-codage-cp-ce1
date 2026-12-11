@@ -1,10 +1,10 @@
-# KodeQuest 2 (CE1) · « La rose des vents »
+# KeyQuest 2 (CE1) · « La rose des vents »
 ## Déroulé exact du dessin animé, pour générer la vidéo par IA
 
 **Durée : 35 s** (0:32,0 d'histoire, puis 3 s sur l'image finale).
-Ce déroulé reprend **exactement** ce que joue la KodeQuest : mêmes répliques, mêmes temps, mêmes actions.
+Ce déroulé reprend **exactement** ce que joue la KeyQuest : mêmes répliques, mêmes temps, mêmes actions.
 
-**Audio** : utilise ta piste. Les temps ci-dessous sont ceux de la KodeQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
+**Audio** : utilise ta piste. Les temps ci-dessous sont ceux de la KeyQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
 
 Dans l'image, le Nord est en haut, le Sud en bas, l'Est à droite et l'**Ouest à gauche** : vérifie bien que la rose des vents générée respecte ça (les outils inversent parfois E et O). En français l'Ouest s'écrit **O**.
 
@@ -12,7 +12,7 @@ Dans l'image, le Nord est en haut, le Sud en bas, l'Est à droite et l'**Ouest �
 
 ## 1. Style
 
-Même style que la KodeQuest 1 CP : dessin animé 3D « low poly » (facettes comme du papier plié). La bible de style complète et les images de référence sont dans [`../animation-kodequest1/script-animation.md`](../animation-kodequest1/script-animation.md) et [`../animation-kodequest1/references/`](../animation-kodequest1/references/).
+Même style que la KeyQuest 1 CP : dessin animé 3D « low poly » (facettes comme du papier plié). La bible de style complète et les images de référence sont dans [`../animation-kodequest1/script-animation.md`](../animation-kodequest1/script-animation.md) et [`../animation-kodequest1/references/`](../animation-kodequest1/references/).
 Donne `professeur-low-poly-pied.jpg` comme image de référence pour chaque plan.
 
 **Univers de cet épisode** : La côte de **Bretagne** : plage de sable, rochers, mer bleue en bas de l'image, et un **phare** rouge et blanc en haut à droite.
@@ -48,7 +48,7 @@ Décor : Grande **rose des vents** dans le ciel.
 | 5 | 0:23,3 → 0:27,3 | **E** (à droite) s'allume, puis **O** (à gauche). Il montre la droite, puis la gauche. | **s3_b** · « À droite, c'est l'Est. À gauche, c'est l'Ouest. Ce sont les quatre points cardinaux. » |
 | 6 | 0:27,6 → 0:31,7 | Il se tourne vers la caméra et demande de l'aide aux enfants ; derrière lui, le phare. | **s3_c** · « Kompagnon, aide-moi à retrouver les trois morceaux de ma boussole, puis à aller au phare ! » |
 
-| Fin | 0:32,0 → 0:35,0 | Le Professeur sur la plage devant le phare, qui se balance en attendant. (Dans la KodeQuest, le bouton pour commencer apparaît ici : ne pas le mettre dans la vidéo.) | — |
+| Fin | 0:32,0 → 0:35,0 | Le Professeur sur la plage devant le phare, qui se balance en attendant. (Dans la KeyQuest, le bouton pour commencer apparaît ici : ne pas le mettre dans la vidéo.) | — |
 
 ---
 
@@ -72,9 +72,9 @@ Fin. [3 s] `The professor on the beach in front of the lighthouse, gently swayin
 2. **Animation** : image → vidéo, de la durée indiquée. Les plans de plus de 8 s peuvent se faire en 2 clips.
 3. **Montage** sur ta piste audio : cale le début de chaque plan sur le début de sa réplique, ajoute musique et bruitages.
 4. **Export** : MP4, 1920×1080, 25 images/s, moins de 50 Mo.
-5. **Mise en ligne** : mets la vidéo dans `seances/ce1/seance-2/video/` (ou sur Vimeo), puis écris dans `seances/ce1/seance-2/video.json` : `{"fr": {"url": "video/kodequest.mp4"}}` (ou le lien Vimeo, comme pour la KodeQuest 1 CP). La vidéo remplace alors le dessin animé.
+5. **Mise en ligne** : mets la vidéo dans `seances/ce1/seance-2/video/` (ou sur Vimeo), puis écris dans `seances/ce1/seance-2/video.json` : `{"fr": {"url": "video/kodequest.mp4"}}` (ou le lien Vimeo, comme pour la KeyQuest 1 CP). La vidéo remplace alors le dessin animé.
 
-### Temps exacts de chaque réplique (dans la KodeQuest)
+### Temps exacts de chaque réplique (dans la KeyQuest)
 
 | Réplique | Début | Fin |
 |---|---|---|
@@ -85,4 +85,4 @@ Fin. [3 s] `The professor on the beach in front of the lighthouse, gently swayin
 | s3_b | 23,3 s | 27,3 s |
 | s3_c | 27,6 s | 31,7 s |
 
-Ces temps ont été mesurés en jouant le dessin animé de la KodeQuest avec ses vraies voix (une pause de 0,25 s après chaque réplique).
+Ces temps ont été mesurés en jouant le dessin animé de la KeyQuest avec ses vraies voix (une pause de 0,25 s après chaque réplique).

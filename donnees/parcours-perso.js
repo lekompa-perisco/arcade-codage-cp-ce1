@@ -53,12 +53,117 @@ window.PARCOURS_PERSO = {
     "Reproduire une suite d'instructions à l'identique",
     "Écrire une suite de flèches pour guider la fusée jusqu'à une cible"
    ],
-   "decorPerso": "fusee"
+   "photo": "donnees/images/cp-seance-1.png"
+  },
+  "cp:2": {
+   "titre": "Les ailerons perdus",
+   "resume": "Un coup de vent a emporté les trois ailerons de la fusée dans le parc ! Aide le Professeur à les retrouver en contournant les rochers, et répare les programmes où il manque une flèche.",
+   "mot": "BUG",
+   "etapesNoms": [
+    "La devinette : le rocher et la flèche oubliée",
+    "Défi 1 · Le rocher",
+    "Défi 2 · La flèche oubliée",
+    "Défi 3 · Le grand parc",
+    "Retour à la fusée"
+   ],
+   "notions": [
+    "Bug : une flèche oubliée, ou une flèche qui fait marcher sur un obstacle",
+    "Déboguer : trouver l'erreur, puis la réparer",
+    "Obstacle et contournement"
+   ],
+   "competences": [
+    "Écrire un chemin qui contourne un obstacle",
+    "Prévoir le trajet avant de lancer le programme",
+    "Repérer l'instruction qui manque dans un programme",
+    "Corriger un programme en choisissant la bonne flèche",
+    "Écrire un programme plus long sans marcher sur un obstacle"
+   ],
+   "photo": "donnees/images/cp-seance-2.png"
+  },
+  "ce1:1": {
+   "titre": "Le robot reporter",
+   "resume": "Le Professeur devient reporter dans un village de France ! Aide-le à prendre trois photos (la mairie, l'école, la boulangerie) en programmant ses trajets dans le bon ordre. Avec un peu de maths, d'anglais et le drapeau français.",
+   "mot": "SÉQUENCE",
+   "etapesNoms": [
+    "Les devinettes : chemin, maths, anglais, culture",
+    "Défi 1 · La mairie",
+    "Défi 2 · L'école",
+    "Défi 3 · La boulangerie",
+    "Le grand reportage"
+   ],
+   "notions": [
+    "Séquence : des instructions dans le bon ordre",
+    "Point de passage : la photo d'abord, le journal ensuite",
+    "Contourner un obstacle",
+    "Bug : une flèche oubliée"
+   ],
+   "competences": [
+    "Écrire un trajet qui passe par un ou deux points de passage",
+    "Éviter les obstacles",
+    "Compléter un programme auquel il manque une flèche",
+    "Additionner des dizaines (20 + 30)",
+    "Comprendre « Hello, I'm 7! »",
+    "Reconnaître le drapeau français"
+   ],
+   "photo": "donnees/images/ce1-seance-1.png"
+  },
+  "ce1:2": {
+   "titre": "La rose des vents",
+   "resume": "En Bretagne, la boussole du Professeur s'est cassée ! Avec la rose des vents (Nord, Sud, Est, Ouest), aide-le à retrouver les trois morceaux et à rejoindre le phare. Avec le demi-tour, « turn left » et le soleil qui se lève à l'Est.",
+   "mot": "DIRECTION",
+   "etapesNoms": [
+    "Les devinettes : Nord, demi-tour, anglais, soleil",
+    "Défi 1 · Cap au phare",
+    "Défi 2 · La direction oubliée",
+    "Défi 3 · Les morceaux",
+    "Le grand voyage au phare"
+   ],
+   "notions": [
+    "Les points cardinaux : Nord en haut, Sud en bas, Est à droite, Ouest à gauche",
+    "Direction et flèches du programme",
+    "Quart de tour et demi-tour",
+    "Bug : une direction oubliée"
+   ],
+   "competences": [
+    "Associer chaque flèche à un point cardinal",
+    "Écrire un trajet vers le Nord-Est ou le Sud-Ouest",
+    "Compléter un programme auquel il manque une direction",
+    "Passer par des points de passage en évitant les obstacles",
+    "Comprendre « turn left / turn right »",
+    "Savoir que le soleil se lève à l'Est"
+   ],
+   "photo": "donnees/images/ce1-seance-2.png"
+  },
+  "ce1:3": {
+   "titre": "L'itinéraire du facteur",
+   "resume": "Colette la factrice a perdu trois lettres, et son itinéraire a des bugs ! Aide-la à trouver les flèches qui manquent, puis écris toute la tournée. Avec les centaines, « twenty » et le courrier d'autrefois, qui voyageait à cheval.",
+   "mot": "ITINÉRAIRE",
+   "etapesNoms": [
+    "Les devinettes : bug, centaine, twenty, histoire",
+    "Défi 1 · La flèche oubliée",
+    "Défi 2 · Les longs itinéraires",
+    "Défi 3 · La tournée",
+    "La grande tournée"
+   ],
+   "notions": [
+    "Itinéraire : le chemin écrit en flèches",
+    "Bug : une flèche oubliée",
+    "Déboguer : trouver l'erreur, puis la réparer",
+    "Points de passage et obstacles"
+   ],
+   "competences": [
+    "Suivre un programme flèche par flèche pour prévoir où il s'arrête",
+    "Trouver et ajouter la flèche qui manque",
+    "Écrire un long itinéraire qui passe par plusieurs lettres",
+    "Savoir que 100 = 10 dizaines",
+    "Lire « twenty, thirty » en anglais",
+    "Savoir comment voyageait le courrier autrefois"
+   ],
+   "photo": "donnees/images/ce1-seance-3.png"
   }
  },
  "cles": {
   "cp": [
-   2,
    3,
    5,
    7,

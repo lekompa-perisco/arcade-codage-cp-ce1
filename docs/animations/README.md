@@ -1,8 +1,8 @@
-# Dessins animés des KodeQuests : un script par séance
+# Dessins animés des KeyQuests : un script par séance
 
-Chaque script donne le déroulé exact du dessin animé de la KodeQuest (répliques, temps, actions), avec des prompts prêts à copier pour générer la vidéo par IA, dans le style 3D « low poly » du Professeur.
+Chaque script donne le déroulé exact du dessin animé de la KeyQuest (répliques, temps, actions), avec des prompts prêts à copier pour générer la vidéo par IA, dans le style 3D « low poly » du Professeur.
 
-| Niveau | KodeQuest | Histoire | Durée | Script |
+| Niveau | KeyQuest | Histoire | Durée | Script |
 |---|---|---|---|---|
 | CP | 1 | Le voyage du Professeur Pile Poil | 80 s | [script](../animation-kodequest1/script-animation.md) (vidéo déjà en ligne) |
 | CP | 2 | Les ailerons perdus | 34 s | [cp-kodequest2.md](cp-kodequest2.md) |

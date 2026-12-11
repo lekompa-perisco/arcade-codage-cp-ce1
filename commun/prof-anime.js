@@ -3,7 +3,7 @@
    - il cligne des yeux de temps en temps ;
    - il sautille en marchant, s'écrase un peu en s'arrêtant, respire au repos et gesticule en parlant ;
    - les déplacements sont souples et les objets flottent, comme dans un dessin animé.
-   Images : commun/marque/prof-pixel*.png. Chargé à la fin des pages des KodeQuests. */
+   Images : commun/marque/prof-pixel*.png. Chargé à la fin des pages des KeyQuests. */
 (function(){
   const F = {base: '/commun/marque/prof-pixel.png', parle: '/commun/marque/prof-pixel-parle.png', cligne: '/commun/marque/prof-pixel-cligne.png'};
   Object.values(F).forEach(u => { const i = new Image(); i.src = u; });

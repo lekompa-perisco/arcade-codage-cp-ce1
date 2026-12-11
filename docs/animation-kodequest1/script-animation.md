@@ -1,10 +1,10 @@
-# KodeQuest 1 (CP) · « Le voyage du Professeur Pile Poil »
+# KeyQuest 1 (CP) · « Le voyage du Professeur Pile Poil »
 ## Déroulé exact du dessin animé, pour générer la vidéo par IA
 
 **Durée : 1 min 20 s (80 s)** : 77 s d'histoire, puis 3 s sur l'image finale.
-Ce déroulé reprend **exactement** ce que joue la KodeQuest : mêmes répliques, mêmes temps, mêmes actions.
+Ce déroulé reprend **exactement** ce que joue la KeyQuest : mêmes répliques, mêmes temps, mêmes actions.
 
-**Audio** : tu as déjà ta piste. Les temps ci-dessous sont ceux de la KodeQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
+**Audio** : tu as déjà ta piste. Les temps ci-dessous sont ceux de la KeyQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
 
 ---
 
@@ -84,7 +84,7 @@ Décor : Saturne, avec ses grands anneaux dans le ciel. La fusée posée de trav
 | 11 | 0:50,9 → 1:01,5 | Le Professeur sort de la fusée. Il tremble de surprise, regarde autour de lui et voit les anneaux. Sur « saperlipopette », il se tape le front. | **s5_a** · « Ça y est, je suis arrivé ! Mais… saperlipopette ! Ce n'est pas la Terre, ici. Je ne vois pas les océans… et il y a des anneaux ! Je crois que je suis sur Saturne ! » |
 | 12a | 1:01,5 → 1:07,7 | Le chemin qui reste s'affiche, avec un « bip » à chaque étiquette : **1:01,5 ① Jupiter** · **1:02,8 ② Mars** · **1:04,1 ③ Terre**. Il compte sur ses doigts : 1, 2, 3. | **s5_b** · « La Terre est encore loin. Il faut passer par Jupiter, par Mars, et enfin la Terre. Ça fait trois planètes ! » |
 | 12b | 1:07,7 → 1:16,9 | Une petite coccinelle (le « bug ») se cache dans le programme. Le Professeur se tourne vers la caméra, mains jointes, et demande de l'aide aux enfants. Zoom lent sur son visage. | **s5_c** · « Il y a un bug quelque part ! Un bug, c'est une petite erreur cachée dans le programme. Kompagnon, peux-tu m'aider à trouver la solution, pour aller sur Terre ? » |
-| Fin | 1:17 → 1:20 | Image finale : le Professeur seul sur Saturne, qui se balance doucement en attendant. (Dans la KodeQuest, le bouton « Aider le Professeur » apparaît ici : ne pas le mettre dans la vidéo.) | — |
+| Fin | 1:17 → 1:20 | Image finale : le Professeur seul sur Saturne, qui se balance doucement en attendant. (Dans la KeyQuest, le bouton « Aider le Professeur » apparaît ici : ne pas le mettre dans la vidéo.) | — |
 
 **Pourquoi la fusée s'arrête sur Saturne** : le programme n'a que 4 flèches (← ↓ ← ↓) alors qu'il en faut plus pour aller jusqu'à la Terre. C'est le « bug » que les enfants vont réparer ensuite : la vidéo doit bien montrer les 4 bonds, un par flèche, puis l'arrêt.
 
@@ -119,13 +119,13 @@ Fin. [3 s] `The professor alone on Saturn, gently swaying, smiling, waiting.`
    - Cale le début de chaque plan sur le début de sa réplique.
    - Ajoute la musique et les bruitages : décollage, « bip bip », « boing » à chaque bond.
 4. **Export.** MP4, 1920×1080, 25 images/s, moins de 50 Mo.
-5. **Mise en ligne dans la KodeQuest.**
+5. **Mise en ligne dans la KeyQuest.**
    - Mets la vidéo dans `seances/cp/seance-1/video/kodequest1.mp4`.
    - Écris dans `seances/cp/seance-1/video.json` : `{"fr": {"url": "video/kodequest1.mp4"}}`.
-   - La vidéo remplace alors le dessin animé au début de la KodeQuest. Un lien Vimeo marche aussi.
+   - La vidéo remplace alors le dessin animé au début de la KeyQuest. Un lien Vimeo marche aussi.
    - Pour l'anglais, fais la même chose avec les voix `audio/en/` et une clé `"en"`.
 
-### Temps exacts de chaque réplique (dans la KodeQuest)
+### Temps exacts de chaque réplique (dans la KeyQuest)
 
 | Réplique | Début | Fin |
 |---|---|---|
@@ -141,4 +141,4 @@ Fin. [3 s] `The professor alone on Saturn, gently swaying, smiling, waiting.`
 | s5_b | 61,5 s | 67,5 s |
 | s5_c | 67,7 s | 76,9 s |
 
-Ces temps viennent du code de la KodeQuest (une pause de 0,25 s après chaque réplique, 0,9 s entre deux cartes, 1,3 s entre deux planètes) et de la durée réelle de chaque voix.
+Ces temps viennent du code de la KeyQuest (une pause de 0,25 s après chaque réplique, 0,9 s entre deux cartes, 1,3 s entre deux planètes) et de la durée réelle de chaque voix.

@@ -1,39 +1,39 @@
 /* =====================================================================
-   PARCOURS DU CAHIER ARCADE · la liste des KodeQuests
+   PARCOURS DU CAHIER ARCADE · la liste des KeyQuests
    ---------------------------------------------------------------------
-   30 KodeQuests par parcours : 3 périodes de 10 KodeQuests (1 KodeQuest = 1 atelier d'une heure).
-   Les KodeQuests 9-10, 19-20 et 29-30 forment le FabriKathon de fin de période.
-   Une KodeQuest qui n'est pas encore dans la liste s'affiche « Bientôt » sur la carte.
+   30 KeyQuests par parcours : 3 périodes de 10 KeyQuests (1 KeyQuest = 1 atelier d'une heure).
+   Les KeyQuests 9-10, 19-20 et 29-30 forment le FabriKathon de fin de période.
+   Une KeyQuest qui n'est pas encore dans la liste s'affiche « Bientôt » sur la carte.
 
-   AJOUTER UNE KODEQUEST (au fur et à mesure) :
+   AJOUTER UNE KEYQUEST (au fur et à mesure) :
    1. Mets son dossier à côté des autres : seances/<niveau>/seance-4/ (niveau : gs, cp, ce1, ce2, cm = CM1, cm2),
       avec son index.html (SEANCE_N = 4 dedans) et son voix.json.
-   2. Copie le bloc d'une KodeQuest ci-dessous dans la bonne liste, puis change n, titre, url, cle,
+   2. Copie le bloc d'une KeyQuest ci-dessous dans la bonne liste, puis change n, titre, url, cle,
       resume, mot, ecrans, etapes (et la partie en: pour l'anglais).
    3. Sur ton ordinateur : menu ⚙ → « Générer les voix et publier ».
-      Les nouveaux dossiers de KodeQuest sont trouvés tout seuls pour les voix.
-   La KodeQuest s'ouvrira pour l'enfant dès qu'il aura réussi la KodeQuest d'avant.
+      Les nouveaux dossiers de KeyQuest sont trouvés tout seuls pour les voix.
+   La KeyQuest s'ouvrira pour l'enfant dès qu'il aura réussi la KeyQuest d'avant.
    ===================================================================== */
 /* =====================================================================
-   LES KODEQUESTS DU CAHIER
-   Pour ajouter une KodeQuest : remplis titre, url (dossier de la KodeQuest), cle
-   (la clé de sauvegarde utilisée par la KodeQuest), resume, mot et etapes.
-   Une KodeQuest sans url s'affiche « Bientôt ».
+   LES KEYQUESTS DU CAHIER
+   Pour ajouter une KeyQuest : remplis titre, url (dossier de la KeyQuest), cle
+   (la clé de sauvegarde utilisée par la KeyQuest), resume, mot et etapes.
+   Une KeyQuest sans url s'affiche « Bientôt ».
    ===================================================================== */
 const TOTAL = 30;
 /* =====================================================================
-   LES NIVEAUX ET LEURS KODEQUESTS
+   LES NIVEAUX ET LEURS KEYQUESTS
    Le niveau de l'enfant vient de sa classe (page d'accueil) et reste
    mémorisé sur la tablette. Chaque niveau a sa propre sauvegarde.
-   Pour ajouter une KodeQuest : remplis titre, url (dossier de la KodeQuest), cle
-   (la clé de sauvegarde utilisée par la KodeQuest), resume, mot et etapes.
-   Une KodeQuest sans url s'affiche « Bientôt ».
+   Pour ajouter une KeyQuest : remplis titre, url (dossier de la KeyQuest), cle
+   (la clé de sauvegarde utilisée par la KeyQuest), resume, mot et etapes.
+   Une KeyQuest sans url s'affiche « Bientôt ».
    ===================================================================== */
 const NIVEAUX = {
   cp: {
     nom: "CP",
-    lead: "CP — Apprends à coder avec le Professeur Pile Poil, une KodeQuest après l'autre.",
-    foot: "Ce cahier d'activités accompagne les enfants de CP pour apprendre à coder et développer leur logique algorithmique. Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    lead: "CP — Apprends à coder avec le Professeur Pile Poil, une KeyQuest après l'autre.",
+    foot: "Ce cahier d'activités accompagne les enfants de CP pour apprendre à coder et développer leur logique algorithmique. Chaque KeyQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
     cahier: "arcade-cahier",
     en: {
       lead: "CP — Learn to code with Professor Pile Poil, one session at a time.",
@@ -112,7 +112,7 @@ const NIVEAUX = {
   cm: {
     nom: "CM1",
     lead: "CM1 — Boucles, conditions, variables : programme comme un vrai informaticien avec le Professeur Pile Poil.",
-    foot: "Ce cahier d'activités accompagne les enfants de CM1 pour apprendre les notions clés de la programmation (boucles, conditions, variables, débogage). Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    foot: "Ce cahier d'activités accompagne les enfants de CM1 pour apprendre les notions clés de la programmation (boucles, conditions, variables, débogage). Chaque KeyQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
     cahier: "arcade-cahier-cm",
     en: {
       lead: "CM1 — Loops, conditions, variables: program like a real computer scientist with Professor Pile Poil.",
@@ -191,11 +191,11 @@ const NIVEAUX = {
       // { n: 4, titre: "…", url: "seances/cm/seance-4/index.html", cle: "arcade-cm-seance4", max: 30, image: "fusee", resume: "…", mot: "…", ecrans: {}, etapes: [] },
     ],
   },
-  /* Chaque classe a son propre parcours (clé : gs, cp, ce1, ce2, cm = CM1, cm2). Les KodeQuests de jeu s'ajoutent au fur et à mesure. */
+  /* Chaque classe a son propre parcours (clé : gs, cp, ce1, ce2, cm = CM1, cm2). Les KeyQuests de jeu s'ajoutent au fur et à mesure. */
   gs: {
     nom: "Maternelle",
-    lead: "Maternelle — Joue à coder avec le Professeur Pile Poil, une KodeQuest après l'autre.",
-    foot: "Ce cahier d'activités accompagne les enfants de maternelle (grande section) pour découvrir le codage en jouant : se repérer, suivre et donner des consignes. Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    lead: "Maternelle — Joue à coder avec le Professeur Pile Poil, une KeyQuest après l'autre.",
+    foot: "Ce cahier d'activités accompagne les enfants de maternelle (grande section) pour découvrir le codage en jouant : se repérer, suivre et donner des consignes. Chaque KeyQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
     cahier: "arcade-cahier-gs",
     en: {lead: "Kindergarten — Play at coding with Professor Pile Poil, one session at a time.",
       foot: "This activity notebook helps kindergarten children discover coding through play: finding their way, following and giving instructions. Each session is validated automatically at the end, on this tablet."},
@@ -203,8 +203,8 @@ const NIVEAUX = {
   },
   ce1: {
     nom: "CE1",
-    lead: "CE1 — Apprends à coder avec le Professeur Pile Poil, une KodeQuest après l'autre.",
-    foot: "Ce cahier d'activités accompagne les enfants de CE1 pour apprendre à coder et développer leur logique algorithmique. Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    lead: "CE1 — Apprends à coder avec le Professeur Pile Poil, une KeyQuest après l'autre.",
+    foot: "Ce cahier d'activités accompagne les enfants de CE1 pour apprendre à coder et développer leur logique algorithmique. Chaque KeyQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
     cahier: "arcade-cahier-ce1",
     en: {lead: "CE1 — Learn to code with Professor Pile Poil, one session at a time.",
       foot: "This activity notebook helps CE1 children learn to code and develop their algorithmic thinking. Each session is validated automatically at the end, on this tablet."},
@@ -212,8 +212,8 @@ const NIVEAUX = {
   },
   ce2: {
     nom: "CE2",
-    lead: "CE2 — Des flèches aux blocs : code avec le Professeur Pile Poil, une KodeQuest après l'autre.",
-    foot: "Ce cahier d'activités accompagne les enfants de CE2 pour passer des flèches aux blocs de programmation (boucles, événements, débogage). Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    lead: "CE2 — Des flèches aux blocs : code avec le Professeur Pile Poil, une KeyQuest après l'autre.",
+    foot: "Ce cahier d'activités accompagne les enfants de CE2 pour passer des flèches aux blocs de programmation (boucles, événements, débogage). Chaque KeyQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
     cahier: "arcade-cahier-ce2",
     en: {lead: "CE2 — From arrows to blocks: code with Professor Pile Poil, one session at a time.",
       foot: "This activity notebook helps CE2 children move from arrows to programming blocks (loops, events, debugging). Each session is validated automatically at the end, on this tablet."},
@@ -222,7 +222,7 @@ const NIVEAUX = {
   cm2: {
     nom: "CM2",
     lead: "CM2 — Crée tes propres jeux et programmes avec le Professeur Pile Poil.",
-    foot: "Ce cahier d'activités accompagne les enfants de CM2 pour approfondir la programmation (boucles imbriquées, conditions, variables, débogage) et mener de vrais projets avant le collège. Chaque KodeQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
+    foot: "Ce cahier d'activités accompagne les enfants de CM2 pour approfondir la programmation (boucles imbriquées, conditions, variables, débogage) et mener de vrais projets avant le collège. Chaque KeyQuest se valide automatiquement à la fin, sur cette tablette, et ouvre la suivante.",
     cahier: "arcade-cahier-cm2",
     en: {lead: "CM2 — Create your own games and programs with Professor Pile Poil.",
       foot: "This activity notebook helps CM2 children go further in programming (nested loops, conditions, variables, debugging) and lead real projects before secondary school. Each session is validated automatically at the end, on this tablet."},
@@ -231,12 +231,12 @@ const NIVEAUX = {
 };
 
 /* =====================================================================
-   LES BLOCS DE LA CARTE (2 KodeQuests par bloc, 5 blocs par période)
+   LES BLOCS DE LA CARTE (2 KeyQuests par bloc, 5 blocs par période)
    Le 5e bloc de chaque période est le FabriKathon (rectangle doré).
    picto : seq, loop, bug, cond, star, tap, box, radar, msg, puzzle, flow, robot, pad, trophy
    fr / en : titre fun affiché sous le bloc à partir du CE2 (en maternelle → CE1 : pictogramme seul)
    ===================================================================== */
-/* KodeQuests CE1 (seances/ce1/) : jeux du moteur CP · CE1, avec des liens maths, anglais, culture, géographie, histoire. */
+/* KeyQuests CE1 (seances/ce1/) : jeux du moteur CP · CE1, avec des liens maths, anglais, culture, géographie, histoire. */
 NIVEAUX.ce1.seances = [
   {
     n: 1,
@@ -327,7 +327,7 @@ window.BLOCS = BLOCS;
 
 /* =====================================================================
    LE PERMIS DE LA SOURIS (dossier seances/permis-souris/) : 1er bloc des maternelles et des CP.
-   Il se valide tout seul quand l'enfant réussit les 3 niveaux A, B et C ; la KodeQuest 1 s'ouvre ensuite.
+   Il se valide tout seul quand l'enfant réussit les 3 niveaux A, B et C ; la KeyQuest 1 s'ouvre ensuite.
    ===================================================================== */
 const PERMIS = {
   n: 0,
@@ -348,9 +348,9 @@ const PERMIS = {
 window.PERMIS = PERMIS;
 
 /* =====================================================================
-   NOTIONS, COMPÉTENCES ET OBJECTIF DE CHAQUE KODEQUEST (espace admin + fiche détaillée d'une KodeQuest)
+   NOTIONS, COMPÉTENCES ET OBJECTIF DE CHAQUE KEYQUEST (espace admin + fiche détaillée d'une KeyQuest)
    Clé : "cp:N" (CP · CE1), "cm:N" (CM1 · CM2) ou "permis".
-   Modifiables aussi depuis l'admin (bouton « ✎ Modifier » de la KodeQuest).
+   Modifiables aussi depuis l'admin (bouton « ✎ Modifier » de la KeyQuest).
    ===================================================================== */
 const NOTIONS = {
   "permis": {
@@ -404,7 +404,7 @@ const NOTIONS = {
 window.NOTIONS = NOTIONS;
 
 /* =====================================================================
-   PROGRAMME CP · CE1 (copié de la feuille Google « CP ») : sujet, titre, notion et objectif de chaque KodeQuest.
+   PROGRAMME CP · CE1 (copié de la feuille Google « CP ») : sujet, titre, notion et objectif de chaque KeyQuest.
    Affiché dans l'espace admin quand on touche un bloc. À mettre à jour si la feuille change.
    ===================================================================== */
 const PROGRAMME = { cp: {
@@ -425,7 +425,7 @@ const PROGRAMME = { cp: {
   15: {"sujet": "Boucles · Obstacles", "titre": "Slalom dans les astéroïdes", "notion": "Rassembler boucles et obstacles.", "objectif": "Combiner boucles et obstacles dans un même trajet."},
   16: {"sujet": "Boucles · Items", "titre": "La récolte des étoiles", "notion": "Boucles et items : ramasser dans une boucle.", "objectif": "Réutiliser le bloc « ramasser » avec la boucle."},
   17: {"sujet": "Boucles · Challenge", "titre": "Le défi des 5 blocs", "notion": "Challenge : minimum d'instructions avec des boucles.", "objectif": "Optimiser un programme avec des boucles."},
-  18: {"sujet": "Boucles · Maze", "titre": "Le labyrinthe des boucles (proposition)", "notion": "Maze complet avec boucles : obstacles, items, debug, minimum d'instructions.", "objectif": "Réinvestir toute la partie Boucles (KodeQuest ajoutée pour compléter la période)."},
+  18: {"sujet": "Boucles · Maze", "titre": "Le labyrinthe des boucles (proposition)", "notion": "Maze complet avec boucles : obstacles, items, debug, minimum d'instructions.", "objectif": "Réinvestir toute la partie Boucles (KeyQuest ajoutée pour compléter la période)."},
   19: {"sujet": "FabriKathon · Période 2", "titre": "FabriKathon (1/2) · à définir", "notion": "À définir. Réinvestir les boucles.", "objectif": ""},
   20: {"sujet": "FabriKathon · Période 2", "titre": "FabriKathon (2/2) · à définir", "notion": "À définir.", "objectif": ""},
   21: {"sujet": "Événements (proposition)", "titre": "Clic, ça bouge !", "notion": "Événement : « quand je clique sur le personnage, il agit ».", "objectif": "Découvrir qu'un programme peut attendre un déclencheur."},
@@ -442,11 +442,11 @@ const PROGRAMME = { cp: {
 window.PROGRAMME = PROGRAMME;
 
 /* =====================================================================
-   KODEQUESTS CLÉS : celles à valider dans chaque bloc pour ouvrir le FabriKathon de la période.
+   KEYQUESTS CLÉS : celles à valider dans chaque bloc pour ouvrir le FabriKathon de la période.
    Règles de la carte : tous les blocs d'un cercle (période) sont ouverts en même temps ;
-   dans un bloc, les KodeQuests se suivent ; le FabriKathon s'ouvre quand toutes les KodeQuests clés
+   dans un bloc, les KeyQuests se suivent ; le FabriKathon s'ouvre quand toutes les KeyQuests clés
    du cercle sont validées ; le cercle suivant s'ouvre quand le FabriKathon est validé.
-   Par défaut : la 1re KodeQuest de chaque bloc. Modifier les listes ci-dessous pour en changer.
+   Par défaut : la 1re KeyQuest de chaque bloc. Modifier les listes ci-dessous pour en changer.
    ===================================================================== */
 const SEANCES_CLES = {
   cp: [1, 3, 5, 7,  11, 13, 15, 17,  21, 23, 25, 27],

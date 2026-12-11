@@ -1,0 +1,11 @@
+{
+ "_note": "Début de chaque réplique de l'histoire (secondes), mesuré dans le dessin animé. Sert à poser les voix sur une vidéo muette à la publication.",
+ "fr": {
+  "s1_a": 1.21,
+  "s1_b": 7.44,
+  "s2_a": 14.67,
+  "s2_b": 19.65,
+  "s3_a": 24.04
+ },
+ "fin_fr": 31.58
+}

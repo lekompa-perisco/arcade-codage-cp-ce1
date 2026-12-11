@@ -238,7 +238,7 @@ image[href$="professeur.webp"]{image-rendering:auto}
 .btn.go.startbtn:hover,.btn.go.run:hover{box-shadow:0 7px 0 var(--vert-flanc)}
 .btn.go.startbtn:active,.btn.go.run:active{box-shadow:0 0 0 var(--vert-flanc)}
 
-/* Cartes du KodeBook : toutes en bleu ; une KodeQuest validée montre son résultat sur le bouton */
+/* Cartes du KodeBook : toutes en bleu ; une KeyQuest validée montre son résultat sur le bouton */
 .scard.done,.scard.open{background:var(--profond);box-shadow:0 12px 0 var(--profond-flanc)}
 .scard .ribbon.done{color:var(--jaune)}
 .btn.go.start.valide{background:#fff;color:var(--vert);box-shadow:0 5px 0 var(--flanc-blanc);font-size:clamp(16px,2vw,22px)}

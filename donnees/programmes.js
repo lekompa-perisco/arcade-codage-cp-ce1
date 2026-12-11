@@ -1,7 +1,7 @@
 /* =====================================================================
-   PROGRAMMES PAR NIVEAU · une progression de 30 KodeQuests par classe
+   PROGRAMMES PAR NIVEAU · une progression de 30 KeyQuests par classe
    ---------------------------------------------------------------------
-   Chaque KodeQuest : une notion de code + des liens avec les autres matières
+   Chaque KeyQuest : une notion de code + des liens avec les autres matières
    (maths, anglais, découverte du monde : géographie, histoire, sciences, culture).
    Construit à partir des programmes officiels de l'Éducation nationale :
    - maternelle : programme du cycle 1 (BO n°41 du 31/10/2024 et BO n°19 du 7/05/2026) ;
@@ -9,7 +9,7 @@
    - CM1 · CM2 : mathématiques cycle 3 (BO n°16 du 17/04/2025) ;
    - langues vivantes (BO n°12 du 19/03/2026), sciences (BO n°24 du 11/06/2026),
      histoire-géographie (BO n°22 du 28/05/2026).
-   KodeQuests 9-10, 19-20 et 29-30 : le FabriKathon de la période (FabriKathon en CM1 · CM2).
+   KeyQuests 9-10, 19-20 et 29-30 : le FabriKathon de la période (FabriKathon en CM1 · CM2).
    Clés : gs (maternelle), cp, ce1, ce2, cm (CM1), cm2.
    Affiché dans l'espace admin (onglet Programme, en touchant un bloc).
    ===================================================================== */
@@ -156,7 +156,7 @@
     ["FabriKathon · Période 3", "Mon histoire animée (2/2)", "Tester, déboguer, présenter.", "Présenter son histoire à la classe.", "Calculer la durée de l'histoire.", "The end! Thank you!", "Raconter une histoire d'ici ou d'ailleurs."],
   ]);
 
-  /* ---------- CM1 (les KodeQuests 1 à 3 sont les jeux déjà prêts) ---------- */
+  /* ---------- CM1 (les KeyQuests 1 à 3 sont les jeux déjà prêts) ---------- */
   remplir('cm', [
     ["Boucles · Conditions · Variables", "La ceinture d'astéroïdes", "Boucle « répète N fois », condition « si… sinon », variable.", "Réparer le programme de la fusée avec boucles, conditions et variables.", "Les nombres jusqu'à 6 chiffres : les distances dans l'espace.", "Space : planets, stars", "Le système solaire."],
     ["Boucles imbriquées", "Les lunes de Jupiter", "Une boucle dans une boucle ; une condition valable partout.", "Repérer un motif et l'écrire avec des boucles imbriquées.", "Fractions supérieures à 1, droite graduée.", "First, second, third", "Galilée et les lunes de Jupiter."],

@@ -395,8 +395,8 @@
       bd.innerHTML = `<div class="card"><h3>COMMENT ÇA MARCHE</h3>
         <p class="muted">1. Coche « Modifier en cliquant sur la page ».</p>
         <p class="muted">2. Clique sur n'importe quel texte, bouton ou image du site : il s'affiche ici et tu le changes ou tu le supprimes. Le site se met à jour tout de suite.</p>
-        <p class="muted">3. Décoche pour naviguer normalement, comme un enfant (cartes, KodeQuests, quiz…), puis recoche pour modifier l'écran suivant.</p>
-        <p class="muted">Un texte modifié est changé partout où il apparaît. ${lang() === 'en' ? 'Tu es en anglais : seul le texte anglais change.' : 'Un texte changé en français est aussi traduit automatiquement en anglais (tu peux corriger la traduction en passant le site en anglais).'} Les voix déjà enregistrées ne changent pas : pour ce que dit le Professeur à l'oral, utilise aussi « Script oral » dans une KodeQuest.</p></div>`;
+        <p class="muted">3. Décoche pour naviguer normalement, comme un enfant (cartes, KeyQuests, quiz…), puis recoche pour modifier l'écran suivant.</p>
+        <p class="muted">Un texte modifié est changé partout où il apparaît. ${lang() === 'en' ? 'Tu es en anglais : seul le texte anglais change.' : 'Un texte changé en français est aussi traduit automatiquement en anglais (tu peux corriger la traduction en passant le site en anglais).'} Les voix déjà enregistrées ne changent pas : pour ce que dit le Professeur à l'oral, utilise aussi « Script oral » dans une KeyQuest.</p></div>`;
       return;
     }
     const L = lang(), map = DATA.textes[L] || (DATA.textes[L] = {});

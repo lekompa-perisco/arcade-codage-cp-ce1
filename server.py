@@ -253,8 +253,77 @@ def git(*args, timeout=120):
     if r.returncode: raise RuntimeError(f'git {args[0]} a échoué : ' + (r.stderr.strip() or r.stdout.strip())[:500])
     return r.stdout
 
+# ---------- voix posées sur les vidéos muettes (vidéos faites avec Claude Design, par exemple) ----------
+def ffmpeg_bin(nom='ffmpeg'):
+    import shutil
+    for p in (shutil.which(nom), f'/opt/homebrew/bin/{nom}', f'/usr/local/bin/{nom}'):
+        if p and os.path.exists(p): return p
+    return None
+
+def video_muette(fp):
+    """Vrai si la vidéo n'a pas de piste son, ou une piste son silencieuse."""
+    ff = ffmpeg_bin()
+    r = subprocess.run([ff, '-v', 'info', '-i', fp, '-map', '0:a:0?', '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True, timeout=300)
+    m = [l for l in r.stderr.splitlines() if 'max_volume' in l]
+    if not m: return True                       # aucune piste son
+    try: return float(m[-1].split('max_volume:')[1].split('dB')[0]) < -60
+    except Exception: return False
+
+def poser_voix(sdir, lang, url):
+    """Si la vidéo locale de l'histoire est muette, y pose les voix de la séance, chacune au début de sa réplique
+    (temps dans histoire-temps.json). L'original muet est gardé dans video/.muet/ (jamais publié) : si les voix
+    changent, la vidéo est refaite à partir de lui à la publication suivante."""
+    temps = read_json(os.path.join(sdir, 'histoire-temps.json'), {}).get(lang)
+    if not temps or not url.startswith('video/'): return None
+    fp = os.path.join(sdir, url)
+    if not os.path.exists(fp): return None
+    if not ffmpeg_bin(): raise RuntimeError('ffmpeg introuvable : installe-le (brew install ffmpeg) pour ajouter les voix aux vidéos')
+    ad = audio_dir(sdir, lang)
+    voix = [(t, os.path.join(ad, k + '.mp3')) for k, t in sorted(temps.items(), key=lambda kv: kv[1]) if os.path.exists(os.path.join(ad, k + '.mp3'))]
+    if not voix: return None
+    sig = hashlib.sha1(json.dumps([[t, hashlib.sha1(open(p, 'rb').read()).hexdigest()] for t, p in voix]).encode()).hexdigest()[:12]
+    muet = os.path.join(sdir, 'video', '.muet', os.path.basename(fp))
+    vp = os.path.join(sdir, 'video.json'); cfg = read_json(vp, {}); entree = cfg.get(lang) or {}
+    if os.path.exists(muet):
+        if entree.get('voix') == sig and os.path.getmtime(fp) >= os.path.getmtime(muet): return None   # déjà à jour
+        if not video_muette(fp) and entree.get('voix') is None: return None                          # remplacée à la main par une vidéo avec son
+        src = muet
+    elif video_muette(fp):
+        os.makedirs(os.path.dirname(muet), exist_ok=True); os.replace(fp, muet); src = muet
+    else:
+        return None                                                                                    # la vidéo a déjà son propre son
+    cmd = [ffmpeg_bin(), '-v', 'error', '-y', '-i', src]
+    for t, p in voix: cmd += ['-i', p]
+    f = ''.join(f'[{n+1}:a]adelay={int(t*1000)}:all=1[a{n}];' for n, (t, p) in enumerate(voix))
+    f += ''.join(f'[a{n}]' for n in range(len(voix))) + f'amix=inputs={len(voix)}:normalize=0:duration=longest,apad[aout]'
+    tmp = fp + '.tmp.mp4'
+    cmd += ['-filter_complex', f, '-map', '0:v', '-map', '[aout]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', tmp]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    if r.returncode:
+        if not os.path.exists(fp): os.replace(muet, fp)
+        raise RuntimeError('ffmpeg : ' + r.stderr.strip()[-300:])
+    os.replace(tmp, fp)
+    entree['voix'] = sig; cfg[lang] = entree; write_json(vp, cfg)
+    return len(voix)
+
+def poser_voix_partout():
+    for s in site_list():
+        sdir = os.path.join(ROOT, s['dir'])
+        cfg = read_json(os.path.join(sdir, 'video.json'), {})
+        for lang, e in cfg.items():
+            url = (e or {}).get('url', '') if isinstance(e, dict) else ''
+            if not url.startswith('video/'): continue
+            JOB['current'] = f"Voix sur la vidéo · {s['dir']} · {lang}"
+            try:
+                n = poser_voix(sdir, lang, url)
+                if n: JOB.setdefault('log', []).append(f"{s['dir']} ({lang}) : {n} voix ajoutées à {url}")
+            except Exception as ex:
+                JOB.setdefault('errors', []).append(f"{s['dir']} ({lang}) · vidéo : {ex}")
+
 def publish():
     if not os.path.isdir(os.path.join(ROOT, '.git')): raise RuntimeError("Ce dossier n'est pas relié à GitHub (pas de dossier .git)")
+    JOB.update(phase='video', current='Voix sur les vidéos…')
+    poser_voix_partout()
     JOB.update(phase='git', current='Préparation du commit…')
     git('add', '-A')
     staged = [p for p in git('diff', '--cached', '--name-only', '-z').split('\0') if p]
@@ -397,6 +466,14 @@ class Handler(SimpleHTTPRequestHandler):
                 if not chunk: break
                 fh.write(chunk); left -= len(chunk)
         if left: os.remove(tmp); return self.send_json({'error': 'Import interrompu.'}, 400)
+        # même vidéo déjà importée (ou déjà munie des voix) : on reprend celle-là au lieu d'en faire une copie « -1 »
+        empreinte_f = lambda p: hashlib.sha1(open(p, 'rb').read()).hexdigest()
+        h_new = empreinte_f(tmp)
+        for f in sorted(os.listdir(vdir)):
+            p = os.path.join(vdir, f)
+            for cand in (p, os.path.join(vdir, '.muet', f)):
+                if f.endswith(ext) and os.path.isfile(cand) and os.path.getsize(cand) == os.path.getsize(tmp) and empreinte_f(cand) == h_new:
+                    os.remove(tmp); return self.send_json({'url': 'video/' + f})
         os.replace(tmp, dest)
         return self.send_json({'url': 'video/' + os.path.basename(dest)})
     def send_range(self):

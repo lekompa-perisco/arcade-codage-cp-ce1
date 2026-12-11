@@ -1,18 +1,18 @@
-# KodeQuest 1 (CM1-CM2) · « La ceinture d'astéroïdes »
+# KeyQuest 1 (CM1-CM2) · « La ceinture d'astéroïdes »
 ## Déroulé exact du dessin animé, pour générer la vidéo par IA
 
 **Durée : 84 s** (1:20,7 d'histoire, puis 3 s sur l'image finale).
-Ce déroulé reprend **exactement** ce que joue la KodeQuest : mêmes répliques, mêmes temps, mêmes actions.
+Ce déroulé reprend **exactement** ce que joue la KeyQuest : mêmes répliques, mêmes temps, mêmes actions.
 
-**Audio** : utilise ta piste. Les temps ci-dessous sont ceux de la KodeQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
+**Audio** : utilise ta piste. Les temps ci-dessous sont ceux de la KeyQuest ; si ta piste est calée autrement, garde l'ordre des plans et cale chaque plan sur sa réplique.
 
-La KodeQuest CM affiche aussi les **sous-titres** pendant le dessin animé. Si ta vidéo les a déjà, ce n'est pas grave : les deux ne se chevauchent pas, la vidéo remplace le dessin animé.
+La KeyQuest CM affiche aussi les **sous-titres** pendant le dessin animé. Si ta vidéo les a déjà, ce n'est pas grave : les deux ne se chevauchent pas, la vidéo remplace le dessin animé.
 
 ---
 
 ## 1. Style
 
-Même style que la KodeQuest 1 CP : dessin animé 3D « low poly » (facettes comme du papier plié). La bible de style complète et les images de référence sont dans [`../animation-kodequest1/script-animation.md`](../animation-kodequest1/script-animation.md) et [`../animation-kodequest1/references/`](../animation-kodequest1/references/).
+Même style que la KeyQuest 1 CP : dessin animé 3D « low poly » (facettes comme du papier plié). La bible de style complète et les images de référence sont dans [`../animation-kodequest1/script-animation.md`](../animation-kodequest1/script-animation.md) et [`../animation-kodequest1/references/`](../animation-kodequest1/references/).
 Donne `professeur-low-poly-pied.jpg` comme image de référence pour chaque plan.
 
 **Univers de cet épisode** : Sur Terre (herbe verte), puis le labo dans l'espace, la ceinture d'astéroïdes vue de haut comme un plateau de jeu, et enfin **Mars** (sol rouge-orangé). Les savants de la planète des Savants apparaissent sur un écran.
@@ -66,7 +66,7 @@ Décor : Sol rouge-orangé de Mars. La fusée cabossée posée de travers.
 | 11 | 1:06,2 → 1:13,4 | Il se calme. Il montre le radar sur la fusée (son « œil »), qui détecte les astéroïdes avant de les toucher. | **s5_b** · « Le radar, c'est l'œil de la fusée : il voit les astéroïdes avant de les toucher. Sans lui, impossible de traverser la ceinture. » |
 | 12 | 1:13,7 → 1:20,4 | Il se tourne vers la caméra et demande de l'aide aux enfants. | **s5_c** · « Kompagnon, aide-moi à réparer le radar en quatre défis. Ensuite, nous programmerons ensemble la traversée de la ceinture d'astéroïdes ! » |
 
-| Fin | 1:20,7 → 1:23,7 | Le Professeur sur Mars à côté de sa fusée cabossée, qui se balance en attendant. (Dans la KodeQuest, le bouton pour commencer apparaît ici : ne pas le mettre dans la vidéo.) | — |
+| Fin | 1:20,7 → 1:23,7 | Le Professeur sur Mars à côté de sa fusée cabossée, qui se balance en attendant. (Dans la KeyQuest, le bouton pour commencer apparaît ici : ne pas le mettre dans la vidéo.) | — |
 
 ---
 
@@ -96,9 +96,9 @@ Fin. [3 s] `The professor on Mars next to his dented rocket, gently swaying, wai
 2. **Animation** : image → vidéo, de la durée indiquée. Les plans de plus de 8 s peuvent se faire en 2 clips.
 3. **Montage** sur ta piste audio : cale le début de chaque plan sur le début de sa réplique, ajoute musique et bruitages.
 4. **Export** : MP4, 1920×1080, 25 images/s, moins de 50 Mo.
-5. **Mise en ligne** : mets la vidéo dans `seances/cm/seance-1/video/` (ou sur Vimeo), puis écris dans `seances/cm/seance-1/video.json` : `{"fr": {"url": "video/kodequest.mp4"}}` (ou le lien Vimeo, comme pour la KodeQuest 1 CP). La vidéo remplace alors le dessin animé.
+5. **Mise en ligne** : mets la vidéo dans `seances/cm/seance-1/video/` (ou sur Vimeo), puis écris dans `seances/cm/seance-1/video.json` : `{"fr": {"url": "video/kodequest.mp4"}}` (ou le lien Vimeo, comme pour la KeyQuest 1 CP). La vidéo remplace alors le dessin animé.
 
-### Temps exacts de chaque réplique (dans la KodeQuest)
+### Temps exacts de chaque réplique (dans la KeyQuest)
 
 | Réplique | Début | Fin |
 |---|---|---|
@@ -115,4 +115,4 @@ Fin. [3 s] `The professor on Mars next to his dented rocket, gently swaying, wai
 | s5_b | 66,2 s | 73,4 s |
 | s5_c | 73,7 s | 80,4 s |
 
-Ces temps ont été mesurés en jouant le dessin animé de la KodeQuest avec ses vraies voix (une pause de 0,25 s après chaque réplique).
+Ces temps ont été mesurés en jouant le dessin animé de la KeyQuest avec ses vraies voix (une pause de 0,25 s après chaque réplique).
