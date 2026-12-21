@@ -20,6 +20,7 @@ commun/               Partagé par toutes les pages
 donnees/              Le contenu, modifiable
   comptes.js            Les comptes des enfants (prénom + empreinte du code secret)
   parcours.js           La liste des séances de chaque niveau (titres, résumés, étapes)
+  parcours-keyquests.js Les KeyQuests fabriquées à partir des fiches (écrit par outils/creer-keyquest.mjs)
   parcours-perso.js     Les modifications faites dans l'espace admin (écrit par le serveur)
   apparence.json        Les modifications de l'éditeur en direct (écrit par le serveur)
   seances.json          Les dossiers de séance et leurs langues, pour les voix
@@ -27,8 +28,15 @@ donnees/              Le contenu, modifiable
 
 seances/              Une séance = un dossier (index.html + voix.json + audio/)
   permis-souris/        Le Permis de la Souris : 1er bloc des maternelles et des CP
-  cp/seance-1…3/        Parcours maternelle → CE2
-  cm/seance-1…3/        Parcours CM1 · CM2
+  gs/ cp/ ce1/ ce2/     Maternelle, CP, CE1, CE2 : seance-1 … seance-8
+  cm/ cm2/              CM1, CM2 : seance-1 … seance-8
+
+outils/               Fabriquer les KeyQuests (pas publié sur le site)
+  creer-keyquest.mjs    Le générateur : une fiche → une KeyQuest jouable, avec vérification des plateaux
+  fiches/               Une fiche par KeyQuest (gs-1.js, cp-4.js, cm2-8.js…)
+  modele-cp.html        Le moteur Maternelle → CE2 (flèches, ramasser, répète, carte fausse)
+  modele-cm.html        Le moteur CM1 · CM2 (boucles, conditions, variables, débogage)
+  FICHES.md, FICHES-CM.md  Le mode d'emploi des fiches
 ```
 
 Chaque dossier de séance contient :
@@ -48,8 +56,11 @@ Chaque dossier de séance contient :
 
 ## Ajouter une séance
 
-1. Copier un dossier de séance dans `seances/cp/` ou `seances/cm/` (par exemple `seances/cp/seance-4/`) et mettre `SEANCE_N = 4` dans son `index.html`.
-2. Ajouter la séance dans `donnees/parcours.js` (le mode d'emploi est en haut du fichier).
+1. Écrire une fiche dans `outils/fiches/` (copier une fiche du même niveau ; mode d'emploi : `outils/FICHES.md`).
+2. Fabriquer la séance : `node outils/creer-keyquest.mjs outils/fiches/cp-9.js` (ou `--tout` pour tout refaire).
+   La séance est écrite dans `seances/<niveau>/seance-<n>/` et ajoutée à la carte (`donnees/parcours-keyquests.js`).
 3. Générer les voix et publier.
+
+Les séances CP 1-3, CE1 1-3 et CM1 1-3 ont été faites à la main : elles n'ont pas de fiche et le générateur n'y touche pas.
 
 La clé ElevenLabs est dans `.env` (jamais publiée).

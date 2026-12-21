@@ -1,0 +1,1246 @@
+[
+ {
+  "g": "L'histoire (dessin animé)",
+  "items": [
+   [
+    "s1_a",
+    "Scène 1 · la factrice",
+    "Bonjour les Kompagnons ! Je vous présente Colette. Elle est factrice : chaque jour, elle apporte le courrier dans les boîtes aux lettres.",
+    "Hello, Kompanions! Meet Colette. She's a postwoman: every day, she brings the mail to the letterboxes.",
+    true
+   ],
+   [
+    "s1_b",
+    "Scène 1 · autrefois",
+    "Vous savez, il y a très longtemps, avant les voitures, le courrier voyageait à cheval, de ville en ville !",
+    "You know, a very long time ago, before cars, the mail travelled on horseback, from town to town!",
+    true
+   ],
+   [
+    "s2_a",
+    "Scène 2 · oups",
+    "Oh non ! Colette a trébuché. Trois lettres se sont envolées dans le quartier !",
+    "Oh no! Colette tripped. Three letters flew away across the neighbourhood!",
+    true
+   ],
+   [
+    "s2_b",
+    "Scène 2 · l'itinéraire",
+    "Et son itinéraire, le programme qui dit par où passer, a des bugs : il manque des flèches !",
+    "And her route, the program that says where to go, has bugs: some arrows are missing!",
+    true
+   ],
+   [
+    "s3_a",
+    "Scène 3 · déboguer",
+    "Un bon programmeur trouve l'erreur, et la répare. C'est déboguer !",
+    "A good programmer finds the mistake, and fixes it. That's debugging!",
+    true
+   ],
+   [
+    "s3_b",
+    "Scène 3 · appel à l'aide",
+    "Kompagnon, aide-nous à réparer l'itinéraire, et à retrouver les trois lettres !",
+    "Kompanion, help us fix the route and find the three letters!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "La devinette et le mot du jour",
+  "items": [
+   [
+    "q1_q",
+    "Question 1",
+    "Dans l'itinéraire, il manque la dernière flèche. Où va s'arrêter Colette ?",
+    "In the route, the last arrow is missing. Where will Colette stop?",
+    true
+   ],
+   [
+    "q1_oa",
+    "Question 1 · réponse A (la bonne)",
+    "Une case avant la Poste ?",
+    "One square before the post office?",
+    true
+   ],
+   [
+    "q1_ob",
+    "Question 1 · réponse B",
+    "Pile sur la Poste ?",
+    "Right on the post office?",
+    true
+   ],
+   [
+    "q1_oc",
+    "Question 1 · réponse C",
+    "On ne peut pas savoir ?",
+    "We can't know?",
+    true
+   ],
+   [
+    "q1_hb",
+    "Question 1 · si B",
+    "Compte les flèches vers le haut : il en manque une ! Essaie encore.",
+    "Count the up arrows: one is missing! Try again.",
+    true
+   ],
+   [
+    "q1_hc",
+    "Question 1 · si C",
+    "Si ! Le robot fait exactement ce que dit le programme. Suis les flèches avec ton doigt.",
+    "Yes we can! The robot does exactly what the program says. Follow the arrows with your finger.",
+    true
+   ],
+   [
+    "q1_good",
+    "Question 1 · bravo",
+    "Exactement ! Il manque une flèche : Colette s'arrête une case trop tôt. C'est un bug !",
+    "Exactly! An arrow is missing: Colette stops one square too early. It's a bug!",
+    true
+   ],
+   [
+    "q2_q",
+    "Question 2 · maths",
+    "Colette a cent lettres dans sa sacoche, rangées en paquets de dix. Combien de paquets ?",
+    "Colette has a hundred letters in her bag, in bundles of ten. How many bundles?",
+    true
+   ],
+   [
+    "q2_oa",
+    "Question 2 · réponse A",
+    "Un paquet ?",
+    "One bundle?",
+    true
+   ],
+   [
+    "q2_ob",
+    "Question 2 · réponse B (la bonne)",
+    "Dix paquets ?",
+    "Ten bundles?",
+    true
+   ],
+   [
+    "q2_oc",
+    "Question 2 · réponse C",
+    "Cent paquets ?",
+    "A hundred bundles?",
+    true
+   ],
+   [
+    "q2_ha",
+    "Question 2 · si A",
+    "Un paquet, c'est seulement dix lettres. Il en faut beaucoup plus pour faire cent !",
+    "One bundle is only ten letters. You need many more to make a hundred!",
+    true
+   ],
+   [
+    "q2_hc",
+    "Question 2 · si C",
+    "Cent paquets de dix, ça ferait mille lettres ! C'est beaucoup trop.",
+    "A hundred bundles of ten would make a thousand letters! That's far too many.",
+    true
+   ],
+   [
+    "q2_good",
+    "Question 2 · bravo",
+    "Bravo ! Cent, c'est dix dizaines : dix paquets de dix lettres.",
+    "Well done! A hundred is ten tens: ten bundles of ten letters.",
+    true
+   ],
+   [
+    "q3_q",
+    "Question 3 · anglais",
+    "Sur une lettre venue d'Angleterre, il est écrit : « twenty ». C'est quel nombre ?",
+    "On a letter from England, it says: \"twenty\". Which number is it?",
+    true
+   ],
+   [
+    "q3_oa",
+    "Question 3 · réponse A",
+    "Douze ?",
+    "Twelve?",
+    true
+   ],
+   [
+    "q3_ob",
+    "Question 3 · réponse B (la bonne)",
+    "Vingt ?",
+    "Twenty?",
+    true
+   ],
+   [
+    "q3_oc",
+    "Question 3 · réponse C",
+    "Deux ?",
+    "Two?",
+    true
+   ],
+   [
+    "q3_ha",
+    "Question 3 · si A",
+    "Non ! Douze, en anglais, c'est « twelve ». Essaie encore.",
+    "No! Twelve in English is \"twelve\". Try again.",
+    true
+   ],
+   [
+    "q3_hc",
+    "Question 3 · si C",
+    "Non ! Deux, en anglais, c'est « two ». Essaie encore.",
+    "No! Two in English is \"two\". Try again.",
+    true
+   ],
+   [
+    "q3_good",
+    "Question 3 · bravo",
+    "Yes ! « Twenty », c'est vingt. Et « thirty », c'est trente !",
+    "Yes! \"Twenty\" is vingt. And \"thirty\" is trente!",
+    true
+   ],
+   [
+    "q4_q",
+    "Question 4 · histoire",
+    "Il y a très longtemps, avant les voitures, comment le courrier voyageait-il ?",
+    "A very long time ago, before cars, how did the mail travel?",
+    true
+   ],
+   [
+    "q4_oa",
+    "Question 4 · réponse A (la bonne)",
+    "À cheval ?",
+    "On horseback?",
+    true
+   ],
+   [
+    "q4_ob",
+    "Question 4 · réponse B",
+    "En fusée ?",
+    "By rocket?",
+    true
+   ],
+   [
+    "q4_oc",
+    "Question 4 · réponse C",
+    "Par téléphone ?",
+    "By phone?",
+    true
+   ],
+   [
+    "q4_hb",
+    "Question 4 · si B",
+    "Ha ha ! Les fusées, c'est bien plus récent. Et c'est moi qui ai la seule fusée ici !",
+    "Ha ha! Rockets are much more recent. And I've got the only rocket here!",
+    true
+   ],
+   [
+    "q4_hc",
+    "Question 4 · si C",
+    "Non ! Le téléphone n'existait pas encore, il y a très longtemps.",
+    "No! The telephone didn't exist yet, a very long time ago.",
+    true
+   ],
+   [
+    "q4_good",
+    "Question 4 · bravo",
+    "Bravo ! Autrefois, des cavaliers portaient le courrier à cheval, de relais en relais.",
+    "Well done! In the past, riders carried the mail on horseback, from relay to relay.",
+    true
+   ],
+   [
+    "def_1",
+    "Mot du jour · l'itinéraire",
+    "Un itinéraire, c'est le chemin à suivre pour aller d'un endroit à un autre.",
+    "A route is the way to follow to go from one place to another.",
+    true
+   ],
+   [
+    "def_2",
+    "Mot du jour · le bug",
+    "Si une flèche manque, l'itinéraire a un bug : on n'arrive pas à la bonne adresse.",
+    "If an arrow is missing, the route has a bug: you don't reach the right address.",
+    true
+   ],
+   [
+    "def_3",
+    "Mot du jour · répète avec moi",
+    "Répète avec moi : je trouve l'erreur, et je la répare. Je débogue !",
+    "Say it with me: I find the mistake, and I fix it. I debug!",
+    true
+   ],
+   [
+    "def_4",
+    "Transition",
+    "Allez, aidons Colette à réparer son itinéraire !",
+    "Come on, let's help Colette fix her route!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "L'écran des défis",
+  "items": [
+   [
+    "hub_0",
+    "Avant le défi 1",
+    "Appuie sur le bouton vert, pour jouer au défi numéro un !",
+    "Press the green button to play challenge number one!",
+    false
+   ],
+   [
+    "hub_1",
+    "Avant le défi 2",
+    "Bravo ! Appuie sur le bouton vert, pour jouer au défi numéro deux !",
+    "Well done! Press the green button to play challenge number two!",
+    false
+   ],
+   [
+    "hub_2",
+    "Avant le défi 3",
+    "Bravo ! Appuie sur le bouton vert, pour jouer au dernier défi !",
+    "Well done! Press the green button to play the last challenge!",
+    false
+   ],
+   [
+    "hub_done",
+    "Après les 3 défis",
+    "L'itinéraire est réparé ! Appuie sur le bouton pour la grande tournée.",
+    "The route is fixed! Press the button for the big round.",
+    true
+   ],
+   [
+    "ok_1",
+    "Défi 1 réussi",
+    "Bravo ! Voilà la première lettre !",
+    "Well done! Here's the first letter!",
+    true
+   ],
+   [
+    "ok_2",
+    "Défi 2 réussi",
+    "Bravo ! Voilà la deuxième lettre !",
+    "Well done! Here's the second letter!",
+    true
+   ],
+   [
+    "ok_3",
+    "Défi 3 réussi",
+    "Bravo ! Voilà la troisième lettre !",
+    "Well done! Here's the third letter!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Défis · phrases communes",
+  "items": [
+   [
+    "p_next",
+    "Plateau suivant (programme libre)",
+    "Encore un ! Ramasse les lettres, puis va à la Poste.",
+    "Another one! Pick up the letters, then go to the post office.",
+    true
+   ],
+   [
+    "p_win",
+    "Plateau réussi",
+    "Pile poil ! Le courrier est arrivé !",
+    "Spot on! The mail has arrived!",
+    true
+   ],
+   [
+    "p_rock",
+    "Bug : rocher",
+    "Aïe ! Je ne peux pas marcher sur le rocher. Change tes flèches pour passer à côté !",
+    "Ouch! I can't walk on the rock. Change your arrows to go around it!",
+    false
+   ],
+   [
+    "p_out",
+    "Bug : sortie du quartier",
+    "Oups ! Je suis sorti du quartier. Change tes flèches, et réessaie !",
+    "Oops! I've left the neighbourhood. Change your arrows and try again!",
+    true
+   ],
+   [
+    "p_miss",
+    "Bug : pas arrivé",
+    "Oups ! Je ne suis pas arrivé à la Poste. Regarde où je suis, et change tes flèches !",
+    "Oops! I didn't reach the post office. Look where I am and change your arrows!",
+    true
+   ],
+   [
+    "p_forgot",
+    "Bug : lettre oubliée",
+    "Je suis à la Poste, mais j'ai oublié une lettre en chemin !",
+    "I'm at the post office, but I forgot a letter on the way!",
+    true
+   ],
+   [
+    "m_next",
+    "Plateau suivant (bloc manquant)",
+    "Encore un ! Quelle flèche manque dans cet itinéraire ?",
+    "Another one! Which arrow is missing in this route?",
+    true
+   ],
+   [
+    "m_win",
+    "Bloc manquant trouvé",
+    "Pile poil ! Bug réparé, la lettre arrive à la bonne adresse !",
+    "Spot on! Bug fixed, the letter reaches the right address!",
+    true
+   ],
+   [
+    "m_miss",
+    "Mauvaise flèche",
+    "Ce n'est pas la bonne flèche : je ne suis pas arrivé au bon endroit. Essaie une autre flèche !",
+    "That's not the right arrow: I didn't get to the right place. Try another arrow!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Défi 1",
+  "items": [
+   [
+    "d1_intro",
+    "Introduction",
+    "Défi numéro un ! L'itinéraire de Colette a un bug : il manque une flèche.",
+    "Challenge number one! Colette's route has a bug: an arrow is missing.",
+    true
+   ],
+   [
+    "d1_rule",
+    "Règle",
+    "Suis le programme avec ton doigt. Puis touche la flèche qui manque à la place du point d'interrogation.",
+    "Follow the program with your finger. Then tap the missing arrow in place of the question mark.",
+    true
+   ],
+   [
+    "d1_end",
+    "Fin",
+    "Bravo ! Tu as trouvé trois bugs. Tu sais déboguer !",
+    "Well done! You found three bugs. You know how to debug!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Défi 2",
+  "items": [
+   [
+    "d2_intro",
+    "Introduction",
+    "Défi numéro deux ! Les itinéraires sont plus longs, et il faut ramasser une lettre en chemin.",
+    "Challenge number two! The routes are longer, and you have to pick up a letter on the way.",
+    true
+   ],
+   [
+    "d2_rule",
+    "Règle",
+    "Trouve la flèche qui manque, pour passer par la lettre et arriver à la Poste !",
+    "Find the missing arrow, so I go through the letter and reach the post office!",
+    true
+   ],
+   [
+    "d2_end",
+    "Fin",
+    "Génial ! Même dans les longs programmes, tu trouves les bugs !",
+    "Great! Even in long programs, you find the bugs!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Défi 3",
+  "items": [
+   [
+    "d3_intro",
+    "Introduction",
+    "Dernier défi ! Cette fois, c'est toi qui écris tout l'itinéraire.",
+    "Last challenge! This time, you write the whole route.",
+    true
+   ],
+   [
+    "d3_rule",
+    "Règle",
+    "Ramasse les deux lettres, évite les rochers, et finis à la Poste !",
+    "Pick up both letters, avoid the rocks, and finish at the post office!",
+    true
+   ],
+   [
+    "d3_end",
+    "Fin",
+    "Bravo ! Tu es un vrai facteur programmeur !",
+    "Well done! You're a real programmer postman!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Défi final",
+  "items": [
+   [
+    "t_1",
+    "Début",
+    "Pour la grande tournée, il faut ramasser les trois lettres, puis revenir à la Poste, au milieu du quartier.",
+    "For the big round, you have to pick up the three letters, then come back to the post office, in the middle of the neighbourhood.",
+    true
+   ],
+   [
+    "t_code",
+    "À toi d'écrire le programme",
+    "Écris tout l'itinéraire : les trois lettres, puis retour à la Poste. Attention aux rochers ! Puis appuie sur le bouton vert.",
+    "Write the whole route: the three letters, then back to the post office. Watch out for the rocks! Then press the green button.",
+    true
+   ],
+   [
+    "t_rock",
+    "Bug : rocher",
+    "Aïe ! Un rocher ! Je ne peux pas marcher dessus. Change ton programme !",
+    "Ouch! A rock! I can't walk on it. Change your program!",
+    false
+   ],
+   [
+    "t_out",
+    "Bug : sortie du quartier",
+    "Oups ! Je suis sorti du quartier. Change ton programme !",
+    "Oops! I've left the neighbourhood. Change your program!",
+    true
+   ],
+   [
+    "t_miss",
+    "Bug : pas arrivé",
+    "Je ne suis pas revenu à la Poste. Regarde où je suis, et change ton programme !",
+    "I didn't get back to the post office. Look where I am and change your program!",
+    true
+   ],
+   [
+    "t_forgot",
+    "Bug : lettre oubliée",
+    "Je suis à la Poste, mais il manque une lettre ! Passe par les trois.",
+    "I'm at the post office, but a letter is missing! Go through all three.",
+    true
+   ],
+   [
+    "t_win",
+    "Réussite",
+    "Pile poil ! Toutes les lettres sont arrivées !",
+    "Spot on! All the letters have arrived!",
+    true
+   ],
+   [
+    "t_final",
+    "Conclusion",
+    "Colette est ravie : tout le quartier a reçu son courrier. Merci, Kompagnon !",
+    "Colette is delighted: the whole neighbourhood got its mail. Thank you, Kompanion!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Fin",
+  "items": [
+   [
+    "end_p",
+    "Écran des points",
+    "Bravo, Kompagnon ! Tu sais trouver et réparer les bugs d'un itinéraire !",
+    "Well done, Kompanion! You can find and fix the bugs in a route!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Écran · général",
+  "items": [
+   [
+    "ui_pts",
+    "Mot « points »",
+    "pts",
+    "KodXP",
+    true
+   ],
+   [
+    "ui_next",
+    "Bouton suivant",
+    "Suivant",
+    "Next",
+    false
+   ],
+   [
+    "ui_mission",
+    "Bandeau de réussite",
+    "MISSION RÉUSSIE !",
+    "MISSION COMPLETE!",
+    false
+   ],
+   [
+    "ui_continue",
+    "Bouton continuer",
+    "Continuer",
+    "Continue",
+    false
+   ],
+   [
+    "ui_cahier",
+    "Bouton retour au cahier",
+    "Mon KodeBook",
+    "My KodeBook",
+    false
+   ],
+   [
+    "ui_undo",
+    "Bouton effacer la dernière flèche",
+    "Effacer la dernière",
+    "Delete the last one",
+    false
+   ],
+   [
+    "ui_clear",
+    "Bouton tout effacer",
+    "Tout effacer",
+    "Delete all",
+    false
+   ],
+   [
+    "ui_run",
+    "Bouton lancer",
+    "Go",
+    "Go",
+    false
+   ],
+   [
+    "ui_prog",
+    "Étiquette programme",
+    "Le programme",
+    "The program",
+    false
+   ],
+   [
+    "ui_pick",
+    "Étiquette des flèches à choisir",
+    "Quelle flèche manque ?",
+    "Which arrow is missing?",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Écran · l'histoire",
+  "items": [
+   [
+    "ui_i_h",
+    "Titre",
+    "L'HISTOIRE DU PROFESSEUR",
+    "THE PROFESSOR'S STORY",
+    false
+   ],
+   [
+    "ui_tag",
+    "Écran-titre : petite ligne",
+    "ARCADE · KEYQUEST 3 · CE1",
+    "ARCADE · KEYQUEST 3 · CE1",
+    true
+   ],
+   [
+    "ui_title",
+    "Écran-titre : titre",
+    "L'itinéraire\ndu facteur",
+    "The postman's\nroute",
+    true
+   ],
+   [
+    "ui_watch",
+    "Bouton lancer l'histoire",
+    "Regarder l'histoire",
+    "Watch the story",
+    false
+   ],
+   [
+    "ui_pause",
+    "Bouton pause",
+    "Pause",
+    "Pause",
+    false
+   ],
+   [
+    "ui_resume",
+    "Bouton reprendre",
+    "Reprendre",
+    "Resume",
+    false
+   ],
+   [
+    "ui_replay",
+    "Bouton revoir",
+    "Revoir",
+    "Watch again",
+    false
+   ],
+   [
+    "ui_helpprof",
+    "Bouton de fin d'histoire",
+    "Aider Colette",
+    "Help Colette",
+    true
+   ],
+   [
+    "ui_i_oups",
+    "Bulle « oups »",
+    "OUPS !",
+    "OOPS!",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Écran · les devinettes",
+  "items": [
+   [
+    "ui_q_h1",
+    "Titre devinette 1",
+    "LA DEVINETTE (1/4)",
+    "THE RIDDLE (1/4)",
+    true
+   ],
+   [
+    "ui_q_h2",
+    "Titre devinette 2",
+    "LES MATHS (2/4)",
+    "MATHS (2/4)",
+    true
+   ],
+   [
+    "ui_q1a",
+    "Devinette 1 · réponse A",
+    "Une case avant",
+    "One square before",
+    true
+   ],
+   [
+    "ui_q1b",
+    "Devinette 1 · réponse B",
+    "Sur la Poste",
+    "On the post office",
+    true
+   ],
+   [
+    "ui_q1c",
+    "Devinette 1 · réponse C",
+    "On ne sait pas",
+    "We can't know",
+    true
+   ],
+   [
+    "ui_q2a",
+    "Devinette 2 · réponse A",
+    "1 paquet",
+    "1 bundle",
+    true
+   ],
+   [
+    "ui_q2b",
+    "Devinette 2 · réponse B",
+    "10 paquets",
+    "10 bundles",
+    true
+   ],
+   [
+    "ui_algo_h",
+    "Titre mot du jour",
+    "LE MOT DU JOUR",
+    "WORD OF THE DAY",
+    false
+   ],
+   [
+    "ui_algo_w",
+    "Le mot",
+    "ITINÉRAIRE",
+    "ROUTE",
+    true
+   ],
+   [
+    "ui_algo_d",
+    "Définition (les ** mettent en couleur)",
+    "Un **itinéraire**, c'est le **chemin** à suivre. S'il manque une flèche, c'est un **bug** : on le **débogue** !",
+    "A **route** is the **way** to follow. If an arrow is missing, it's a **bug**: we **debug** it!",
+    true
+   ],
+   [
+    "ui_dp_dep",
+    "Mot du jour · étiquette",
+    "départ",
+    "start",
+    false
+   ],
+   [
+    "ui_dp_bug",
+    "Mot du jour · étiquette",
+    "un bug !",
+    "a bug!",
+    false
+   ],
+   [
+    "ui_dp_ok",
+    "Mot du jour · étiquette",
+    "débogué ✓",
+    "debugged ✓",
+    false
+   ],
+   [
+    "ui_dp_arr",
+    "Mot du jour · étiquette",
+    "arrivée",
+    "finish",
+    false
+   ],
+   [
+    "ui_algo_btn",
+    "Bouton de fin",
+    "Réparer l'itinéraire",
+    "Fix the route",
+    true
+   ],
+   [
+    "ui_q_h3",
+    "Titre devinette 3",
+    "L'ANGLAIS (3/4)",
+    "ENGLISH (3/4)",
+    true
+   ],
+   [
+    "ui_q_h4",
+    "Titre devinette 4",
+    "L'HISTOIRE (4/4)",
+    "HISTORY (4/4)",
+    true
+   ],
+   [
+    "ui_q3a",
+    "Devinette 3 · réponse A",
+    "12",
+    "12",
+    true
+   ],
+   [
+    "ui_q3b",
+    "Devinette 3 · réponse B",
+    "20",
+    "20",
+    true
+   ],
+   [
+    "ui_q3c",
+    "Devinette 3 · réponse C",
+    "2",
+    "2",
+    true
+   ],
+   [
+    "ui_q4a",
+    "Devinette 4 · réponse A",
+    "À cheval",
+    "On horseback",
+    true
+   ],
+   [
+    "ui_q4b",
+    "Devinette 4 · réponse B",
+    "En fusée",
+    "By rocket",
+    true
+   ],
+   [
+    "ui_q4c",
+    "Devinette 4 · réponse C",
+    "Par téléphone",
+    "By phone",
+    true
+   ],
+   [
+    "ui_q2c",
+    "Devinette 2 · réponse C",
+    "100 paquets",
+    "100 bundles",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Écran · les défis",
+  "items": [
+   [
+    "ui_hub_h",
+    "Titre",
+    "LA SACOCHE",
+    "THE MAILBAG",
+    true
+   ],
+   [
+    "ui_hub_note",
+    "Note",
+    "Chaque défi réussi rapporte une lettre.",
+    "Each challenge you win gives you a letter.",
+    true
+   ],
+   [
+    "ui_lv1",
+    "Pièce 1",
+    "Lettre 1",
+    "Letter 1",
+    true
+   ],
+   [
+    "ui_lv2",
+    "Pièce 2",
+    "Lettre 2",
+    "Letter 2",
+    true
+   ],
+   [
+    "ui_lv3",
+    "Pièce 3",
+    "Lettre 3",
+    "Letter 3",
+    true
+   ],
+   [
+    "ui_d1_t",
+    "Défi 1 · titre",
+    "Défi 1 · La flèche oubliée",
+    "Challenge 1 · The forgotten arrow",
+    true
+   ],
+   [
+    "ui_d1_s",
+    "Défi 1 · sous-titre",
+    "Déboguer l'itinéraire",
+    "Debug the route",
+    true
+   ],
+   [
+    "ui_d2_t",
+    "Défi 2 · titre",
+    "Défi 2 · Les longs itinéraires",
+    "Challenge 2 · The long routes",
+    true
+   ],
+   [
+    "ui_d2_s",
+    "Défi 2 · sous-titre",
+    "Bug et lettre à ramasser",
+    "A bug and a letter to pick up",
+    true
+   ],
+   [
+    "ui_d3_t",
+    "Défi 3 · titre",
+    "Défi 3 · La tournée",
+    "Challenge 3 · The round",
+    true
+   ],
+   [
+    "ui_d3_s",
+    "Défi 3 · sous-titre",
+    "Écrire tout l'itinéraire",
+    "Write the whole route",
+    true
+   ],
+   [
+    "ui_play",
+    "Bouton jouer",
+    "Start",
+    "Start",
+    false
+   ],
+   [
+    "ui_replay2",
+    "Bouton rejouer",
+    "Start",
+    "Start",
+    false
+   ],
+   [
+    "ui_locked",
+    "Défi pas encore disponible",
+    "Bientôt",
+    "Soon",
+    false
+   ],
+   [
+    "ui_done_btn",
+    "Bouton après les 3 défis",
+    "La grande tournée",
+    "The big round",
+    true
+   ],
+   [
+    "ui_d1_h",
+    "Titre écran défi 1",
+    "DÉFI 1 · LA FLÈCHE OUBLIÉE",
+    "CHALLENGE 1 · THE FORGOTTEN ARROW",
+    true
+   ],
+   [
+    "ui_d2_h",
+    "Titre écran défi 2",
+    "DÉFI 2 · LES LONGS ITINÉRAIRES",
+    "CHALLENGE 2 · THE LONG ROUTES",
+    true
+   ],
+   [
+    "ui_d3_h",
+    "Titre écran défi 3",
+    "DÉFI 3 · LA TOURNÉE",
+    "CHALLENGE 3 · THE ROUND",
+    true
+   ],
+   [
+    "ui_s4_h",
+    "Titre défi final",
+    "LA GRANDE TOURNÉE",
+    "THE BIG ROUND",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Écran · bilan",
+  "items": [
+   [
+    "ui_b_h",
+    "Titre",
+    "BRAVO !",
+    "WELL DONE!",
+    false
+   ],
+   [
+    "ui_b_title",
+    "Titre du tableau",
+    "RÉCAPITULATIF",
+    "SUMMARY",
+    false
+   ],
+   [
+    "ui_b_q1",
+    "Ligne devinette 1",
+    "Devinette : le bug",
+    "Riddle: the bug",
+    true
+   ],
+   [
+    "ui_b_q2",
+    "Ligne devinette 2",
+    "Maths : cent = dix dizaines",
+    "Maths: a hundred = ten tens",
+    true
+   ],
+   [
+    "ui_b_d1",
+    "Ligne défi 1",
+    "Défi 1 : la flèche oubliée",
+    "Challenge 1: the forgotten arrow",
+    true
+   ],
+   [
+    "ui_b_d2",
+    "Ligne défi 2",
+    "Défi 2 : les longs itinéraires",
+    "Challenge 2: the long routes",
+    true
+   ],
+   [
+    "ui_b_d3",
+    "Ligne défi 3",
+    "Défi 3 : la tournée",
+    "Challenge 3: the round",
+    true
+   ],
+   [
+    "ui_b_trip",
+    "Ligne défi final",
+    "La grande tournée",
+    "The big round",
+    true
+   ],
+   [
+    "ui_b_total",
+    "Ligne total",
+    "Total",
+    "Total",
+    false
+   ],
+   [
+    "ui_b_bugs",
+    "Ligne bugs",
+    "Bugs trouvés et corrigés",
+    "Bugs found and fixed",
+    false
+   ],
+   [
+    "ui_b_tries",
+    "Ligne essais",
+    "Essais pour le défi final",
+    "Tries for the final challenge",
+    true
+   ],
+   [
+    "ui_b_dur",
+    "Ligne durée",
+    "Durée",
+    "Time",
+    false
+   ],
+   [
+    "ui_b_note",
+    "Note",
+    "Ces KodXP restent sur cette tablette jusqu'à ce que la KeyQuest soit réinitialisée (menu intervenant).",
+    "These KodXP stay on this tablet until the KeyQuest is reset (helper menu).",
+    false
+   ],
+   [
+    "ui_b_q3",
+    "Ligne devinette 3",
+    "Anglais : twenty",
+    "English: twenty",
+    true
+   ],
+   [
+    "ui_b_q4",
+    "Ligne devinette 4",
+    "Histoire : le courrier à cheval",
+    "History: mail on horseback",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Écran · nouveaux blocs",
+  "items": [
+   [
+    "ui_pickbtn",
+    "Bouton du bloc ramasser",
+    "Ramasser",
+    "Pick up",
+    false
+   ],
+   [
+    "ui_loopbtn",
+    "Bouton du bloc boucle",
+    "Répète",
+    "Repeat",
+    false
+   ],
+   [
+    "ui_loopend",
+    "Bouton pour fermer la boucle",
+    "Fin de boucle",
+    "End loop",
+    false
+   ],
+   [
+    "ui_blocs",
+    "Compteur de blocs",
+    "Blocs utilisés",
+    "Blocks used",
+    false
+   ],
+   [
+    "ui_wrongpick",
+    "Bloc faux · consigne",
+    "Touche la carte qui est fausse",
+    "Tap the wrong card",
+    false
+   ],
+   [
+    "ui_replace",
+    "Bloc faux · réparation",
+    "Par quoi la remplacer ?",
+    "What should replace it?",
+    false
+   ],
+   [
+    "ui_remove",
+    "Bloc faux · enlever",
+    "Enlever",
+    "Remove",
+    false
+   ],
+   [
+    "ui_bl_U",
+    "Bloc · haut",
+    "aller en haut",
+    "go up",
+    false
+   ],
+   [
+    "ui_bl_D",
+    "Bloc · bas",
+    "aller en bas",
+    "go down",
+    false
+   ],
+   [
+    "ui_bl_L",
+    "Bloc · gauche",
+    "aller à gauche",
+    "go left",
+    false
+   ],
+   [
+    "ui_bl_R",
+    "Bloc · droite",
+    "aller à droite",
+    "go right",
+    false
+   ],
+   [
+    "ui_bl_P",
+    "Bloc · ramasser",
+    "ramasser",
+    "pick up",
+    false
+   ],
+   [
+    "ui_bl_rep",
+    "Bloc · répéter",
+    "répéter",
+    "repeat",
+    false
+   ],
+   [
+    "p_nopick",
+    "Bug : rien à ramasser",
+    "Il n'y a rien à ramasser ici ! Ramasse seulement quand je suis sur la case de l'objet.",
+    "There's nothing to pick up here! Only pick up when I'm on the object's square.",
+    false
+   ],
+   [
+    "t_nopick",
+    "Défi final · rien à ramasser",
+    "Il n'y a rien à ramasser ici ! Mets le bloc ramasser juste quand je suis sur l'objet.",
+    "There's nothing to pick up here! Put the pick-up block just when I'm on the object.",
+    false
+   ],
+   [
+    "w_next",
+    "Plateau suivant (bloc faux)",
+    "Encore un ! Trouve la carte fausse, et répare-la.",
+    "Another one! Find the wrong card, and fix it.",
+    false
+   ],
+   [
+    "w_win",
+    "Bloc faux réparé",
+    "Pile poil ! Bug réparé !",
+    "Spot on! Bug fixed!",
+    false
+   ],
+   [
+    "w_miss",
+    "Mauvaise réparation",
+    "Ce n'est pas encore ça. Regarde où je m'arrête, puis essaie une autre réparation !",
+    "Not quite. Look where I stop, then try another fix!",
+    false
+   ]
+  ]
+ }
+]

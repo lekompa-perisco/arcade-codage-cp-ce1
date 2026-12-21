@@ -1,0 +1,1670 @@
+[
+ {
+  "g": "L'histoire (dessin animé)",
+  "items": [
+   [
+    "s1_a",
+    "Scène 1 · le Professeur salue",
+    "Bravo les Kompagnons ! Nous voilà près de Saturne et de ses magnifiques anneaux.",
+    "Well done, Kompanions! Here we are near Saturn and its beautiful rings.",
+    true
+   ],
+   [
+    "s1_b",
+    "Scène 1 · les grands",
+    "Et là-bas, tout au bout… ma planète, la planète des Savants ! Nous y sommes presque !",
+    "And over there, right at the end… my planet, the Planet of the Scientists! We're nearly there!",
+    true
+   ],
+   [
+    "s2_a",
+    "Scène 2 · un message arrive",
+    "« Halte, Professeur ! Pour atterrir chez nous, ton programme doit réussir le grand examen des Savants : quatre épreuves ! »",
+    "“Stop, Professor! To land on our planet, your program must pass the Scientists' big exam: four tests!”",
+    true
+   ],
+   [
+    "s2_b",
+    "Scène 2 · le défi des savants",
+    "« Si tes Terriens réussissent, nous reconnaîtrons que ce sont de vrais programmeurs. Et nous ne nous moquerons plus jamais d'eux. »",
+    "“If your Earthlings pass, we will admit they are real programmers. And we will never make fun of them again.”",
+    true
+   ],
+   [
+    "s3_a",
+    "Scène 3 · le programme",
+    "Un examen ? Pas de problème : j'ai avec moi les meilleurs programmeurs de la Terre ! Kompagnon, on révise tout : boucles, conditions, variables et débogage. C'est parti !",
+    "An exam? No problem: I've got the best programmers on Earth with me! Kompanion, let's revise everything: loops, conditions, variables and debugging. Here we go!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "La devinette et les 3 outils",
+  "items": [
+   [
+    "q1_q",
+    "Question 1",
+    "Première question des Savants : regarde ce programme, avec une boucle dans une boucle. Où arrive la fusée ?",
+    "The Scientists' first question: look at this program, with a loop inside a loop. Where does the rocket end up?",
+    true
+   ],
+   [
+    "q1_oa",
+    "Question 1 · réponse A",
+    "Tout droit, six cases à droite ?",
+    "Straight ahead, six squares to the right?",
+    true
+   ],
+   [
+    "q1_ob",
+    "Question 1 · réponse B (la bonne)",
+    "Trois cases à droite, puis une en bas ?",
+    "Three squares to the right, then one down?",
+    true
+   ],
+   [
+    "q1_oc",
+    "Question 1 · réponse C",
+    "Deux marches : trois à droite, une en bas, deux fois ?",
+    "Two steps: three right, one down, twice?",
+    true
+   ],
+   [
+    "q1_ha",
+    "Question 1 · si A",
+    "Regarde bien : il y a aussi une flèche descendre dans la grande boucle.",
+    "Look carefully: there's also a down arrow in the big loop.",
+    true
+   ],
+   [
+    "q1_good",
+    "Question 1 · bravo",
+    "Bravo ! La petite boucle fait trois pas à droite, puis on descend. Et la grande boucle répète tout ça deux fois.",
+    "Well done! The little loop takes three steps to the right, then we go down. And the big loop repeats all that twice.",
+    true
+   ],
+   [
+    "q2_q",
+    "Question 2",
+    "Deuxième question des Savants : que vaut carburant à la fin de ce programme ?",
+    "The Scientists' second question: what is fuel at the end of this program?",
+    true
+   ],
+   [
+    "q2_oa",
+    "Question 2 · réponse A",
+    "Un ?",
+    "One?",
+    true
+   ],
+   [
+    "q2_ob",
+    "Question 2 · réponse B (la bonne)",
+    "Sept ?",
+    "Seven?",
+    true
+   ],
+   [
+    "q2_oc",
+    "Question 2 · réponse C",
+    "Deux ?",
+    "Two?",
+    true
+   ],
+   [
+    "q2_ha",
+    "Question 2 · si A",
+    "Carburant vaut deux. Deux, est-ce plus petit que trois ? Alors la condition est-elle vraie ?",
+    "Fuel is two. Is two smaller than three? So is the condition true?",
+    true
+   ],
+   [
+    "q2_hc",
+    "Question 2 · si C",
+    "Le programme ne s'arrête pas après la première ligne : il y a encore la condition !",
+    "The program doesn't stop after the first line: there's still the condition!",
+    true
+   ],
+   [
+    "q2_good",
+    "Question 2 · bravo",
+    "Exactement ! Deux est plus petit que trois : la condition est vraie, on ajoute cinq. Deux plus cinq, sept !",
+    "Exactly! Two is smaller than three: the condition is true, so we add five. Two plus five, seven!",
+    true
+   ],
+   [
+    "def_1",
+    "Les 3 outils · intro",
+    "Avant les épreuves, une dernière révision de nos trois outils.",
+    "Before the tests, one last revision of our three tools.",
+    true
+   ],
+   [
+    "def_2",
+    "Les 3 outils · la boucle",
+    "La boucle répète des instructions, même une autre boucle.",
+    "The loop repeats instructions, even another loop.",
+    true
+   ],
+   [
+    "def_3",
+    "Les 3 outils · la condition",
+    "La condition fait choisir le programme : si c'est vrai, alors ceci, sinon cela.",
+    "The condition makes the program choose: if it's true, then this, else that.",
+    true
+   ],
+   [
+    "def_4",
+    "Les 3 outils · la variable",
+    "La variable garde une valeur qui change. Allez, Kompagnon : place au grand examen !",
+    "The variable keeps a value that changes. Come on, Kompanion: time for the big exam!",
+    true
+   ],
+   [
+    "q1_hb",
+    "q1_hb",
+    "La grande boucle répète tout son contenu deux fois, pas une seule !",
+    "The big loop repeats everything inside it twice, not just once!",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Le radar (écran des défis)",
+  "items": [
+   [
+    "hub_0",
+    "Avant le défi 1",
+    "Quatre épreuves pour gagner les quatre étoiles des Savants. Appuie sur le bouton vert pour la première épreuve !",
+    "Four tests to win the Scientists' four stars. Press the green button for the first test!",
+    true
+   ],
+   [
+    "hub_1",
+    "Avant le défi 2",
+    "Première étoile gagnée ! Au tour de l'épreuve des conditions.",
+    "First star won! Now for the conditions test.",
+    true
+   ],
+   [
+    "hub_2",
+    "Avant le défi 3",
+    "Deuxième étoile ! Au tour de l'épreuve des variables.",
+    "Second star! Now for the variables test.",
+    true
+   ],
+   [
+    "hub_3",
+    "Avant le défi 4",
+    "Troisième étoile ! Dernière épreuve : la chasse aux bugs.",
+    "Third star! Last test: the bug hunt.",
+    true
+   ],
+   [
+    "hub_done",
+    "Après les 4 défis",
+    "Quatre étoiles ! Tu as réussi l'examen. Appuie sur le bouton pour atterrir sur la planète des Savants.",
+    "Four stars! You passed the exam. Press the button to land on the Planet of the Scientists.",
+    true
+   ],
+   [
+    "ok_1",
+    "Défi 1 réussi",
+    "Bravo ! Les Savants te donnent l'étoile des boucles.",
+    "Well done! The Scientists give you the loops star.",
+    true
+   ],
+   [
+    "ok_2",
+    "Défi 2 réussi",
+    "Bravo ! Voici l'étoile des conditions.",
+    "Well done! Here's the conditions star.",
+    true
+   ],
+   [
+    "ok_3",
+    "Défi 3 réussi",
+    "Bravo ! Voici l'étoile des variables.",
+    "Well done! Here's the variables star.",
+    true
+   ],
+   [
+    "ok_4",
+    "Défi 4 réussi",
+    "Bravo ! L'étoile du débogage : tu as réussi tout l'examen !",
+    "Well done! The debugging star: you passed the whole exam!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Défi 1 · Les antennes (boucles)",
+  "items": [
+   [
+    "d1_intro",
+    "Introduction",
+    "Épreuve des boucles ! Le programme des Savants fait quinze déplacements. Beaucoup trop long !",
+    "The loops test! The Scientists' program makes fifteen moves. Far too long!",
+    true
+   ],
+   [
+    "d1_ruleA",
+    "Règle partie A",
+    "Trouve le morceau qui se répète. Remplis la petite boucle monter, la petite boucle droite, puis combien de fois tout le morceau.",
+    "Find the chunk that repeats. Fill in the little up loop, the little right loop, then how many times the whole chunk.",
+    true
+   ],
+   [
+    "d1_empty",
+    "Il manque un nombre",
+    "Il manque encore un nombre dans ton programme !",
+    "There's still a number missing in your program!",
+    false
+   ],
+   [
+    "d1_badA",
+    "Partie A · raté",
+    "Raté ! Cherche le morceau qui revient plusieurs fois dans le programme trop long.",
+    "Oops! Look for the chunk that comes back several times in the long program.",
+    true
+   ],
+   [
+    "d1_goodA",
+    "Partie A · réussi",
+    "Pile poil ! Quinze flèches en trois lignes !",
+    "Spot on! Fifteen arrows in three lines!",
+    true
+   ],
+   [
+    "d1_introB",
+    "Partie B · introduction",
+    "Deuxième partie : des rochers barrent la route. Il faut sauter par-dessus, encore et encore.",
+    "Part two: rocks are blocking the way. You have to jump over them, again and again.",
+    true
+   ],
+   [
+    "d1_ruleB",
+    "Partie B · règle",
+    "Choisis les quatre flèches d'un saut, puis le nombre de sauts.",
+    "Choose the four arrows of one jump, then the number of jumps.",
+    true
+   ],
+   [
+    "d1_badB",
+    "Partie B · raté",
+    "Raté ! Regarde un seul saut au-dessus d'un rocher : quelles quatre flèches le font ?",
+    "Oops! Look at just one jump over a rock: which four arrows make it?",
+    true
+   ],
+   [
+    "d1_wall",
+    "Partie B · débris",
+    "Bonk ! La fusée a touché un rocher. Change les flèches de ta boucle.",
+    "Bonk! The rocket hit a rock. Change the arrows in your loop.",
+    true
+   ],
+   [
+    "d1_goodB",
+    "Partie B · réussi",
+    "Génial ! Quatre flèches répétées trois fois : douze déplacements en une seule boucle !",
+    "Brilliant! Four arrows repeated three times: twelve moves in a single loop!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Défi 2 · Le capteur (conditions)",
+  "items": [
+   [
+    "d2_intro",
+    "Introduction",
+    "Épreuve des conditions ! Cette fois, c'est toi qui choisis aussi combien de tours fait la boucle.",
+    "The conditions test! This time, you also choose how many turns the loop makes.",
+    true
+   ],
+   [
+    "d2_rule",
+    "Règle partie A",
+    "Complète la condition, et le nombre de tours. Le programme est testé dans les trois couloirs !",
+    "Complete the condition, and the number of turns. The program is tested in all three lanes!",
+    true
+   ],
+   [
+    "d2_empty",
+    "Il manque un bloc",
+    "Il manque encore un bloc dans ta condition !",
+    "There's still a block missing in your condition!",
+    false
+   ],
+   [
+    "d2_boom",
+    "Partie A · la fusée s'écrase",
+    "BOUM ! La fusée a avancé dans un astéroïde. Quand un astéroïde est devant, que doit-elle faire ?",
+    "BOOM! The rocket moved into an asteroid. When there's an asteroid in front, what should it do?",
+    true
+   ],
+   [
+    "d2_stuck",
+    "Partie A · la fusée n'avance pas",
+    "La fusée ne s'est pas arrêtée sur la planète dans un des couloirs. Vérifie ta condition, et compte bien les tours : chaque case et chaque tir comptent pour un tour.",
+    "In one of the lanes, the rocket didn't stop on the planet. Check your condition, and count the turns carefully: each square and each shot counts as one turn.",
+    true
+   ],
+   [
+    "d2_goodA",
+    "Partie A · réussi",
+    "Pile poil ! Sept cases plus deux tirs : il fallait neuf tours. Et ta condition marche partout !",
+    "Spot on! Seven squares plus two shots: it needed nine turns. And your condition works everywhere!",
+    true
+   ],
+   [
+    "d2_introB",
+    "Partie B · introduction",
+    "C'est toi le robot, pour la dernière fois ! Les Savants posent des questions pièges.",
+    "You're the robot, for the last time! The Scientists are asking trick questions.",
+    true
+   ],
+   [
+    "d2b_q1",
+    "Partie B · question 1",
+    "La variable carburant vaut cinq. Que fait la fusée ?",
+    "The fuel variable is five. What does the rocket do?",
+    true
+   ],
+   [
+    "d2b_q2",
+    "Partie B · question 2",
+    "Carburant vaut quatre, et il n'y a rien devant. Après ce programme, que vaut carburant ?",
+    "Fuel is four, and there's nothing in front. After this program, what is fuel?",
+    true
+   ],
+   [
+    "d2b_q3",
+    "Partie B · question 3",
+    "Il y a deux astéroïdes devant. Combien de fois la fusée avance-t-elle ?",
+    "There are two asteroids in front. How many times does the rocket move forward?",
+    true
+   ],
+   [
+    "o_laser",
+    "Réponse · tirer le laser",
+    "Tirer le laser",
+    "Fire the laser",
+    false
+   ],
+   [
+    "o_av",
+    "Réponse · avancer",
+    "Avancer",
+    "Move forward",
+    false
+   ],
+   [
+    "o_rien",
+    "Réponse · ne rien faire",
+    "Ne rien faire",
+    "Do nothing",
+    false
+   ],
+   [
+    "o_station",
+    "Réponse · aller à la station",
+    "Aller à la station",
+    "Go to the station",
+    false
+   ],
+   [
+    "d2b_h1a",
+    "Question 1 · si laser",
+    "Cinq, est-ce plus petit que trois ? Alors la condition est vraie ou fausse ?",
+    "Is five smaller than three? So is the condition true or false?",
+    true
+   ],
+   [
+    "d2b_h1c",
+    "Question 1 · si rien",
+    "Il y a un sinon : quand la condition est fausse, la fusée fait ce qui est écrit après sinon.",
+    "There's an else: when the condition is false, the rocket does what's written after else.",
+    false
+   ],
+   [
+    "d2b_h2a",
+    "Question 2 · si laser",
+    "Il n'y a rien devant : la fusée fait le sinon. Regarde bien les deux lignes du sinon.",
+    "There's nothing in front: the rocket does the else. Look carefully at the two lines of the else.",
+    true
+   ],
+   [
+    "d2b_h3",
+    "Question 3 · indice",
+    "Tour un : il y a un astéroïde juste devant. Tour deux : qu'y a-t-il devant, maintenant ?",
+    "Turn one: there's an asteroid right in front. Turn two: what's in front now?",
+    true
+   ],
+   [
+    "d2b_g1",
+    "Question 1 · bravo",
+    "Oui ! Cinq n'est pas plus petit que trois : la condition est fausse, la fusée avance.",
+    "Yes! Five is not smaller than three: the condition is false, so the rocket moves forward.",
+    true
+   ],
+   [
+    "d2b_g2",
+    "Question 2 · bravo",
+    "Bravo ! La fusée avance et enlève un : quatre moins un, trois.",
+    "Well done! The rocket moves forward and takes away one: four minus one, three.",
+    true
+   ],
+   [
+    "d2b_g3",
+    "Question 3 · bravo",
+    "Exactement ! Au premier tour elle tire, au deuxième elle avance. Une seule fois !",
+    "Exactly! On the first turn it fires, on the second it moves forward. Just once!",
+    true
+   ],
+   [
+    "d2b_h2c",
+    "d2b_h2c",
+    "Ajouter moins un, ça enlève un, ça n'ajoute pas !",
+    "Adding minus one takes one away, it doesn't add!",
+    true
+   ],
+   [
+    "o_v3",
+    "o_v3",
+    "Trois",
+    "Three",
+    false
+   ],
+   [
+    "o_v4",
+    "o_v4",
+    "Quatre",
+    "Four",
+    false
+   ],
+   [
+    "o_v5",
+    "o_v5",
+    "Cinq",
+    "Five",
+    false
+   ],
+   [
+    "o_n0",
+    "o_n0",
+    "Zéro fois",
+    "Zero times",
+    false
+   ],
+   [
+    "o_n1",
+    "o_n1",
+    "Une fois",
+    "Once",
+    false
+   ],
+   [
+    "o_n2",
+    "o_n2",
+    "Deux fois",
+    "Twice",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Défi 3 · La jauge (variables)",
+  "items": [
+   [
+    "d3_intro",
+    "Introduction",
+    "Épreuve des variables ! Suis la boîte carburant dans les programmes des Savants.",
+    "The variables test! Follow the fuel box through the Scientists' programs.",
+    true
+   ],
+   [
+    "d3_rule",
+    "Règle partie A",
+    "Mettre remplace le nombre, ajouter le change. Attention aux boucles ! Que vaut carburant à la fin ?",
+    "Set replaces the number, add changes it. Watch out for loops! What is fuel at the end?",
+    true
+   ],
+   [
+    "d3_q2",
+    "Partie A · question 2",
+    "Deuxième programme : que vaut carburant à la fin ?",
+    "Second program: what is fuel at the end?",
+    true
+   ],
+   [
+    "d3_q3",
+    "Partie A · question 3",
+    "Dernier programme, avec une boucle dans une boucle. Que vaut carburant à la fin ?",
+    "Last program, with a loop inside a loop. What is fuel at the end?",
+    true
+   ],
+   [
+    "d3_hint",
+    "Partie A · indice",
+    "Presque ! Suis le programme ligne par ligne avec moi, et regarde la boîte.",
+    "Almost! Follow the program line by line with me, and watch the box.",
+    false
+   ],
+   [
+    "d3_good",
+    "Partie A · bravo",
+    "Pile poil ! Tu as suivi la variable comme un vrai programmeur.",
+    "Spot on! You followed the variable like a real programmer.",
+    false
+   ],
+   [
+    "d3_introB",
+    "Partie B · introduction",
+    "Maintenant, va jusqu'à la tour de contrôle. Tu as six de carburant, et chaque case en coûte un.",
+    "Now, go to the control tower. You have six fuel, and each square costs one.",
+    true
+   ],
+   [
+    "d3_ruleB",
+    "Partie B · règle",
+    "Deux stations ajoutent cinq chacune, et des astéroïdes bloquent certaines cases. Trouve le bon chemin, puis décolle.",
+    "Two stations add five each, and asteroids block some squares. Find the right path, then take off.",
+    true
+   ],
+   [
+    "d3_panne",
+    "Partie B · panne",
+    "Panne sèche ! La variable carburant est tombée à zéro. Il faut passer par les deux stations.",
+    "Out of fuel! The fuel variable dropped to zero. You need to go through both stations.",
+    true
+   ],
+   [
+    "d3_out",
+    "Partie B · sortie de la carte",
+    "Oups ! La fusée est sortie de la carte. Change tes flèches.",
+    "Oops! The rocket went off the map. Change your arrows.",
+    false
+   ],
+   [
+    "d3_ast",
+    "Partie B · astéroïde",
+    "Bip bip ! Un astéroïde bloque le chemin. Contourne-le !",
+    "Beep beep! An asteroid is blocking the way. Go around it!",
+    false
+   ],
+   [
+    "d3_miss",
+    "Partie B · pas sur l'atelier",
+    "La fusée ne s'est pas arrêtée sur la tour de contrôle. Corrige ton programme.",
+    "The rocket didn't stop on the control tower. Fix your program.",
+    true
+   ],
+   [
+    "d3_goodB",
+    "Partie B · réussi",
+    "Pile poil ! Tu as géré la variable carburant comme un vrai pilote.",
+    "Spot on! You managed the fuel variable like a real pilot.",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Défi 4 · Trouve le bug (débogage)",
+  "items": [
+   [
+    "d4_intro",
+    "Introduction",
+    "Dernière épreuve : les Savants ont caché un bug dans trois programmes. Lance chaque programme, puis touche la ligne qui a le bug.",
+    "Last test: the Scientists hid a bug in three programs. Run each program, then tap the line with the bug.",
+    true
+   ],
+   [
+    "d4_b1",
+    "Bug 1 · consigne",
+    "Programme numéro un : la fusée doit arriver sur la planète sans tomber en panne. Appuie sur Lancer.",
+    "Program number one: the rocket must reach the planet without running out of fuel. Press Run.",
+    true
+   ],
+   [
+    "d4_b2",
+    "Bug 2 · consigne",
+    "Programme numéro deux : la fusée doit arriver sur la planète en évitant les astéroïdes. Appuie sur Lancer.",
+    "Program number two: the rocket must reach the planet while avoiding the asteroids. Press Run.",
+    true
+   ],
+   [
+    "d4_b3",
+    "Bug 3 · consigne",
+    "Programme numéro trois : la fusée doit avancer et tirer au bon moment. Appuie sur Lancer.",
+    "Program number three: the rocket must move forward and fire at the right moment. Press Run.",
+    true
+   ],
+   [
+    "d4_short",
+    "Résultat · trop court",
+    "La fusée s'est arrêtée avant Jupiter. Quelle ligne a le bug ? Touche-la.",
+    "The rocket stopped before Jupiter. Which line has the bug? Tap it.",
+    false
+   ],
+   [
+    "d4_far",
+    "Résultat · trop loin",
+    "La fusée a dépassé Jupiter, elle est perdue dans l'espace !",
+    "The rocket went past Jupiter, it's lost in space!",
+    false
+   ],
+   [
+    "d4_boom",
+    "Résultat · BOUM",
+    "BOUM ! La fusée a foncé dans un astéroïde. Quelle ligne a le bug ? Touche-la.",
+    "BOOM! The rocket crashed into an asteroid. Which line has the bug? Tap it.",
+    false
+   ],
+   [
+    "d4_stuck",
+    "Résultat · n'avance pas",
+    "La fusée tire dans le vide, et n'avance jamais !",
+    "The rocket is firing at nothing, and never moves forward!",
+    false
+   ],
+   [
+    "d4_panne",
+    "Résultat · panne",
+    "Panne sèche ! La variable carburant est tombée à zéro avant Jupiter. Quelle ligne a le bug ? Touche-la.",
+    "Out of fuel! The fuel variable dropped to zero before Jupiter. Which line has the bug? Tap it.",
+    false
+   ],
+   [
+    "d4_wrongline",
+    "Mauvaise ligne",
+    "Cette ligne fait bien son travail. Le bug est ailleurs : regarde encore.",
+    "This line does its job well. The bug is somewhere else: look again.",
+    false
+   ],
+   [
+    "d4_fix",
+    "Bonne ligne · choisis la correction",
+    "Bien vu, le bug est ici ! Choisis la bonne correction, puis relance.",
+    "Well spotted, the bug is here! Choose the right fix, then run it again.",
+    false
+   ],
+   [
+    "d4_badfix",
+    "Mauvaise correction",
+    "Ça ne marche toujours pas. Choisis une autre correction.",
+    "It still doesn't work. Choose another fix.",
+    false
+   ],
+   [
+    "d4_ok1",
+    "Bug 1 corrigé",
+    "Pile poil ! Sept cases à parcourir : il fallait sept de carburant au départ.",
+    "Spot on! Seven squares to travel: it needed seven fuel at the start.",
+    true
+   ],
+   [
+    "d4_ok2",
+    "Bug 2 corrigé",
+    "Bravo ! Sept cases plus deux tirs : neuf tours de boucle.",
+    "Well done! Seven squares plus two shots: nine turns of the loop.",
+    true
+   ],
+   [
+    "d4_ok3",
+    "Bug 3 corrigé",
+    "Génial ! Quand il n'y a rien devant, la fusée avance. Sinon, elle tire !",
+    "Brilliant! When there's nothing in front, the rocket moves forward. Else, it fires!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "La traversée de la ceinture",
+  "items": [
+   [
+    "t_1",
+    "Début",
+    "Tu as gagné les quatre étoiles ! Les Savants t'autorisent à atterrir. Dernière mission : traverser les anneaux de Saturne jusqu'à ma planète.",
+    "You won all four stars! The Scientists are letting you land. Last mission: cross Saturn's rings all the way to my planet.",
+    true
+   ],
+   [
+    "t_2",
+    "Radar",
+    "Allume le radar pour voir les rochers des anneaux !",
+    "Switch on the radar to see the rocks in the rings!",
+    true
+   ],
+   [
+    "t_radar",
+    "Pendant le radar",
+    "Bip… bip… bip… Le radar scanne l'espace…",
+    "Beep… beep… beep… The radar is scanning space…",
+    false
+   ],
+   [
+    "t_code",
+    "À toi d'écrire le programme",
+    "Voilà les rochers ! Écris le programme jusqu'à la planète des Savants. Cinq lignes maximum, et treize de carburant : passe par la station !",
+    "There are the rocks! Write the program to get to the Planet of the Scientists. Five lines maximum, and thirteen fuel: go through the station!",
+    true
+   ],
+   [
+    "t_loop",
+    "Aide boucle",
+    "Les flèches vont dans la boucle jaune. Quand ta boucle est finie, touche Sortir de la boucle.",
+    "The arrows go into the yellow loop. When your loop is finished, tap Leave the loop.",
+    false
+   ],
+   [
+    "t_full",
+    "Programme plein",
+    "Cinq lignes, c'est le maximum ! Utilise des boucles pour écrire plus court.",
+    "Five lines is the maximum! Use loops to write it shorter.",
+    true
+   ],
+   [
+    "t_out",
+    "Bug : sortie de la carte",
+    "Oups ! La fusée est sortie de la carte. Corrige ton programme.",
+    "Oops! The rocket went off the map. Fix your program.",
+    false
+   ],
+   [
+    "t_ast",
+    "Bug : astéroïde détecté",
+    "Bip bip bip ! Le radar a vu un rocher juste devant : la fusée s'arrête net. Change ton programme pour le contourner !",
+    "Beep beep beep! The radar saw a rock right in front: the rocket stops dead. Change your program to go around it!",
+    true
+   ],
+   [
+    "t_panne",
+    "Bug : panne de carburant",
+    "Panne sèche ! La variable carburant est tombée à zéro. As-tu fait le plein à la station ?",
+    "Out of fuel! The fuel variable dropped to zero. Did you fill up at the station?",
+    true
+   ],
+   [
+    "t_miss",
+    "Bug : pas sur Jupiter",
+    "La fusée s'est arrêtée, mais pas sur la planète des Savants. Corrige ton programme.",
+    "The rocket stopped, but not on the Planet of the Scientists. Fix your program.",
+    true
+   ],
+   [
+    "t_win",
+    "Réussite",
+    "Pile poil ! Atterrissage parfait sur la planète des Savants !",
+    "Spot on! Perfect landing on the Planet of the Scientists!",
+    true
+   ],
+   [
+    "t_final",
+    "Conclusion",
+    "Écoute, Kompagnon : les Savants applaudissent ! Ils reconnaissent enfin que les enfants de la Terre sont de vrais programmeurs. Merci, merci, merci !",
+    "Listen, Kompanion: the Scientists are clapping! They finally admit that Earth children are real programmers. Thank you, thank you, thank you!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Fin",
+  "items": [
+   [
+    "end_p",
+    "Écran des points",
+    "Bravo, Kompagnon ! Tu as réussi le grand examen des Savants !",
+    "Well done, Kompanion! You passed the Scientists' big exam!",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Écran · général",
+  "items": [
+   [
+    "ui_pts",
+    "Mot « KodXP » (en haut à droite)",
+    "KodXP",
+    "KodXP",
+    true
+   ],
+   [
+    "ui_next",
+    "Bouton phrase suivante",
+    "Suivant",
+    "Next",
+    false
+   ],
+   [
+    "ui_reset",
+    "Bouton recommencer",
+    "Recommencer",
+    "Start again",
+    false
+   ],
+   [
+    "ui_mission",
+    "Bandeau de réussite d'un défi",
+    "MISSION RÉUSSIE !",
+    "MISSION COMPLETE!",
+    false
+   ],
+   [
+    "ui_continue",
+    "Bouton continuer",
+    "Continuer",
+    "Continue",
+    false
+   ],
+   [
+    "ui_test",
+    "Bouton tester",
+    "Tester",
+    "Test",
+    false
+   ],
+   [
+    "ui_cahier",
+    "Bouton retour au cahier",
+    "Mon KodeBook",
+    "My KodeBook",
+    false
+   ],
+   [
+    "ui_pl_terre",
+    "Planète : Terre",
+    "Terre",
+    "Earth",
+    false
+   ],
+   [
+    "ui_pl_mars",
+    "Planète : Mars",
+    "Mars",
+    "Mars",
+    false
+   ],
+   [
+    "ui_pl_ceinture",
+    "Ceinture d'astéroïdes",
+    "Astéroïdes",
+    "Asteroids",
+    false
+   ],
+   [
+    "ui_pl_jupiter",
+    "Planète : Jupiter",
+    "Jupiter",
+    "Jupiter",
+    false
+   ],
+   [
+    "ui_pl_saturne",
+    "Planète : Saturne",
+    "Saturne",
+    "Saturn",
+    false
+   ],
+   [
+    "ui_pl_savants",
+    "Planète : Savants",
+    "Savants",
+    "Scientists",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Écran · blocs de code",
+  "items": [
+   [
+    "ui_c_rep",
+    "Boucle : « répète »",
+    "répète",
+    "repeat",
+    false
+   ],
+   [
+    "ui_c_fois",
+    "Boucle : « fois »",
+    "fois",
+    "times",
+    false
+   ],
+   [
+    "ui_c_si",
+    "Condition : « si »",
+    "si",
+    "if",
+    false
+   ],
+   [
+    "ui_c_alors",
+    "Condition : « alors »",
+    "alors",
+    "then",
+    false
+   ],
+   [
+    "ui_c_sinon",
+    "Condition : « sinon »",
+    "sinon",
+    "else",
+    false
+   ],
+   [
+    "ui_c_mettre",
+    "Variable : « mettre »",
+    "mettre",
+    "set",
+    false
+   ],
+   [
+    "ui_c_a",
+    "Variable : « à »",
+    "à",
+    "to",
+    false
+   ],
+   [
+    "ui_c_ajouter",
+    "Variable : « ajouter »",
+    "ajouter",
+    "add",
+    false
+   ],
+   [
+    "ui_c_var",
+    "Nom de la variable",
+    "carburant",
+    "fuel",
+    false
+   ],
+   [
+    "ui_c_av",
+    "Bloc avancer",
+    "avancer",
+    "move forward",
+    false
+   ],
+   [
+    "ui_c_laser",
+    "Bloc laser",
+    "tirer le laser",
+    "fire the laser",
+    false
+   ],
+   [
+    "ui_c_station",
+    "Bloc station",
+    "aller à la station",
+    "go to the station",
+    false
+   ],
+   [
+    "ui_c_ast",
+    "Condition astéroïde",
+    "astéroïde devant",
+    "asteroid ahead",
+    false
+   ],
+   [
+    "ui_c_rien",
+    "Condition rien",
+    "rien devant",
+    "nothing ahead",
+    false
+   ],
+   [
+    "ui_c_etoile",
+    "Condition étoile",
+    "étoile devant",
+    "star ahead",
+    false
+   ],
+   [
+    "ui_c_low",
+    "Condition carburant",
+    "carburant < 3",
+    "fuel < 3",
+    false
+   ],
+   [
+    "ui_c_U",
+    "Flèche haut",
+    "monter",
+    "up",
+    false
+   ],
+   [
+    "ui_c_D",
+    "Flèche bas",
+    "descendre",
+    "down",
+    false
+   ],
+   [
+    "ui_c_L",
+    "Flèche gauche",
+    "gauche",
+    "left",
+    false
+   ],
+   [
+    "ui_c_R",
+    "Flèche droite",
+    "droite",
+    "right",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Écran · l'histoire",
+  "items": [
+   [
+    "ui_i_h",
+    "Titre de l'étape",
+    "L'HISTOIRE DU PROFESSEUR",
+    "THE PROFESSOR'S STORY",
+    false
+   ],
+   [
+    "ui_tag",
+    "Écran-titre : petite ligne",
+    "ARCADE · CM1 · CM2 · KEYQUEST 3",
+    "ARCADE · CM1 · CM2 · KEYQUEST 3",
+    true
+   ],
+   [
+    "ui_title",
+    "Écran-titre : titre",
+    "Le grand examen\ndes Savants",
+    "The Scientists'\nbig exam",
+    true
+   ],
+   [
+    "ui_watch",
+    "Bouton lancer l'histoire",
+    "Regarder l'histoire",
+    "Watch the story",
+    false
+   ],
+   [
+    "ui_pause",
+    "Bouton pause",
+    "Pause",
+    "Pause",
+    false
+   ],
+   [
+    "ui_resume",
+    "Bouton reprendre",
+    "Reprendre",
+    "Resume",
+    false
+   ],
+   [
+    "ui_replay",
+    "Bouton revoir",
+    "Revoir",
+    "Watch again",
+    false
+   ],
+   [
+    "ui_helpprof",
+    "Bouton de fin d'histoire",
+    "Aider le Professeur",
+    "Help the Professor",
+    false
+   ],
+   [
+    "ui_i_prog",
+    "Étiquette programme",
+    "PROGRAMME DE LA FUSÉE",
+    "THE ROCKET'S PROGRAM",
+    false
+   ],
+   [
+    "ui_i_msg",
+    "Étiquette message",
+    "MESSAGE DE LA PLANÈTE DES SAVANTS",
+    "MESSAGE FROM THE PLANET OF THE SCIENTISTS",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Écran · la devinette",
+  "items": [
+   [
+    "ui_q_h1",
+    "Titre devinette 1",
+    "QUESTION DES SAVANTS (1/2)",
+    "THE SCIENTISTS' QUESTION (1/2)",
+    true
+   ],
+   [
+    "ui_q_h2",
+    "Titre devinette 2",
+    "QUESTION DES SAVANTS (2/2)",
+    "THE SCIENTISTS' QUESTION (2/2)",
+    true
+   ],
+   [
+    "ui_tools_h",
+    "Titre des 3 outils",
+    "DERNIÈRE RÉVISION",
+    "LAST REVISION",
+    true
+   ],
+   [
+    "ui_t1_w",
+    "Outil 1 · nom",
+    "BOUCLE",
+    "LOOP",
+    false
+   ],
+   [
+    "ui_t1_d",
+    "Outil 1 · définition",
+    "**Répéter** des instructions sans les réécrire.",
+    "**Repeat** instructions without writing them again.",
+    true
+   ],
+   [
+    "ui_t2_w",
+    "Outil 2 · nom",
+    "CONDITION",
+    "CONDITION",
+    false
+   ],
+   [
+    "ui_t2_d",
+    "Outil 2 · définition",
+    "**Si** c'est vrai **alors** fais ceci, **sinon** fais cela.",
+    "**If** it's true **then** do this, **else** do that.",
+    false
+   ],
+   [
+    "ui_t3_w",
+    "Outil 3 · nom",
+    "VARIABLE",
+    "VARIABLE",
+    false
+   ],
+   [
+    "ui_t3_d",
+    "Outil 3 · définition",
+    "Une **boîte avec un nom**, qui garde une **valeur qui change**.",
+    "A **box with a name**, that keeps a **value that changes**.",
+    false
+   ],
+   [
+    "ui_tools_btn",
+    "Bouton de fin",
+    "Commencer l'examen",
+    "Start the exam",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Écran · le radar",
+  "items": [
+   [
+    "ui_hub_h",
+    "Titre",
+    "LE GRAND EXAMEN",
+    "THE BIG EXAM",
+    true
+   ],
+   [
+    "ui_hub_note",
+    "Note sous le radar",
+    "Chaque épreuve réussie fait gagner une étoile.",
+    "Each test you pass wins you a star.",
+    true
+   ],
+   [
+    "ui_lv1",
+    "Pièce 1",
+    "Boucles",
+    "Loops",
+    true
+   ],
+   [
+    "ui_lv2",
+    "Pièce 2",
+    "Conditions",
+    "Conditions",
+    true
+   ],
+   [
+    "ui_lv3",
+    "Pièce 3",
+    "Variables",
+    "Variables",
+    true
+   ],
+   [
+    "ui_lv4",
+    "Pièce 4",
+    "Débogage",
+    "Debugging",
+    true
+   ],
+   [
+    "ui_d1_t",
+    "Défi 1 · titre",
+    "Épreuve 1 · Les boucles",
+    "Test 1 · Loops",
+    true
+   ],
+   [
+    "ui_d1_s",
+    "Défi 1 · sous-titre",
+    "Boucle dans une boucle, sauts de rochers",
+    "A loop inside a loop, jumping over rocks",
+    true
+   ],
+   [
+    "ui_d2_t",
+    "Défi 2 · titre",
+    "Épreuve 2 · Les conditions",
+    "Test 2 · Conditions",
+    true
+   ],
+   [
+    "ui_d2_s",
+    "Défi 2 · sous-titre",
+    "Condition + nombre de tours",
+    "Condition + number of turns",
+    true
+   ],
+   [
+    "ui_d3_t",
+    "Défi 3 · titre",
+    "Épreuve 3 · Les variables",
+    "Test 3 · Variables",
+    true
+   ],
+   [
+    "ui_d3_s",
+    "Défi 3 · sous-titre",
+    "Carburant, stations et astéroïdes",
+    "Fuel, stations and asteroids",
+    true
+   ],
+   [
+    "ui_d4_t",
+    "Défi 4 · titre",
+    "Épreuve 4 · Le débogage",
+    "Test 4 · Debugging",
+    true
+   ],
+   [
+    "ui_d4_s",
+    "Défi 4 · sous-titre",
+    "Trois bugs cachés",
+    "Three hidden bugs",
+    true
+   ],
+   [
+    "ui_play",
+    "Bouton jouer",
+    "Start",
+    "Start",
+    false
+   ],
+   [
+    "ui_replay2",
+    "Bouton rejouer",
+    "Start",
+    "Start",
+    false
+   ],
+   [
+    "ui_locked",
+    "Défi pas encore disponible",
+    "Bientôt",
+    "Coming soon",
+    false
+   ],
+   [
+    "ui_done_btn",
+    "Bouton après les 4 défis",
+    "Atterrir chez les Savants",
+    "Land at the Scientists' home",
+    true
+   ]
+  ]
+ },
+ {
+  "g": "Écran · défi 1 (antennes)",
+  "items": [
+   [
+    "ui_d1_h",
+    "Titre",
+    "ÉPREUVE 1 · LES BOUCLES",
+    "TEST 1 · LOOPS",
+    true
+   ],
+   [
+    "ui_d1_long",
+    "Étiquette programme long",
+    "Le programme trop long (15 flèches)",
+    "The program that's too long (15 arrows)",
+    true
+   ],
+   [
+    "ui_d1_loops",
+    "Étiquette programme avec boucles",
+    "Ton programme avec une boucle dans une boucle",
+    "Your program with a loop inside a loop",
+    true
+   ],
+   [
+    "ui_d1_hB",
+    "Titre partie B",
+    "ÉPREUVE 1 · LES SAUTS",
+    "TEST 1 · THE JUMPS",
+    true
+   ],
+   [
+    "ui_d1_pick",
+    "Étiquette palette",
+    "Choisis :",
+    "Choose:",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Écran · défi 2 (capteur)",
+  "items": [
+   [
+    "ui_d2_h",
+    "Titre",
+    "ÉPREUVE 2 · LES CONDITIONS",
+    "TEST 2 · CONDITIONS",
+    true
+   ],
+   [
+    "ui_d2_prog",
+    "Étiquette programme",
+    "Le programme (testé dans les 3 couloirs)",
+    "The program (tested in the 3 lanes)",
+    true
+   ],
+   [
+    "ui_d2_hB",
+    "Titre partie B",
+    "ÉPREUVE 2 · C'EST TOI LE ROBOT",
+    "TEST 2 · YOU'RE THE ROBOT",
+    true
+   ],
+   [
+    "ui_d2_sit",
+    "Étiquette situation",
+    "La situation",
+    "The situation",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Écran · défi 3 (jauge)",
+  "items": [
+   [
+    "ui_d3_h",
+    "Titre",
+    "ÉPREUVE 3 · LES VARIABLES",
+    "TEST 3 · VARIABLES",
+    true
+   ],
+   [
+    "ui_d3_q",
+    "Question",
+    "Que vaut carburant à la fin ?",
+    "What is fuel at the end?",
+    false
+   ],
+   [
+    "ui_d3_hB",
+    "Titre partie B",
+    "ÉPREUVE 3 · LA TOUR DE CONTRÔLE",
+    "TEST 3 · THE CONTROL TOWER",
+    true
+   ],
+   [
+    "ui_d3_rules",
+    "Étiquette règles",
+    "Les règles de la fusée",
+    "The rocket's rules",
+    false
+   ],
+   [
+    "ui_d3_r1",
+    "Règle 1",
+    "à chaque case : ajouter -1 à carburant",
+    "on each square: add -1 to fuel",
+    false
+   ],
+   [
+    "ui_d3_r2",
+    "Règle 2",
+    "si la fusée est sur une station : ajouter 5 à carburant (une fois par station)",
+    "if the rocket is on a station: add 5 to fuel (once per station)",
+    true
+   ],
+   [
+    "ui_d3_r3",
+    "Règle 3",
+    "si carburant = 0 : panne !",
+    "if fuel = 0: out of fuel!",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Écran · défi 4 (bug)",
+  "items": [
+   [
+    "ui_d4_h",
+    "Titre",
+    "ÉPREUVE 4 · LE DÉBOGAGE",
+    "TEST 4 · DEBUGGING",
+    true
+   ],
+   [
+    "ui_d4_run",
+    "Bouton lancer",
+    "Lancer",
+    "Run",
+    false
+   ],
+   [
+    "ui_d4_bug",
+    "Étiquette programme",
+    "Programme",
+    "Program",
+    false
+   ],
+   [
+    "ui_d4_fixes",
+    "Étiquette corrections",
+    "Corrections possibles :",
+    "Possible fixes:",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Écran · la traversée",
+  "items": [
+   [
+    "ui_s4_h",
+    "Titre",
+    "L'ATTERRISSAGE CHEZ LES SAVANTS",
+    "LANDING AT THE SCIENTISTS' HOME",
+    true
+   ],
+   [
+    "ui_s4_radar",
+    "Bouton radar",
+    "Allumer le radar",
+    "Switch on the radar",
+    false
+   ],
+   [
+    "ui_s4_prog",
+    "Étiquette programme",
+    "Ton programme (5 lignes max)",
+    "Your program (5 lines max)",
+    true
+   ],
+   [
+    "ui_s4_loop",
+    "Bouton boucle",
+    "Répète",
+    "Repeat",
+    false
+   ],
+   [
+    "ui_s4_exit",
+    "Bouton sortir de la boucle",
+    "Sortir de la boucle",
+    "Leave the loop",
+    false
+   ],
+   [
+    "ui_s4_clear",
+    "Bouton tout effacer",
+    "Tout effacer",
+    "Clear all",
+    false
+   ],
+   [
+    "ui_s4_run",
+    "Bouton décoller",
+    "Décoller",
+    "Take off",
+    false
+   ],
+   [
+    "ui_s4_empty",
+    "Programme vide",
+    "Ajoute des flèches ou une boucle.",
+    "Add some arrows or a loop.",
+    false
+   ]
+  ]
+ },
+ {
+  "g": "Écran · bilan",
+  "items": [
+   [
+    "ui_b_h",
+    "Titre",
+    "BRAVO !",
+    "WELL DONE!",
+    false
+   ],
+   [
+    "ui_b_title",
+    "Titre du tableau",
+    "RÉCAPITULATIF",
+    "SUMMARY",
+    false
+   ],
+   [
+    "ui_b_q1",
+    "Ligne devinette 1",
+    "Question 1 des Savants",
+    "The Scientists' question 1",
+    true
+   ],
+   [
+    "ui_b_q2",
+    "Ligne devinette 2",
+    "Question 2 des Savants",
+    "The Scientists' question 2",
+    true
+   ],
+   [
+    "ui_b_d1",
+    "Ligne défi 1",
+    "Épreuve 1 : les boucles",
+    "Test 1: loops",
+    true
+   ],
+   [
+    "ui_b_d2",
+    "Ligne défi 2",
+    "Épreuve 2 : les conditions",
+    "Test 2: conditions",
+    true
+   ],
+   [
+    "ui_b_d3",
+    "Ligne défi 3",
+    "Épreuve 3 : les variables",
+    "Test 3: variables",
+    true
+   ],
+   [
+    "ui_b_d4",
+    "Ligne défi 4",
+    "Épreuve 4 : le débogage",
+    "Test 4: debugging",
+    true
+   ],
+   [
+    "ui_b_trip",
+    "Ligne traversée",
+    "L'atterrissage",
+    "The landing",
+    true
+   ],
+   [
+    "ui_b_total",
+    "Ligne total",
+    "Total",
+    "Total",
+    false
+   ],
+   [
+    "ui_b_bugs",
+    "Ligne bugs",
+    "Bugs trouvés et corrigés",
+    "Bugs found and fixed",
+    false
+   ],
+   [
+    "ui_b_tries",
+    "Ligne essais",
+    "Essais pour l'atterrissage",
+    "Tries for the landing",
+    true
+   ],
+   [
+    "ui_b_dur",
+    "Ligne durée",
+    "Durée",
+    "Time",
+    false
+   ],
+   [
+    "ui_b_note",
+    "Note de bas de tableau",
+    "Ces KodXP restent sur cette tablette jusqu'à ce que la KeyQuest soit réinitialisée (menu intervenant).",
+    "These KodXP stay on this tablet until the KeyQuest is reset (helper menu).",
+    false
+   ]
+  ]
+ }
+]
