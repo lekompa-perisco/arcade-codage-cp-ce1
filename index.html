@@ -87,6 +87,16 @@ h2{font-size:clamp(12px,1.8vw,17px);color:var(--cyan);text-shadow:3px 3px 0 var(
 .etapes .ic img{width:100%;height:100%;object-fit:contain}
 .etapes .nm{flex:1;font-weight:700;font-size:19px}
 .etapes .lv{color:#6a5a9a;font-size:16px}
+.etapes li.dfi{display:block;padding:0}
+.dfi summary{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none}
+.dfi summary::-webkit-details-marker{display:none}
+.dfi summary:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.dfi .fl-d{font-size:20px;line-height:1;color:#6a5a9a}.dfi details[open] .fl-d{transform:rotate(180deg)}
+.dfi-c{padding:0 16px 16px;font-size:17px}.dfi-c p{margin:0 0 6px}.dfi-c .dfi-r{font-weight:700;color:#5a4a8a}
+.dfi-c h5{margin:14px 0 6px;font-size:16px}
+.dfi-c ol{margin:0;padding-left:24px}.etapes .dfi-c ol li{display:list-item;padding:2px 0;background:none;border:0;box-shadow:none}
+.etapes .dfi-c .competences li{display:block;padding:0 0 0 28px;background:none;border:0;box-shadow:none}
+.competences small{display:block;font-size:14px;color:#6a5a9a}
 .badge{font-family:var(--f-pixel);font-size:8px;padding:7px 8px;border:2px solid var(--ink);white-space:nowrap;background:#d8d2ee;color:#4a4470}
 .badge.ok{background:var(--green);color:var(--ink)}
 .badge.todo{background:var(--yellow);color:var(--ink)}
@@ -277,6 +287,7 @@ h2{font-size:clamp(12px,1.8vw,17px);color:var(--cyan);text-shadow:3px 3px 0 var(
 .overlay .panel.edit .small{color:#5a4a8a}
 
 .notions h4,.competences h4{margin:0 0 8px;font-family:var(--f-pixel);font-weight:400;font-size:11px;color:var(--purple)}
+.notions p{margin:0}.lienm+.lienm{margin-top:4px}.reperes{margin:0;font-weight:700;color:#5a4a8a}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{background:#fff;border:3px solid var(--ink);padding:6px 10px;font-weight:600;font-size:16px}
 .competences ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
@@ -550,6 +561,7 @@ details.fe-s[open] > summary b::before{content:'▾ '}
 <script src="/donnees/parcours-keyquests.js"></script>
 <script src="/donnees/programmes.js"></script>
 <script src="/donnees/parcours-perso.js"></script>
+<script src="/donnees/defis.js"></script>
 <script src="/donnees/comptes.js"></script>
 <script>
 /* L'enfant (prénom + classe) est demandé sur la page d'accueil et gardé sur la tablette.
@@ -901,14 +913,55 @@ function renderSeance(){   // le bloc ouvert : la fiche de chaque KeyQuest, dans
 }
 /* Admin : un bloc touché sur la carte → pour chaque KeyQuest, seulement la notion et l'objectif (programme de la feuille CP, sinon la fiche de la KeyQuest) */
 /* Liens avec les autres matières, pour chaque KeyQuest du programme (champs de PROGRAMME, parcours.js / programmes.js). */
-const LIENS = [['maths', 'Maths'], ['francais', 'Français'], ['anglais', 'Anglais'], ['monde', 'Découverte du monde']];
+const LIENS = [['maths', 'Maths'], ['francais', 'Français'], ['anglais', 'Anglais'], ['monde', 'Culture']];
+/* Notion, objectif et liens du programme (le doc « Contenu Codage ») : ils passent avant ceux écrits dans la KeyQuest */
+const progDe = n => (((window.PROGRAMME || {})[niveau]) || {})[n] || {};
+const objectifDe = n => progDe(n).objectif || info(n).objectif || '';
+/* Fiche : repères (niveau, Kodelab, numéro, KodXP), notion, objectif et liens, comme dans le doc */
+function reperes(n){
+  if (n === 0) return '';
+  const s = info(n);
+  return `<p class="reperes">${[NIVEAUX[niveau].nom, isProjet(n) ? 'FabriKathon' : 'Kodelab ' + (blocOf(n) - periodeDe(n) + 1), 'KeyQuest ' + n, s.url ? (s.max || 20) + ' KodXP' : ''].filter(Boolean).map(esc).join(' · ')}</p>`;
+}
+function programmeFiche(n){
+  const p = progDe(n), obj = objectifDe(n), liens = LIENS.filter(([k]) => p[k]);
+  return `${p.notion ? `<div class="notions"><h4>Notion</h4><p>${esc(p.notion)}</p></div>` : ''}
+        ${obj ? `<div class="notions"><h4>Objectif</h4><p>${esc(obj)}</p></div>` : ''}
+        ${liens.length ? `<div class="notions"><h4>Liens avec les autres matières</h4>${liens.map(([k, l]) => `<p class="lienm"><u>${l}</u> : ${esc(p[k])}</p>`).join('')}</div>` : ''}`;
+}
+/* Fiche : un défi se déplie (type, difficulté, KodXP, consigne, compétences). Détails : donnees/defis.js, fabriqué par outils/creer-defis.mjs */
+const nomCourt = (e, i, t) => i === 0 ? 'Devinettes' : i === t - 1 ? 'Mission finale' : e.nom.split(' · ')[0];
+/* Une compétence retirée ou réécrite dans « Modifier » n'est plus montrée dans les défis */
+const compDefi = (s, d) => d.comp.filter(c => (s.competences || []).includes(c));
+function defisFiche(n){
+  const s = info(n), et = s.etapes || [], D = (window.DEFIS || {})[niveau + ':' + n] || [];
+  return et.map((e, i) => {
+    const d = D[i], tete = `<span class="ic"><img src="${A[e.img] || A.fusee}" alt=""></span><span class="nm">${esc(e.nom)}</span><span class="lv">${esc(e.niveau)}</span>`;
+    if (!d) return `<li>${tete}</li>`;
+    const comp = compDefi(s, d);
+    return `<li class="dfi"><details><summary>${tete}<span class="fl-d" aria-hidden="true">▾</span></summary><div class="dfi-c">
+      <p class="dfi-r">${esc(d.type)} · ${esc(e.niveau)} · ${d.pts} KodXP</p>
+      ${d.consigne.length ? `<h5>Ce que l'enfant doit faire</h5>${d.consigne.map(x => `<p>${esc(x)}</p>`).join('')}` : ''}
+      ${d.questions.length ? `<h5>Les questions</h5><ol>${d.questions.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+      ${comp.length ? `<div class="competences"><h5>Compétences travaillées dans ${i === 0 ? 'ces questions' : i === et.length - 1 ? 'cette mission' : 'ce défi'}</h5><ul>${comp.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    </div></details></li>`;
+  }).join('');
+}
+function competencesFiche(n){
+  const s = info(n), et = s.etapes || [], D = (window.DEFIS || {})[niveau + ':' + n] || [];
+  if (!(s.competences || []).length) return '';
+  return `<div class="competences"><h4>Toutes les compétences à acquérir avec cette KeyQuest</h4><ul>${s.competences.map(c => {
+    const ou = et.filter((e, i) => D[i] && D[i].comp.includes(c)).map(e => nomCourt(e, et.indexOf(e), et.length));
+    return `<li>${esc(c)}${ou.length ? `<small>${esc(ou.join(' · '))}</small>` : ''}</li>`;
+  }).join('')}</ul></div>`;
+}
 function progBloc(ss){
   const P = ((window.PROGRAMME || {})[niveau]) || {};
   return `<div class="paper pb">${ss.map(n => {
     const s = info(n), p = P[n] || {}, pret = !!s.url;
     const titre = n === 0 ? (s.titre || 'Le Permis de la Souris') : (s.titre || p.titre || '—');
     const notion = p.notion || (s.notions || []).join(' · ') || '—';
-    const objectif = s.objectif || p.objectif || '—';
+    const objectif = objectifDe(n) || '—';
     return `<div class="pb-s${pret ? '' : ' pb-soon'}">
       <div class="pb-h"><span class="pb-n">${n === 0 ? 'PERMIS' : 'KEYQUEST ' + n}</span><b>${esc(titre)}</b>${p.sujet ? `<span class="pb-sujet">${esc(p.sujet)}</span>` : ''}${cleBox(n)}
         <span class="badge${pret ? ' ok' : ''}">${pret ? 'PRÊTE' : 'À CONSTRUIRE'}</span>${pret ? `<button class="btn ghost sm pb-fi" data-n="${n}">Voir la fiche</button>` : ''}</div>
@@ -943,15 +996,17 @@ function fiche(n){
     ${carte}
     <div class="paper detail">
       <div class="dhead"><h3 class="dtitle">${esc(F(s, 'titre') || (pr ? tr('projet') : tr('soon')))}</h3>${s.url ? `<span class="dbtns">${ADMIN ? cleBox(n) : ''}<button class="btn ghost sm edS" data-n="${n}">✎ Modifier</button><a class="btn ghost sm" href="${esc(s.url)}#textes">Contenu de la KeyQuest</a></span>` : ''}</div>
+      ${reperes(n)}
       ${s.url ? `
         <p>${esc(F(s, 'resume'))}</p>
         ${s.mot ? `<div class="motdujour">${tr('mot')} <b>${esc(F(s, 'mot'))}</b></div>` : ''}
-        ${etapes ? `<ul class="etapes">${etapes}</ul>` : ''}
+        ${programmeFiche(n)}
+        ${etapes ? `<div class="notions"><h4>Défis et mission finale (touche un défi pour le détail)</h4><ul class="etapes">${defisFiche(n) || etapes}</ul></div>` : ''}
         ${(s.notions || []).length ? `<div class="notions"><h4>Notions abordées</h4><ul class="chips">${s.notions.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-        ${(s.competences || []).length ? `<div class="competences"><h4>Compétences acquises</h4><ul>${s.competences.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        ${competencesFiche(n)}
         ${st === 'lock' && !ADMIN ? `<span class="locknote">${tr('lockNote')}</span>` : ''}
         ${pts ? `<span class="pts">★ ${pts} / ${s.max || 20} ${tr('pts')}</span>` : ''}`
-      : `<p>${pr ? tr('projText') : tr('soonText')}</p>`}
+      : `<p>${pr ? tr('projText') : tr('soonText')}</p>${programmeFiche(n)}`}
     </div>
   </div>`;
 }
@@ -977,7 +1032,7 @@ function detailSeance(n){
     `${etatTxt} : ${nbOk} défi${nbOk > 1 ? 's' : ''} réussi${nbOk > 1 ? 's' : ''} sur ${defis.length}${pts ? ', ' + pts + ' KodXP' : ''}.`,
     reussis.length ? `Réussi : ${reussis.join(' ; ')}.` : '',
     restants.length ? `À retravailler : ${restants.join(' ; ')}.` : '',
-    s.objectif ? `Objectif de la KeyQuest : ${s.objectif}` : '',
+    objectifDe(n) ? `Objectif de la KeyQuest : ${objectifDe(n)}` : '',
     (s.competences || []).length ? `Compétences travaillées : ${s.competences.join(' ; ')}.` : '',
   ].filter(Boolean).join('\n');
   const badge = d => d.etat === 'ok' ? `<span class="badge ok">RÉUSSI</span>` : d.etat === 'encours' ? `<span class="badge todo">COMMENCÉ</span>` : `<span class="badge">PAS ENCORE</span>`;
@@ -985,7 +1040,7 @@ function detailSeance(n){
     <p class="dt-top">${n === 0 ? 'PERMIS DE LA SOURIS' : 'KEYQUEST ' + n} · ${esc(prenom)}</p>
     <h2>${esc(titre)}</h2>
     <p class="dt-etat ${st}">${esc(etatTxt)} · ${nbOk} / ${defis.length} défis${pts ? ` · ★ ${pts} / ${s.max || 20} ${tr('pts')}` : ''}</p>
-    ${s.objectif ? `<div class="dt-bloc"><h4>Objectif</h4><p>${esc(s.objectif)}</p></div>` : ''}
+    ${objectifDe(n) ? `<div class="dt-bloc"><h4>Objectif</h4><p>${esc(objectifDe(n))}</p></div>` : ''}
     <div class="dt-bloc"><h4>Les défis</h4><ul class="etapes">${defis.map(d => `<li><span class="ic"><img src="${A[d.img] || A.fusee}" alt=""></span><span class="nm">${esc(d.nom)}</span><span class="lv">${esc(tr(d.niveau) || d.niveau)}</span>${badge(d)}</li>`).join('')}</ul></div>
     ${(s.notions || []).length ? `<div class="dt-bloc notions"><h4>Notions abordées</h4><ul class="chips">${s.notions.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     ${(s.competences || []).length ? `<div class="dt-bloc competences"><h4>Compétences travaillées</h4><ul>${s.competences.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
@@ -1195,7 +1250,7 @@ async function ajouterSeance(){
     <label class="fl">Résumé<textarea class="ac-input" name="resume" rows="3"></textarea></label>
     <label class="fl">Mot du jour<input class="ac-input" name="mot"></label>
     <label class="fl">Notions abordées (une par ligne)<textarea class="ac-input" name="notions" rows="4"></textarea></label>
-    <label class="fl">Compétences acquises (une par ligne)<textarea class="ac-input" name="competences" rows="4"></textarea></label>
+    <label class="fl">Compétences à acquérir (une par ligne)<textarea class="ac-input" name="competences" rows="4"></textarea></label>
     <label class="fl">Adresse du jeu<input class="ac-input" name="url" placeholder="seances/${niv}/seance-${libres[0]}/index.html"></label>
     <p class="small">Tous les champs sont obligatoires pour créer la KeyQuest.</p>
     ${ok ? '' : ROLabel}
@@ -1226,7 +1281,7 @@ async function editSeance(n){
     <label class="fl">Mot du jour<input class="ac-input" name="mot" value="${esc(s.mot || '')}"></label>
     ${(s.etapes || []).map((e, i) => `<label class="fl">Étape ${i + 1}<input class="ac-input" name="et${i}" value="${esc(e.nom || '')}"></label>`).join('')}
     <label class="fl">Notions abordées (une par ligne)<textarea class="ac-input" name="notions" rows="5">${esc((s.notions || []).join('\n'))}</textarea></label>
-    <label class="fl">Compétences acquises (une par ligne)<textarea class="ac-input" name="competences" rows="6">${esc((s.competences || []).join('\n'))}</textarea></label>
+    <label class="fl">Compétences à acquérir (une par ligne)<textarea class="ac-input" name="competences" rows="6">${esc((s.competences || []).join('\n'))}</textarea></label>
     <p><b>Image de la carte</b></p>
     <div class="sprite-grid">
       <button type="button" class="sp${!s.photo && !s.decorPerso ? ' on' : ''}" data-sp="">D'origine</button>

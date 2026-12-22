@@ -189,6 +189,7 @@ window.PARCOURS_PERSO = {
  },
  "cles": {
   "cp": [
+   1,
    3,
    5,
    7,

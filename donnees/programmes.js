@@ -56,9 +56,9 @@
   const lienCP = [
     ["Compter les cases jusqu'à 10.", "Hello! I'm… (se présenter)", "Autour de l'école : se repérer dans la classe."],
     ["Comparer deux trajets : le plus long, le plus court.", "Colours", "Le chemin de la maison à l'école."],
-    ["Compléter jusqu'à 10 : il en manque combien ?", "Numbers : one to ten", "Le calendrier : les jours de la semaine."],
-    ["10 cases, c'est une dizaine : dizaines et unités.", "School objects : pen, book, bag", "Le ciel : le jour, la nuit, les étoiles filantes."],
-    ["Additionner des déplacements (3 cases + 2 cases).", "Up, down, left, right", "Le plan de la cour de récréation."],
+    ["Compléter jusqu'à 10 : il en manque combien ?", "Numbers (1-10)", "Le calendrier (les jours de la semaine)."],
+    ["Dizaines et unités.", "School objects (pen, book, bag)", "Le ciel et l'astronomie."],
+    ["Additionner des déplacements.", "Up, down, left, right", "Le plan de la cour de récréation."],
     ["Dénombrer les objets ramassés jusqu'à 20.", "Fruits : I like / I don't like", "Les outils et les métiers."],
     ["Suites répétitives : quelle est la 10e ?", "One, two, three… (comptine)", "Mars, la planète rouge."],
     ["Les nombres jusqu'à 30 sur la bande numérique.", "Animals", "Représenter l'espace : plan et maquette."],

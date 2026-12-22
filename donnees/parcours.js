@@ -408,13 +408,13 @@ window.NOTIONS = NOTIONS;
    Affiché dans l'espace admin quand on touche un bloc. À mettre à jour si la feuille change.
    ===================================================================== */
 const PROGRAMME = { cp: {
-  1: {"sujet": "Séquences", "titre": "Le voyage du Professeur Pile Poil", "notion": "Séquence simple : aller de A à B. Algorithme et programme : des instructions dans le bon ordre.", "objectif": "Écrire sa première séquence. Mots : ALGORITHME, PROGRAMME."},
+  1: {"sujet": "Séquences", "titre": "Le voyage du Professeur Pile Poil", "notion": "Séquence simple : aller de A à B. Algorithme et programme : des instructions dans le bon ordre.", "objectif": "Écrire sa première séquence."},
   2: {"sujet": "Séquences", "titre": "Les ailerons perdus", "notion": "Séquences multiples avec 1 obstacle : contourner.", "objectif": "Écrire un trajet plus long qui évite un obstacle."},
-  3: {"sujet": "Séquences · Debug", "titre": "Les piles du cockpit", "notion": "Debug d'une séquence simple : 1 bloc manquant.", "objectif": "Trouver et réparer un bug simple. Mot : DEBUG."},
+  3: {"sujet": "Séquences · Debug", "titre": "Les piles du cockpit", "notion": "Debug d'une séquence simple : 1 bloc manquant.", "objectif": "Trouver et réparer un bug simple."},
   4: {"sujet": "Séquences · Debug", "titre": "La pluie de météorites", "notion": "Debug d'une séquence avec 2 obstacles.", "objectif": "Déboguer un programme plus long, avec plusieurs obstacles."},
   5: {"sujet": "Séquences · Challenge", "titre": "Le chemin le plus court", "notion": "Challenge : atteindre la cible avec le minimum d'instructions.", "objectif": "Optimiser un programme : faire pareil avec moins de blocs."},
-  6: {"sujet": "Séquences · Items", "titre": "Les outils du Professeur", "notion": "Récupérer un item avec un bloc particulier (« ramasser »).", "objectif": "Découvrir un nouveau bloc d'action. Mot : ITEM."},
-  7: {"sujet": "Séquences · Boucle", "titre": "Les escaliers de Mars", "notion": "Introduire la boucle : « répète » (3 fois maximum).", "objectif": "Découvrir la boucle. Mot : BOUCLE."},
+  6: {"sujet": "Séquences · Items", "titre": "Les outils du Professeur", "notion": "Récupérer un item avec un bloc particulier (« ramasser »).", "objectif": "Découvrir un nouveau bloc d'action."},
+  7: {"sujet": "Séquences · Boucle", "titre": "Les escaliers de Mars", "notion": "Introduire la boucle : « répète » (3 fois maximum).", "objectif": "Découvrir la boucle."},
   8: {"sujet": "Séquences · Maze", "titre": "Le grand labyrinthe", "notion": "Maze complet : 10 séquences max, 2 changements de direction, 3 obstacles, items à collecter, boucle x2, minimum d'instructions.", "objectif": "Réinvestir toute la partie Séquences dans un défi complet."},
   9: {"sujet": "FabriKathon · Période 1", "titre": "FabriKathon (1/2) · à définir", "notion": "À définir. Réinvestir séquences, debug, items et boucle.", "objectif": ""},
   10: {"sujet": "FabriKathon · Période 1", "titre": "FabriKathon (2/2) · à définir", "notion": "À définir.", "objectif": ""},
@@ -425,7 +425,7 @@ const PROGRAMME = { cp: {
   15: {"sujet": "Boucles · Obstacles", "titre": "Slalom dans les astéroïdes", "notion": "Rassembler boucles et obstacles.", "objectif": "Combiner boucles et obstacles dans un même trajet."},
   16: {"sujet": "Boucles · Items", "titre": "La récolte des étoiles", "notion": "Boucles et items : ramasser dans une boucle.", "objectif": "Réutiliser le bloc « ramasser » avec la boucle."},
   17: {"sujet": "Boucles · Challenge", "titre": "Le défi des 5 blocs", "notion": "Challenge : minimum d'instructions avec des boucles.", "objectif": "Optimiser un programme avec des boucles."},
-  18: {"sujet": "Boucles · Maze", "titre": "Le labyrinthe des boucles (proposition)", "notion": "Maze complet avec boucles : obstacles, items, debug, minimum d'instructions.", "objectif": "Réinvestir toute la partie Boucles (KeyQuest ajoutée pour compléter la période)."},
+  18: {"sujet": "Boucles · Maze", "titre": "Le labyrinthe des boucles (proposition)", "notion": "Maze complet avec boucles : obstacles, items, debug, minimum d'instructions.", "objectif": "Réinvestir toute la partie Boucles."},
   19: {"sujet": "FabriKathon · Période 2", "titre": "FabriKathon (1/2) · à définir", "notion": "À définir. Réinvestir les boucles.", "objectif": ""},
   20: {"sujet": "FabriKathon · Période 2", "titre": "FabriKathon (2/2) · à définir", "notion": "À définir.", "objectif": ""},
   21: {"sujet": "Événements (proposition)", "titre": "Clic, ça bouge !", "notion": "Événement : « quand je clique sur le personnage, il agit ».", "objectif": "Découvrir qu'un programme peut attendre un déclencheur."},
