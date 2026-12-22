@@ -84,7 +84,7 @@
     ui_q2a: ["sun", "sun"],
     ui_q2b: ["star", "star"],
     ui_q2c: ["moon", "moon"],
-    ui_algo_w: ["LE TRAJET", "THE PATH"],
+    ui_algo_h: ["LE PROFESSEUR T'EXPLIQUE", "THE PROFESSOR EXPLAINS"],
     ui_algo_d: ["Je **range** mes flèches, je les **compte**, puis **Go** !", "I **put** my arrows in order, I **count** them, then **Go**!"],
     ui_algo_btn: ["Aller vers l'étoile", "Go to the star"],
     ui_hub_h: ["LE CIEL DE NUIT", "THE NIGHT SKY"],
@@ -191,9 +191,9 @@ const CFG = {
       {W:5, H:3, start:[0,1], goal:[4,0], maxp:5},
       {W:4, H:3, start:[3,0], goal:[0,2], maxp:5}]},
     {type:'free', pts:3, puzzles:[
-      {W:4, H:3, start:[0,2], goal:[3,0], items:[[0,0]], rocks:[[2,1]], maxp:6},
-      {W:5, H:3, start:[0,0], goal:[4,2], items:[[2,2]], rocks:[[1,0],[3,1]], maxp:7}]},
+      {W:4, H:3, start:[0,2], goal:[3,0], items:[[0,0]], rocks:[[2,1]], maxp:5},
+      {W:4, H:3, start:[0,0], goal:[3,2], items:[[2,2]], rocks:[[1,0],[3,1]], maxp:5}]},
   ],
-  fin: {W:5, H:4, start:[0,3], goal:[4,0], items:[[0,1],[3,0]], rocks:[[1,2],[2,1]], maxp:8},
+  fin: {W:4, H:3, start:[0,2], goal:[3,0], items:[[0,1],[2,0]], rocks:[[1,2],[3,1]], maxp:5},
   bilan: [['ui_b_q1',['q1'],2], ['ui_b_q2',['q2'],2], ['ui_b_d1',['d1'],4], ['ui_b_d2',['d2'],4], ['ui_b_d3',['d3'],3], ['ui_b_trip',['trip'],5]],
 };

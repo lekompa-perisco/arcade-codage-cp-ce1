@@ -1285,7 +1285,7 @@
     ]
    ],
    "resume": "Les Savants offrent au Professeur un voyage dans le temps : direction le Moyen Âge ! Là-bas, Léonard le marchand a construit une machine à nombres avec les nouveaux chiffres arabes. Programme-la : choisis un nombre, ajoute, répète… et découvre que répéter une addition, c'est multiplier.",
-   "mot": "",
+   "mot": "PROGRAMME",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -1354,7 +1354,7 @@
    "en": {
     "titre": "The number machine",
     "resume": "The Scientists give the Professor a trip through time: off to the Middle Ages! There, Leonardo the merchant has built a number machine with the new Arabic numerals. Program it: choose a number, add, repeat… and discover that repeating an addition is multiplying.",
-    "mot": "",
+    "mot": "PROGRAM",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -1394,7 +1394,7 @@
     ]
    ],
    "resume": "Au Moyen Âge, le maître bâtisseur trace les plans de sa cathédrale : des carrés, des rectangles, des angles droits. Programme le stylo du robot avec des boucles pour dessiner ses figures sans te tromper !",
-   "mot": "",
+   "mot": "FIGURE",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -1463,7 +1463,7 @@
    "en": {
     "titre": "The robot's pen",
     "resume": "In the Middle Ages, the master builder draws the plans of his cathedral: squares, rectangles, right angles. Program the robot's pen with loops to draw his shapes without a single mistake!",
-    "mot": "",
+    "mot": "SHAPE",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -1503,7 +1503,7 @@
     ]
    ],
    "resume": "Au château fort, le seigneur prépare une grande fête. Mais personne ne bouge : le garde, la cuisinière et les paysans ne savent plus quand agir ! Programme le château avec des « quand… alors… » pour que tout s'anime.",
-   "mot": "",
+   "mot": "ÉVÉNEMENT",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -1572,7 +1572,7 @@
    "en": {
     "titre": "The castle comes to life",
     "resume": "At the castle, the lord is getting a big feast ready. But nobody is moving: the guard, the cook and the peasants don't know when to act! Program the castle with “when… then…” so that everything comes to life.",
-    "mot": "",
+    "mot": "EVENT",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -1612,7 +1612,7 @@
     ]
    ],
    "resume": "Au grand marché du Moyen Âge, Berthe vend ses pommes, paie le péage… et ne sait plus combien de pièces il lui reste ! Aide-la avec une variable « pièces » : on l'augmente quand elle vend, on la diminue quand elle paie.",
-   "mot": "",
+   "mot": "COMPTEUR",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -1681,7 +1681,7 @@
    "en": {
     "titre": "The medieval market",
     "resume": "At the big market in the Middle Ages, Bertha sells her apples, pays the toll… and no longer knows how many coins she has left! Help her with a “coins” variable: it goes up when she sells, and down when she pays.",
-    "mot": "",
+    "mot": "COUNTER",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -1721,7 +1721,7 @@
     ]
    ],
    "resume": "Le chevalier Aymeric doit porter un message au roi. Mais un lutin farceur a mis des bugs partout dans son programme de route ! Boucles, conditions, variables : trouve chaque bug et corrige-le pour que le message arrive à temps.",
-   "mot": "",
+   "mot": "BUG",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -1790,7 +1790,7 @@
    "en": {
     "titre": "The knight's message",
     "resume": "Sir Aymeric the knight must carry a message to the king. But a mischievous goblin has put bugs all over his route program! Loops, conditions, variables: find each bug and fix it so the message arrives in time.",
-    "mot": "",
+    "mot": "BUG",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -3182,7 +3182,7 @@
     ]
    ],
    "resume": "La fusée du Professeur Pile Poil atterrit dans la cour de ton école ! Guide sa tête-robot case par case, avec des flèches, jusqu'à la porte de la classe.",
-   "mot": "LA FLÈCHE",
+   "mot": "",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -3239,7 +3239,7 @@
    "en": {
     "titre": "The Professor comes to school",
     "resume": "Professor Pile Poil's rocket lands in your school yard! Guide his robot head square by square, with arrows, to the classroom door.",
-    "mot": "THE ARROW",
+    "mot": "",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -3277,7 +3277,7 @@
     ]
    ],
    "resume": "Un coup de vent a fait tomber les crayons partout dans la classe ! Avec les quatre flèches, guide le Professeur vers chaque crayon, puis jusqu'à la boîte de rangement.",
-   "mot": "LES 4 FLÈCHES",
+   "mot": "",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -3334,7 +3334,7 @@
    "en": {
     "titre": "In front, behind, next to",
     "resume": "A gust of wind knocked the pencils all over the classroom! With the four arrows, guide the Professor to each pencil, then to the tidy-up box.",
-    "mot": "THE 4 ARROWS",
+    "mot": "",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -3372,7 +3372,7 @@
     ]
    ],
    "resume": "C'est la récréation ! Le Professeur confond sa gauche et sa droite, et les ballons roulent partout dans la cour. Aide-le à tourner du bon côté pour les remettre dans le panier.",
-   "mot": "GAUCHE · DROITE",
+   "mot": "",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -3429,7 +3429,7 @@
    "en": {
     "titre": "The turning hand",
     "resume": "It's playtime! The Professor mixes up his left and his right, and the balls roll all over the yard. Help him turn the right way to put them back in the basket.",
-    "mot": "LEFT · RIGHT",
+    "mot": "",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -3467,7 +3467,7 @@
     ]
    ],
    "resume": "Le Professeur veut montrer sa fusée à la classe, au bout de la cour ! Choisis trois flèches, range-les dans le bon ordre, et ramasse les étoiles tombées de la fusée.",
-   "mot": "LA SÉQUENCE",
+   "mot": "",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -3524,7 +3524,7 @@
    "en": {
     "titre": "Three arrows for the rocket",
     "resume": "The Professor wants to show his rocket to the class, at the end of the yard! Choose three arrows, put them in the right order, and pick up the stars that fell from the rocket.",
-    "mot": "THE SEQUENCE",
+    "mot": "",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -3562,7 +3562,7 @@
     ]
    ],
    "resume": "C'est l'automne ! Le collier du Professeur a cassé, et ses perles sont tombées dans les feuilles. Trouve ce qui vient après dans les motifs, et suis les chemins en escalier pour rapporter les perles.",
-   "mot": "LE MOTIF",
+   "mot": "",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -3619,7 +3619,7 @@
    "en": {
     "titre": "The Professor's necklace",
     "resume": "It's autumn! The Professor's necklace broke, and its beads fell into the leaves. Find what comes next in the patterns, and follow the staircase paths to bring the beads back.",
-    "mot": "THE PATTERN",
+    "mot": "",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -3657,7 +3657,7 @@
     ]
    ],
    "resume": "Le Professeur visite le quartier de l'école avec son plan. Les chemins sont dessinés en couleurs ! Suis les flèches et les pastilles pour aller au parc, à la boulangerie et à la bibliothèque.",
-   "mot": "LE CHEMIN DESSINÉ",
+   "mot": "",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -3714,7 +3714,7 @@
    "en": {
     "titre": "The colour path",
     "resume": "The Professor visits the school's neighbourhood with his map. The paths are drawn in colours! Follow the arrows and the dots to go to the park, the bakery and the library.",
-    "mot": "THE DRAWN PATH",
+    "mot": "",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -3752,7 +3752,7 @@
     ]
    ],
    "resume": "Le Professeur va chercher des croissants pour la classe, de l'autre côté de la rue. Mais ses programmes ont une flèche de trop ! Trouve-la et enlève-la, puis traverse au passage piéton.",
-   "mot": "LE BUG",
+   "mot": "",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -3809,7 +3809,7 @@
    "en": {
     "titre": "Oops, one arrow too many!",
     "resume": "The Professor is going to get croissants for the class, across the street. But his programs have one arrow too many! Find it and remove it, then cross at the zebra crossing.",
-    "mot": "THE BUG",
+    "mot": "",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",
@@ -3847,7 +3847,7 @@
     ]
    ],
    "resume": "La nuit tombe sur l'école ! Pour retrouver sa fusée, le Professeur doit aller jusqu'à la case étoile. Écris des chemins de cinq flèches, sans te tromper, et ramasse les petites lunes.",
-   "mot": "LE TRAJET",
+   "mot": "",
    "ecrans": {
     "intro": "L'histoire",
     "step2": "Les devinettes",
@@ -3904,7 +3904,7 @@
    "en": {
     "titre": "To the star square",
     "resume": "Night is falling on the school! To get back to his rocket, the Professor must reach the star square. Write paths of five arrows, without a mistake, and pick up the little moons.",
-    "mot": "THE PATH",
+    "mot": "",
     "ecrans": {
      "intro": "The story",
      "step2": "The riddles",

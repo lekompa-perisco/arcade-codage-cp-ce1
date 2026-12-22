@@ -313,7 +313,7 @@ function textesUtilises(CFG, code, moteur, groupes){
   while ((m = re.exec(code))) add(m[1]);
   if (moteur === 'cp'){
     ['hub_done','ok_1','ok_2','ok_3','end_p','t_1','t_code','t_out','t_miss','t_win','t_final','ui_title','ui_tag','ui_helpprof',
-     'ui_algo_w','ui_algo_d','ui_algo_btn','ui_hub_h','ui_hub_note','ui_done_btn','ui_s4_h','ui_b_tries','ui_pts'].forEach(add);
+     'ui_algo_d','ui_algo_btn','ui_hub_h','ui_hub_note','ui_done_btn','ui_s4_h','ui_b_tries','ui_pts'].forEach(add);
     if ((CFG.fin && CFG.fin.items || []).length) add('t_forgot');
     (CFG.defis || []).forEach((D, i) => {
       const n = i + 1; ['_intro','_rule','_end'].forEach(s => add('d' + n + s)); ['_t','_s','_h'].forEach(s => add('ui_d' + n + s));
@@ -372,6 +372,12 @@ function fabriquer(file, {ecrire=true}={}){
   const reM = /\b(?:UE|UP|U|T|W)\('((?:ui|p|t|m|w)_[a-z0-9_]+)'\)/g; let mm; const moteurKeys = new Set();
   while ((mm = reM.exec(modele))) moteurKeys.add(mm[1]);
   for (const k of moteurKeys) if (!have.has(k)) errs.push(`texte du moteur manquant : « ${k} »`);
+
+  if (!['gs', 'cm2'].includes(F.niveau) && !have.has('ui_algo_w')) errs.push('il manque le mot du jour (ui_algo_w)');
+  if (F.niveau === 'gs'){   // Maternelle : trajets de 5 cases au maximum
+    const plateaux = CFG.defis.flatMap(D => D.type === 'free' ? D.puzzles : []).concat([CFG.fin]);
+    if (plateaux.some(P => (P.maxp || 14) > 5) || CFG.defis.some(D => D.puzzles.some(P => (P.prog || []).length > 5))) errs.push('Maternelle : 5 flèches maximum par trajet');
+  }
 
   const dir = path.join(ROOT, 'seances', F.niveau, `seance-${F.n}`);
   const cle = N.cle(F.n);

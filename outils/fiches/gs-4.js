@@ -83,7 +83,7 @@
     ui_q2a: ["three", "three"],
     ui_q2b: ["four", "four"],
     ui_q2c: ["five", "five"],
-    ui_algo_w: ["LA SÉQUENCE", "THE SEQUENCE"],
+    ui_algo_h: ["LE PROFESSEUR T'EXPLIQUE", "THE PROFESSOR EXPLAINS"],
     ui_algo_d: ["Une **séquence**, ce sont des flèches **les unes après les autres**, dans le **bon ordre**.", "A **sequence** is arrows **one after the other**, in the **right order**."],
     ui_algo_btn: ["En route pour la fusée", "Off to the rocket"],
     ui_hub_h: ["LA FUSÉE", "THE ROCKET"],
@@ -182,6 +182,6 @@ const CFG = {
       {W:3, H:3, start:[0,2], goal:[2,1], rocks:[[1,2]], maxp:4},
       {W:3, H:3, start:[0,0], goal:[1,2], rocks:[[0,1]], maxp:4}]},
   ],
-  fin: {W:4, H:3, start:[0,2], goal:[3,1], items:[[1,0]], rocks:[[1,2]], maxp:7},
+  fin: {W:4, H:3, start:[0,2], goal:[3,0], items:[[1,1]], rocks:[[1,2]], maxp:5},
   bilan: [['ui_b_q1',['q1'],2], ['ui_b_q2',['q2'],2], ['ui_b_d1',['d1'],4], ['ui_b_d2',['d2'],4], ['ui_b_d3',['d3'],3], ['ui_b_trip',['trip'],5]],
 };

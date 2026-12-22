@@ -83,7 +83,7 @@
     ui_q2a: ["red", "red"],
     ui_q2b: ["blue", "blue"],
     ui_q2c: ["yellow", "yellow"],
-    ui_algo_w: ["LE MOTIF", "THE PATTERN"],
+    ui_algo_h: ["LE PROFESSEUR T'EXPLIQUE", "THE PROFESSOR EXPLAINS"],
     ui_algo_d: ["Un **motif**, c'est une suite qui **se répète** : rouge, bleu, rouge, bleu…", "A **pattern** is a sequence that **repeats**: red, blue, red, blue…"],
     ui_algo_btn: ["Retrouver les perles", "Find the beads"],
     ui_hub_h: ["LE COLLIER", "THE NECKLACE"],
@@ -178,12 +178,12 @@ const CFG = {
       {W:3, H:3, start:[0,0], goal:[2,2], prog:['R','D',null,'D']},
       {W:4, H:3, start:[3,2], goal:[1,0], prog:['L','U','L',null]}]},
     {type:'free', pts:4, puzzles:[
-      {W:4, H:3, start:[0,2], goal:[3,0], items:[[1,1],[2,0]], maxp:7},
-      {W:4, H:4, start:[0,0], goal:[3,3], items:[[1,1],[2,2]], maxp:7}]},
+      {W:4, H:3, start:[0,2], goal:[3,0], items:[[1,1],[2,0]], maxp:5},
+      {W:4, H:3, start:[0,0], goal:[3,2], items:[[1,1],[2,2]], maxp:5}]},
     {type:'free', pts:3, puzzles:[
-      {W:4, H:3, start:[0,2], goal:[3,0], items:[[1,1]], rocks:[[2,1]], maxp:7},
-      {W:4, H:3, start:[0,0], goal:[3,2], items:[[2,1]], rocks:[[1,0]], maxp:7}]},
+      {W:4, H:3, start:[0,2], goal:[3,0], items:[[1,1]], rocks:[[2,1]], maxp:5},
+      {W:4, H:3, start:[0,0], goal:[3,2], items:[[2,1]], rocks:[[1,0]], maxp:5}]},
   ],
-  fin: {W:5, H:4, start:[0,3], goal:[4,0], items:[[1,2],[2,1],[3,0]], maxp:8},
+  fin: {W:4, H:4, start:[0,3], goal:[2,0], items:[[0,2],[1,1],[2,1]], maxp:5},
   bilan: [['ui_b_q1',['q1'],2], ['ui_b_q2',['q2'],2], ['ui_b_d1',['d1'],4], ['ui_b_d2',['d2'],4], ['ui_b_d3',['d3'],3], ['ui_b_trip',['trip'],5]],
 };

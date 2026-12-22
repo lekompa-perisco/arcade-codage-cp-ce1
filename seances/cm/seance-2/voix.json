@@ -109,7 +109,8 @@
   "t_miss": "La fusée s'est arrêtée, mais pas sur Saturne. Regarde où elle est, et corrige ton programme.",
   "t_win": "Pile poil ! Ta fusée a traversé le champ des lunes de Jupiter !",
   "t_final": "Merci, Kompagnon ! Les savants ne rigolent plus du tout. Prochaine étape : Saturne, et ma planète !",
-  "end_p": "Bravo, Kompagnon ! Tu as reprogrammé tout l'ordinateur de bord !"
+  "end_p": "Bravo, Kompagnon ! Tu as reprogrammé tout l'ordinateur de bord !",
+  "def_mot": "Le mot du jour, c'est boucle. Répète avec moi : une boucle dans une boucle, ça répète encore plus !"
  },
  "en": {
   "s1_a": "Hello, Kompanions! Thanks to you, my rocket crossed the asteroid belt. Look: there's Jupiter, the biggest planet in the solar system!",
@@ -221,6 +222,7 @@
   "t_miss": "The rocket stopped, but not on Saturn. Look where it is, and fix your program.",
   "t_win": "Spot on! Your rocket crossed the field of Jupiter's moons!",
   "t_final": "Thank you, Kompanion! The scientists aren't laughing at all any more. Next stop: Saturn, and my planet!",
-  "end_p": "Well done, Kompanion! You reprogrammed the whole onboard computer!"
+  "end_p": "Well done, Kompanion! You reprogrammed the whole onboard computer!",
+  "def_mot": "The word of the day is loop. Say it with me: a loop inside a loop repeats even more!"
  }
 }

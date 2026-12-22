@@ -53,6 +53,10 @@
     def_2: ["La boucle répète des instructions. Répéter ajouter cinq, quatre fois, c'est multiplier quatre fois cinq !", "The loop repeats instructions. Repeating add five, four times, is multiplying four times five!"],
     def_3: ["La condition fait choisir la machine : si c'est vrai, alors ceci, sinon cela.", "The condition makes the machine choose: if it's true, then this, else that."],
     def_4: ["La variable, c'est la boîte où la machine garde son nombre. Allez, Kompagnon : au travail !", "The variable is the box where the machine keeps its number. Come on, Kompanion: let's get to work!"],
+    def_mot: ["Le mot du jour, c'est programme. Répète avec moi : un programme de calcul, ce sont des calculs dans l'ordre !", "The word of the day is program. Say it with me: a calculation program is sums done in order!", "La devinette et les 3 outils", "Mot du jour · répète avec moi"],
+    ui_algo_w_h: ["LE MOT DU JOUR", "WORD OF THE DAY", "Écran · la devinette", "Titre mot du jour"],
+    ui_algo_w: ["PROGRAMME", "PROGRAM", "Écran · la devinette", "Le mot du jour"],
+    ui_algo_w_d: ["Un **programme de calcul**, c'est une suite de **calculs** à faire **dans l'ordre**.", "A **calculation program** is a list of **sums** to do **in order**.", "Écran · la devinette", "Mot du jour · définition"],
     // L'écran des défis
     hub_0: ["Quatre défis pour faire marcher les quatre engrenages de la machine. Appuie sur le bouton vert pour le premier !", "Four challenges to get the machine's four gears turning. Press the green button for the first one!"],
     hub_1: ["Le premier engrenage tourne ! Au tour des conditions.", "The first gear is turning! Now for conditions."],

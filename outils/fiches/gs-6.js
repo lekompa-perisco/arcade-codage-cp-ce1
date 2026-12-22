@@ -64,13 +64,13 @@
     d3_intro: ["Dernier défi ! Pour aller à la bibliothèque, il faut passer la place. Il y a une fontaine !", "Last challenge! To go to the library, we cross the square. There's a fountain!"],
     d3_rule: ["Je ne peux pas passer dans la fontaine. Passe sur la pastille, contourne la fontaine, et va à la bibliothèque.", "I can't go through the fountain. Go over the dot, go around the fountain, and go to the library."],
     d3_end: ["Bravo ! Tu as trouvé le chemin de la bibliothèque !", "Well done! You found the way to the library!"],
-    t_1: ["La visite est finie. Il faut rentrer à l'école ! Le chemin est long : compte les cases avec moi.", "The visit is over. We must go back to school! The path is long: count the squares with me."],
+    t_1: ["La visite est finie. Il faut rentrer à l'école ! Compte les cases avec moi.", "The visit is over. We must go back to school! Count the squares with me."],
     t_code: ["Passe sur les deux pastilles, puis va jusqu'à l'école. Écris tout le chemin, puis appuie sur Go !", "Go over the two dots, then go to the school. Write the whole way, then press Go!"],
     t_out: ["Oups ! Je suis sorti du plan. Change tes flèches !", "Oops! I went off the map. Change your arrows!"],
     t_miss: ["Je ne suis pas à l'école. Regarde où je suis, et change tes flèches !", "I'm not at school. Look where I am, and change your arrows!"],
     t_forgot: ["Je suis à l'école, mais j'ai oublié une pastille ! Passe sur les deux.", "I'm at school, but I forgot a dot! Go over both of them."],
     t_rock: ["Aïe ! La fontaine ! Passe à côté.", "Ouch! The fountain! Go around it."],
-    t_win: ["Pile poil ! Sept cases, et me voilà à l'école !", "Spot on! Seven squares, and here I am at school!"],
+    t_win: ["Pile poil ! Cinq cases, et me voilà à l'école !", "Spot on! Five squares, and here I am at school!"],
     t_final: ["Merci, Kompagnon ! Grâce à toi, je connais le parc, la boulangerie et la bibliothèque. J'adore ce quartier !", "Thank you, Kompanion! Thanks to you, I know the park, the bakery and the library. I love this neighbourhood!"],
     end_p: ["Bravo, Kompagnon ! Tu sais lire un chemin dessiné, et le faire avec tes flèches !", "Well done, Kompanion! You can read a drawn path, and make it with your arrows!"],
     // Écrans
@@ -84,7 +84,7 @@
     ui_q2a: ["green", "green"],
     ui_q2b: ["orange", "orange"],
     ui_q2c: ["pink", "pink"],
-    ui_algo_w: ["LE CHEMIN DESSINÉ", "THE DRAWN PATH"],
+    ui_algo_h: ["LE PROFESSEUR T'EXPLIQUE", "THE PROFESSOR EXPLAINS"],
     ui_algo_d: ["Je **lis** les flèches du dessin, et je **fais** le chemin.", "I **read** the arrows in the drawing, and I **make** the path."],
     ui_algo_btn: ["Visiter le quartier", "Visit the neighbourhood"],
     ui_hub_h: ["LE PLAN DU QUARTIER", "THE NEIGHBOURHOOD MAP"],
@@ -179,16 +179,16 @@ const CFG = {
   hub: {svg: planSvg},
   defis: [
     {type:'free', pts:4, puzzles:[
-      {W:4, H:3, start:[0,2], goal:[3,0], goalPix:'parc', items:[[1,1],[2,1]], maxp:6},
-      {W:4, H:4, start:[0,0], goal:[3,3], goalPix:'parc', items:[[0,2],[2,2]], maxp:6}]},
+      {W:4, H:3, start:[0,2], goal:[3,0], goalPix:'parc', items:[[1,1],[2,1]], maxp:5},
+      {W:4, H:3, start:[0,0], goal:[3,2], goalPix:'parc', items:[[0,1],[2,1]], maxp:5}]},
     {type:'missing', pts:4, puzzles:[
       {W:4, H:3, start:[0,1], goal:[3,0], prog:['R','R',null,'R']},
       {W:3, H:3, start:[0,0], goal:[2,2], prog:['D',null,'R','D']},
       {W:4, H:3, start:[3,0], goal:[0,2], prog:['D','L',null,'L','D']}]},
     {type:'free', pts:3, puzzles:[
-      {W:4, H:3, start:[0,2], goal:[3,0], goalPix:'biblio', items:[[2,2]], rocks:[[1,1]], maxp:7},
-      {W:5, H:3, start:[0,0], goal:[4,2], goalPix:'biblio', items:[[2,1]], rocks:[[1,0],[3,2]], maxp:7}]},
+      {W:4, H:3, start:[0,2], goal:[3,0], goalPix:'biblio', items:[[2,2]], rocks:[[1,1]], maxp:5},
+      {W:4, H:3, start:[0,0], goal:[3,2], goalPix:'biblio', items:[[2,1]], rocks:[[1,0]], maxp:5}]},
   ],
-  fin: {W:5, H:4, start:[0,3], goal:[4,0], goalPix:'ecole', items:[[0,1],[3,1]], rocks:[[2,2]], maxp:8},
+  fin: {W:4, H:3, start:[0,2], goal:[3,0], goalPix:'ecole', items:[[0,1],[3,1]], rocks:[[2,2]], maxp:5},
   bilan: [['ui_b_q1',['q1'],2], ['ui_b_q2',['q2'],2], ['ui_b_d1',['d1'],4], ['ui_b_d2',['d2'],4], ['ui_b_d3',['d3'],3], ['ui_b_trip',['trip'],5]],
 };

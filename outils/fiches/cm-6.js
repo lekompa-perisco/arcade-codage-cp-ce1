@@ -53,6 +53,10 @@
     def_2: ["La boucle répète des instructions, comme le garde qui refait sa ronde.", "The loop repeats instructions, like the guard doing his rounds again and again."],
     def_3: ["La condition, c'est le quand… alors… du château : si c'est vrai, alors ceci, sinon cela.", "The condition is the castle's when… then…: if it's true, then this, else that."],
     def_4: ["La variable garde une valeur qui change, comme l'énergie des personnages. Allez, Kompagnon : que la fête commence !", "The variable keeps a value that changes, like the characters' energy. Come on, Kompanion: let the feast begin!"],
+    def_mot: ["Le mot du jour, c'est événement. Répète avec moi : quand ceci arrive, alors fais cela !", "The word of the day is event. Say it with me: when this happens, then do that!", "La devinette et les 3 outils", "Mot du jour · répète avec moi"],
+    ui_algo_w_h: ["LE MOT DU JOUR", "WORD OF THE DAY", "Écran · la devinette", "Titre mot du jour"],
+    ui_algo_w: ["ÉVÉNEMENT", "EVENT", "Écran · la devinette", "Le mot du jour"],
+    ui_algo_w_d: ["Un **événement** : **quand** ceci arrive, **alors** fais cela.", "An **event**: **when** this happens, **then** do that.", "Écran · la devinette", "Mot du jour · définition"],
     // L'écran des défis
     hub_0: ["Quatre défis pour allumer les torches des quatre tours. Appuie sur le bouton vert pour le premier !", "Four challenges to light the torches on the four towers. Press the green button for the first one!"],
     hub_1: ["La première tour s'allume ! Au tour des conditions.", "The first tower lights up! Now for conditions."],

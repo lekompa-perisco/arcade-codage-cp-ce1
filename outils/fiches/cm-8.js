@@ -53,6 +53,10 @@
     def_2: ["La boucle répète des instructions, même une autre boucle. Un bug ? Elle tourne trop, ou pas assez.", "The loop repeats instructions, even another loop. A bug? It goes round too many times, or not enough."],
     def_3: ["La condition fait choisir : si c'est vrai, alors ceci, sinon cela. Un bug ? Elle est à l'envers.", "The condition makes a choice: if it's true, then this, else that. A bug? It's the wrong way round."],
     def_4: ["La variable garde une valeur qui change. Un bug ? Elle commence avec le mauvais nombre. Allez, Kompagnon : en selle !", "The variable keeps a value that changes. A bug? It starts with the wrong number. Come on, Kompanion: into the saddle!"],
+    def_mot: ["Le mot du jour, c'est bug. Répète avec moi : je lance, je regarde, je corrige !", "The word of the day is bug. Say it with me: I run it, I watch, I fix it!", "La devinette et les 3 outils", "Mot du jour · répète avec moi"],
+    ui_algo_w_h: ["LE MOT DU JOUR", "WORD OF THE DAY", "Écran · la devinette", "Titre mot du jour"],
+    ui_algo_w: ["BUG", "BUG", "Écran · la devinette", "Le mot du jour"],
+    ui_algo_w_d: ["Un **bug**, c'est une **erreur** dans un programme. On **lance**, on **regarde**, on **corrige**.", "A **bug** is a **mistake** in a program. We **run** it, we **watch**, we **fix** it.", "Écran · la devinette", "Mot du jour · définition"],
     // L'écran des défis
     hub_0: ["Quatre défis pour poser les quatre sceaux du message. Appuie sur le bouton vert pour le premier !", "Four challenges to put the four seals on the message. Press the green button for the first one!"],
     hub_1: ["Premier sceau posé ! Au tour des conditions.", "First seal on! Now for conditions."],

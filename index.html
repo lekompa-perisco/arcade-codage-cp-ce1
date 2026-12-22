@@ -572,7 +572,7 @@ const UIL = () => langue;   // langue du cahier
 const I18N = {
   fr: {last:"TU ÉTAIS ICI LA DERNIÈRE FOIS", next:"TA PROCHAINE KEYQUEST", seance:"KeyQuest", SEANCE:"KEYQUEST", resume:"Reprendre", start:"Commencer",
        rDone:"KEYQUEST VALIDÉE ★", rOpen:"À TOI DE JOUER !", rLock:"PAS ENCORE TON TOUR", rSoon:"BIENTÔT", bOk:"RÉUSSI ✓", bLock:"PAS ENCORE", bTodo:"À FAIRE",
-       soon:"Bientôt", mot:"Le mot du jour :", lockNote:"Cette KeyQuest s'ouvre plus tard : réussis d'abord les KeyQuests d'avant.", replay:"↺ Rejouer", play:"Start",
+       soon:"Bientôt", mot:"Le mot du jour :", lockNote:"Cette KeyQuest s'ouvre plus tard : termine d'abord ce qui vient avant.", replay:"↺ Rejouer", play:"Start",
        soonText:"Cette KeyQuest arrive bientôt ! Le Professeur Pile Poil prépare la suite de l'aventure.", soonNote:"Continue les KeyQuests d'avant en attendant.",
        validated: n => `${n} / ${TOTAL} validée${n > 1 ? 's' : ''}`, title:"MON CAHIER DE CODE", track:"PARCOURS CODAGE", prev:"◀ KeyQuest précédente", nextBtn:"KeyQuest suivante ▶", pts:"KodXP",
        facile:"facile", moyen:"moyen", difficile:"difficile",
@@ -587,7 +587,7 @@ const I18N = {
        enErr:"Ce prénom et ce code ne vont pas ensemble. Réessaie !", enDel:"Effacer le dernier chiffre", enHave:"◀ J'ai un code secret", logout:"Déconnexion"},
   en: {last:"YOU WERE HERE LAST TIME", next:"YOUR NEXT KEYQUEST", seance:"KeyQuest", SEANCE:"KEYQUEST", resume:"Resume", start:"Start",
        rDone:"KEYQUEST COMPLETE ★", rOpen:"YOUR TURN TO PLAY!", rLock:"NOT YOUR TURN YET", rSoon:"COMING SOON", bOk:"DONE ✓", bLock:"NOT YET", bTodo:"TO DO",
-       soon:"Coming soon", mot:"Word of the day:", lockNote:"This KeyQuest opens later: complete the KeyQuests before it first.", replay:"↺ Play again", play:"Start",
+       soon:"Coming soon", mot:"Word of the day:", lockNote:"This KeyQuest opens later: finish what comes before it first.", replay:"↺ Play again", play:"Start",
        soonText:"This KeyQuest is coming soon! Professor Pile Poil is preparing the next part of the adventure.", soonNote:"Keep playing the earlier KeyQuests in the meantime.",
        validated: n => `${n} / ${TOTAL} complete`, title:"MY CODING NOTEBOOK", track:"CODING PATH", prev:"◀ Previous KeyQuest", nextBtn:"Next KeyQuest ▶", pts:"KodXP",
        facile:"easy", moyen:"medium", difficile:"hard",
@@ -631,7 +631,7 @@ const info = n => n === 0 ? (needsPermis() && window.PERMIS ? PERMIS : {n:0}) : 
 const state = s => (s.cle && read(s.cle)) || null;
 const isDone = n => n === 0 ? permisDone() : !!(C().seances[n] && C().seances[n].done);
 /* Ouverture des KeyQuests (carte en cercles = périodes de 10 KeyQuests, blocs de 2) :
-   - tous les blocs d'un cercle s'ouvrent en même temps ; dans un bloc, la 2e KeyQuest s'ouvre après la 1re ;
+   - toutes les KeyQuests d'un cercle s'ouvrent en même temps ;
    - le FabriKathon (2 dernières KeyQuests du cercle) s'ouvre quand les KeyQuests clés du cercle sont validées (SEANCES_CLES, parcours.js) ;
    - le cercle suivant s'ouvre quand le FabriKathon est validé ; le 1er cercle, après le Permis pour les maternelles et les CP. */
 const periodeDe = n => Math.floor((n - 1) / 10);
@@ -640,11 +640,11 @@ const periodeOuverte = p => p === 0 ? (!needsPermis() || permisDone()) : isDone(
 const isOpen = n => {
   if (!info(n).url) return false;
   if (n === 0) return true;
-  if (n <= 3) return true;   // VERSION DE TEST : les 3 premières KeyQuests sont ouvertes tout de suite
   const p = periodeDe(n);
   if (!periodeOuverte(p)) return false;
   if (n % 10 === 9) return clesPeriode(p).every(isDone);   // 1re KeyQuest du FabriKathon
-  return (n - 1) % 2 === 0 ? true : isDone(n - 1);         // 1re KeyQuest d'un bloc : ouverte ; 2e : après la 1re
+  if (n % 10 === 0) return isDone(n - 1);                  // 2e KeyQuest du FabriKathon : après la 1re
+  return true;                                             // les 8 KeyQuests du cercle : toutes ouvertes
 };
 const isCle = n => (((window.SEANCES_CLES || {})[niveau]) || []).includes(n);
 /* Admin : case « 🔑 KeyQuest clé » (dans le bloc et dans la fiche). Enregistrée dans parcours-perso.js (clé « cles »), sans recharger la page. */
@@ -1415,8 +1415,8 @@ function statsEleve(c){
   return {id, st, N, avecPermis, enCours, pc: Math.round(100 * faites.length / TOTAL), permisOk, permisTemps: st.get('permisTempsFinal'), seances, faites, derniere: faites.length ? faites[faites.length - 1].n : 0};
 }
 /* ---------- Notions à approfondir et exercice de rattrapage ----------
-   À la fin de chaque atelier (évènement « fin » du journal), le cahier demande un exercice au serveur
-   (/api/exercice : « IA de test » gratuite, ia_test.py), à partir des notions fragiles de l'enfant.
+   Quand une KeyQuest est terminée (évènement « fin » du journal) avec moins de 75 % de réussite, le cahier demande
+   un exercice au serveur (/api/exercice : api/exercice.js en ligne, ia_test.py en local), à partir de ses notions.
    À sa connexion suivante, l'enfant doit réussir cet exercice avant de retrouver la carte et les KeyQuests. */
 const CONNEXION_KEY = 'arcade-connexion';   // heure de la connexion en cours (cet onglet)
 try { if (enfant && !sessionStorage.getItem(CONNEXION_KEY)) sessionStorage.setItem(CONNEXION_KEY, String(Date.now())); } catch(e) {}
@@ -1467,7 +1467,7 @@ async function fabriquerExercice(c, st, N, force){
   let exo = null;
   try { const r = await fetch('/api/exercice', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({notions, famille, classe: c.classe})}); if (r.ok) exo = await r.json(); } catch(e) {}
   if (!exo || !exo.type) exo = exerciceLocal(notions, famille);
-  Object.assign(exo, {genere: Date.now(), etat: 'a-faire', essais: 0}, force && force.pour ? {pour: force.pour, score: force.score} : {});
+  Object.assign(exo, {genere: Date.now(), etat: 'a-faire', essais: 0}, force && force.pour ? {pour: force.pour, fin: force.fin, score: force.score} : {});
   const cah = cahierDe(st, N);
   if (cah.exercice){ const h = cah.exercices = cah.exercices || []; h.push(cah.exercice); if (h.length > 30) h.splice(0, h.length - 30); }
   cah.exercice = exo; st.set(N.cahier, JSON.stringify(cah));
@@ -1476,7 +1476,7 @@ async function fabriquerExercice(c, st, N, force){
   return exo;
 }
 let EXO_FAB = false;
-const SEUIL_EXO = 0.75;   // moins de 15/20 (75 %) à une KeyQuest : exercice de rattrapage avant la KeyQuest suivante
+const SEUIL_EXO = 0.75;   // moins de 15/20 (75 %) à une KeyQuest : exercice de rappel à la connexion suivante
 function verifierExercice(){   // une KeyQuest vient d'être terminée avec moins de 15/20 : on prépare l'exercice tout de suite
   if (EXO_FAB || ADMIN || !enfant || !enfant.compte) return;
   const c = C(), fins = (c.journal || []).filter(x => x.e === 'fin'), der = fins[fins.length - 1], g = c.exercice ? c.exercice.genere : 0;
@@ -1487,13 +1487,15 @@ function verifierExercice(){   // une KeyQuest vient d'être terminée avec moin
   const s = SEANCES.find(x => x.n === der.n) || {};
   const notions = ((s.notions && s.notions.length) ? s.notions : [(((window.PROGRAMME || {})[niveau] || {})[der.n] || {}).notion]).filter(Boolean);
   EXO_FAB = true;
-  fabriquerExercice(cpt, STORE_LIVE, {seances: SEANCES, cahier: CAHIER_KEY}, {notions, pour: der.n, score: (d.pts || 0) + ' / ' + max})
+  fabriquerExercice(cpt, STORE_LIVE, {seances: SEANCES, cahier: CAHIER_KEY}, {notions, pour: der.n, fin: der.t, score: (d.pts || 0) + ' / ' + max})
     .then(() => render()).catch(() => {}).finally(() => { EXO_FAB = false; });
 }
 function exoBloquant(){
   if (ADMIN || !enfant || !enfant.compte) return null;
-  const e = C().exercice;   // VERSION DE TEST : l'exercice bloque tout de suite (avant la KeyQuest suivante), pas à la connexion suivante
-  return e && e.etat !== 'reussi' ? e : null;
+  const e = C().exercice; if (!e || e.etat === 'reussi') return null;
+  // l'exercice attend la connexion suivante : pendant la séance où la KeyQuest a été terminée, il ne bloque rien
+  const connexion = +(sessionStorage.getItem(CONNEXION_KEY) || 0);
+  return (e.fin || e.genere || 0) < connexion ? e : null;
 }
 function majExo(fn){ const c = C(); if (!c.exercice) return; fn(c.exercice); try { localStorage.setItem(CAHIER_KEY, JSON.stringify(c)); } catch(e) {} }
 const FL = {h: [0, -1, '⬆️'], b: [0, 1, '⬇️'], g: [-1, 0, '⬅️'], d: [1, 0, '➡️']};
@@ -1750,7 +1752,7 @@ const menuIntervenant = () => {   // ancien menu ⚙ (plus affiché : l'admin pa
     const curNom = cur ? (cur.n === 0 ? 'le Permis de la Souris' : 'la KeyQuest ' + cur.n) : '';
     ov.innerHTML = `<div class="panel"><h2>MENU INTERVENANT</h2>
       <p><b>Enfant :</b> ${esc(enfant ? enfant.prenom : '—')}${enfant && enfant.classe ? ' (' + esc(enfant.classe) + ')' : ''} · parcours ${esc(NIVEAUX[niveau].nom)}</p>
-      <p><b>KeyQuests réussies :</b> ${done.length ? done.join(', ') : 'aucune'}. La KeyQuest suivante s'ouvre toute seule quand l'enfant réussit la précédente.</p>
+      <p><b>KeyQuests réussies :</b> ${done.length ? done.join(', ') : 'aucune'}. Toutes les KeyQuests du cercle sont ouvertes ; le FabriKathon s'ouvre quand les KeyQuests clés sont réussies.</p>
       ${peutValider() ? `<div class="valider"><p style="margin:0"><b>Valider une KeyQuest</b> (elle compte comme réussie avec tous les points, et les KeyQuests d'avant aussi) :</p>
         <div class="vlist">${listeAValider().map(n => `<span class="vitem"><span>${n === 0 ? 'Permis de la Souris' : 'KeyQuest ' + n}</span>${isDone(n)
           ? `<b class="vok">✓ réussie</b><button class="btn ghost sm vno" data-n="${n}">Retirer</button>`

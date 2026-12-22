@@ -110,7 +110,8 @@
   "t_miss": "La fusée s'est arrêtée, mais pas sur la planète des Savants. Corrige ton programme.",
   "t_win": "Pile poil ! Atterrissage parfait sur la planète des Savants !",
   "t_final": "Écoute, Kompagnon : les Savants applaudissent ! Ils reconnaissent enfin que les enfants de la Terre sont de vrais programmeurs. Merci, merci, merci !",
-  "end_p": "Bravo, Kompagnon ! Tu as réussi le grand examen des Savants !"
+  "end_p": "Bravo, Kompagnon ! Tu as réussi le grand examen des Savants !",
+  "def_mot": "Le mot du jour, c'est déboguer. Répète avec moi : je trouve l'erreur, et je la répare !"
  },
  "en": {
   "s1_a": "Well done, Kompanions! Here we are near Saturn and its beautiful rings.",
@@ -223,6 +224,7 @@
   "t_miss": "The rocket stopped, but not on the Planet of the Scientists. Fix your program.",
   "t_win": "Spot on! Perfect landing on the Planet of the Scientists!",
   "t_final": "Listen, Kompanion: the Scientists are clapping! They finally admit that Earth children are real programmers. Thank you, thank you, thank you!",
-  "end_p": "Well done, Kompanion! You passed the Scientists' big exam!"
+  "end_p": "Well done, Kompanion! You passed the Scientists' big exam!",
+  "def_mot": "The word of the day is debug. Say it with me: I find the mistake, and I fix it!"
  }
 }

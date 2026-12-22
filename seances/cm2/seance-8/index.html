@@ -490,6 +490,10 @@ a.btn{text-decoration:none}
 .defcard.tool.lit{opacity:1}
 .defcard.tool p{font-size:clamp(17px,1.9vw,22px)}
 .defcard.tool .word{margin:0}
+.defcard.motjour{padding:14px 20px}
+.defcard.motjour small{font-size:18px;font-weight:700}
+.defcard.motjour .word{margin:6px 0 8px}
+.defcard.motjour p{font-size:clamp(18px,2vw,24px)}
 .radar-svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
 .prog .ln.open{outline:4px solid var(--yellow);outline-offset:2px}
 .prog .ln .body{display:inline-flex;gap:4px;flex-wrap:wrap;padding:4px;background:rgba(18,10,46,.18);min-height:42px;align-items:center}
@@ -620,7 +624,7 @@ if (SEANCE_N > 1 && !(LOCAL_TEST || ADMIN_TEST)){
   try { const c = JSON.parse(localStorage.getItem(CAHIER_KEY) || '{}') || {}; prevOk = Array.isArray(c.ouvertes) ? c.ouvertes.includes(SEANCE_N) : !!(c.seances && c.seances[SEANCE_N - 1] && c.seances[SEANCE_N - 1].done); } catch(e) { prevOk = true; }
   if (!prevOk){ location.replace(CAHIER_URL); throw new Error('KeyQuest pas encore ouverte'); }
 }
-if (false && SEANCE_N === 1 && !(LOCAL_TEST || ADMIN_TEST)){   // VERSION DE TEST : pas besoin du Permis pour la KeyQuest 1   // maternelles et CP : le Permis de la Souris d'abord
+if (SEANCE_N === 1 && !(LOCAL_TEST || ADMIN_TEST)){   // maternelles et CP : le Permis de la Souris d'abord
   let needP = false;
   try { const e = JSON.parse(localStorage.getItem('arcade-enfant') || 'null'), f = JSON.parse(localStorage.getItem('permisNiveauxFaits') || '[]') || [];
         needP = !!e && ['Maternelle', 'CP'].includes(e.classe) && !['A', 'B', 'C'].every(x => f.includes(x)); } catch(e) {}
@@ -1298,10 +1302,13 @@ function slotEditor(template, types, choices){
   return wrap;
 }
 
-/* ---------- Devinette + les 3 outils ---------- */
+/* ---------- Devinette + les 3 outils (et le mot du jour, s'il y en a un) ---------- */
+const MOT = 'ui_algo_w';
 SCREENS.step2 = () => runQuiz(CFG.quiz, () => {
   epoch++; stopVoice(); screen.innerHTML = '';
+  const mot = T(MOT);
   const el = h(`<section class="stack"><h2>${UE('ui_tools_h')}</h2>
+    ${mot ? `<div class="defcard motjour"><small>${esc(T(MOT + '_h'))}</small><div class="word">${UE(MOT)}</div><p>${rich(T(MOT + '_d'), 'mark')}</p></div>` : ''}
     <div class="tools3">
       <div class="defcard tool"><div class="word">${UE('ui_t1_w')}</div><p>${rich(T('ui_t1_d'), 'mark')}</p><div class="ln k-rep">${UE('ui_c_rep')} <b class="nv">4</b> ${UE('ui_c_fois')}</div></div>
       <div class="defcard tool"><div class="word">${UE('ui_t2_w')}</div><p>${rich(T('ui_t2_d'), 'mark')}</p><div class="ln k-if">${UE('ui_c_si')} <b class="cv">${condTxt('ast')}</b> ${UE('ui_c_alors')}</div></div>
@@ -1309,7 +1316,7 @@ SCREENS.step2 = () => runQuiz(CFG.quiz, () => {
     </div></section>`);
   el.querySelectorAll('.tool')[2].lastElementChild.appendChild(varBox(15));
   const cards = el.querySelectorAll('.tool');
-  const dlg = dialog(['def_1','def_2','def_3','def_4'], () => go('hub'), {last:UP('ui_tools_btn'), stay:true});
+  const dlg = dialog((mot ? ['def_mot'] : []).concat(['def_1','def_2','def_3','def_4']), () => go('hub'), {last:UP('ui_tools_btn'), stay:true});
   dlg.afterLine = item => { const k = {def_1:0, def_2:1, def_3:2}[item]; if (k != null) cards[k].classList.add('lit'); };
   el.insertBefore(dlg, el.children[1]);
   screen.appendChild(el);

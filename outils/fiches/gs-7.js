@@ -82,7 +82,7 @@
     ui_q1c: ["Autant", "Same"],
     ui_q2a: ["Yes", "Yes"],
     ui_q2b: ["No", "No"],
-    ui_algo_w: ["LE BUG", "THE BUG"],
+    ui_algo_h: ["LE PROFESSEUR T'EXPLIQUE", "THE PROFESSOR EXPLAINS"],
     ui_algo_d: ["Une **flèche de trop** fait rater la cible. Je l'**enlève** !", "**One arrow too many** makes me miss the target. I **remove** it!"],
     ui_algo_btn: ["Chasser les bugs", "Hunt the bugs"],
     ui_hub_h: ["LE SAC DE CROISSANTS", "THE BAG OF CROISSANTS"],
@@ -188,6 +188,6 @@ const CFG = {
       {W:4, H:3, start:[0,2], goal:[3,1], rocks:[[2,2]], prog:['R','U','U','R','R'], extra:true},
       {W:4, H:3, start:[0,0], goal:[2,2], rocks:[[1,1]], prog:['R','R','D','D','D'], extra:true}]},
   ],
-  fin: {W:5, H:4, start:[0,3], goal:[4,0], goalPix:'pieton', items:[[2,3]], rocks:[[3,2],[1,1]], maxp:8},
+  fin: {W:4, H:3, start:[0,2], goal:[3,0], goalPix:'pieton', items:[[2,2]], rocks:[[3,1],[1,1]], maxp:5},
   bilan: [['ui_b_q1',['q1'],2], ['ui_b_q2',['q2'],2], ['ui_b_d1',['d1'],4], ['ui_b_d2',['d2'],4], ['ui_b_d3',['d3'],3], ['ui_b_trip',['trip'],5]],
 };

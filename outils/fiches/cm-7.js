@@ -52,6 +52,10 @@
     def_2: ["La boucle répète des instructions : ajouter cinq, trois fois, c'est compter de cinq en cinq.", "The loop repeats instructions: adding five, three times, is counting in fives."],
     def_3: ["La condition fait choisir : si c'est vrai, alors ceci, sinon cela.", "The condition makes a choice: if it's true, then this, else that."],
     def_4: ["La variable pièces monte quand on vend, et descend quand on paie. Allez, Kompagnon : au marché !", "The coins variable goes up when you sell, and down when you pay. Come on, Kompanion: to the market!"],
+    def_mot: ["Le mot du jour, c'est compteur. Répète avec moi : un compteur, ça monte et ça descend !", "The word of the day is counter. Say it with me: a counter goes up and down!", "La devinette et les 3 outils", "Mot du jour · répète avec moi"],
+    ui_algo_w_h: ["LE MOT DU JOUR", "WORD OF THE DAY", "Écran · la devinette", "Titre mot du jour"],
+    ui_algo_w: ["COMPTEUR", "COUNTER", "Écran · la devinette", "Le mot du jour"],
+    ui_algo_w_d: ["Un **compteur** est une variable qui **monte** et qui **descend**, comme les pièces de Berthe.", "A **counter** is a variable that goes **up** and **down**, like Bertha's coins.", "Écran · la devinette", "Mot du jour · définition"],
     // L'écran des défis
     hub_0: ["Quatre défis pour remplir les quatre bourses de Berthe. Appuie sur le bouton vert pour le premier !", "Four challenges to fill Bertha's four purses. Press the green button for the first one!"],
     hub_1: ["La première bourse est pleine ! Au tour des conditions.", "The first purse is full! Now for conditions."],

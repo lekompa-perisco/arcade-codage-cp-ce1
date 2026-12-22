@@ -72,14 +72,18 @@ def _grille(rnd, mode, avec_obstacles, oubli):
     return None
 
 
-def _qcm_cm(rnd, txt):
+def _qcm_cm(rnd, txt, famille='cm'):
     qs = []
     def choix(bonne, autres):
-        l = [str(bonne)] + [str(a) for a in autres if str(a) != str(bonne)][:2]
+        l = [str(bonne)] + list(dict.fromkeys(str(a) for a in autres if str(a) != str(bonne)))[:2]
         rnd.shuffle(l); return l
     def boucle():
         n, k = rnd.randint(2, 5), rnd.randint(2, 4)
         return {'q': f'Le robot fait : répète {n} fois [ avance de {k} pas ]. Combien de pas fait-il en tout ?', 'choix': choix(n * k, [n + k, n * k + k, n * k - 1]), 'bonne': str(n * k)}
+    def boucle_cp():
+        n, k = rnd.randint(2, 3), rnd.randint(1, 2)
+        s = 's' if k > 1 else ''
+        return {'q': f'Le robot fait : répète {n} fois [ avance de {k} case{s} ]. De combien de cases avance-t-il ?', 'choix': choix(n * k, [n + k, n * k + 1, n * k + 2]), 'bonne': str(n * k)}
     def imbriquee():
         a, b = rnd.randint(2, 4), rnd.randint(2, 4)
         return {'q': f'Répète {a} fois [ répète {b} fois [ saute ] ]. Combien de sauts en tout ?', 'choix': choix(a * b, [a + b, a * b + a, b]), 'bonne': str(a * b)}
@@ -94,6 +98,7 @@ def _qcm_cm(rnd, txt):
     def debug():
         n = rnd.randint(3, 6)
         return {'q': f'Le vaisseau doit avancer de {n} cases. Le programme dit : répète {n + 1} fois [ avance ]. Où est le bug ?', 'choix': choix('Le nombre de tours', ['L’instruction avance', 'Il n’y a pas de bug']), 'bonne': 'Le nombre de tours'}
+    if famille == 'cp': return [boucle_cp() for _ in range(3)]
     pool = []
     if 'imbriqu' in txt or 'dans une boucle' in txt: pool.append(imbriquee)
     if 'boucle' in txt or 'répète' in txt: pool.append(boucle)
@@ -114,6 +119,8 @@ def generer(body):
     base = {'id': f'{int(time.time() * 1000):x}{rnd.randrange(4096):03x}', 'genere': int(time.time() * 1000), 'source': 'ia-test', 'notions': notions}
     if famille == 'cm':
         return dict(base, type='qcm', titre='Exercice du jour', consigne='Réponds juste aux 3 questions pour continuer ton aventure.', questions=_qcm_cm(rnd, txt))
+    if 'boucle' in txt and not any(w in txt for w in ('bug', 'débog', 'debug')):   # CP → CE2, notion de boucle : 3 questions très courtes
+        return dict(base, type='qcm', titre='Exercice du jour', consigne='Réponds juste aux 3 questions pour continuer ton aventure.', questions=_qcm_cm(rnd, txt, 'cp'))
     reparer = any(w in txt for w in ('bug', 'débog', 'debug', 'oubli', 'manqu', 'répar'))
     oubli = any(w in txt for w in ('oubli', 'manqu')) or (reparer and rnd.random() < .5)
     obstacles = any(w in txt for w in ('obstacle', 'contourn', 'rocher', 'météorite')) or rnd.random() < .5

@@ -53,6 +53,10 @@
     def_2: ["La boucle répète des instructions. Une boucle par côté, et le stylo trace un carré ou un rectangle.", "The loop repeats instructions. One loop for each side, and the pen draws a square or a rectangle."],
     def_3: ["La condition fait choisir le robot : si c'est vrai, alors ceci, sinon cela.", "The condition makes the robot choose: if it's true, then this, else that."],
     def_4: ["La variable garde une valeur qui change, comme l'encre du stylo. Allez, Kompagnon : aux plans !", "The variable keeps a value that changes, like the pen's ink. Come on, Kompanion: to the plans!"],
+    def_mot: ["Le mot du jour, c'est figure. Répète avec moi : pour tracer une figure, une boucle par côté !", "The word of the day is shape. Say it with me: to draw a shape, one loop for each side!", "La devinette et les 3 outils", "Mot du jour · répète avec moi"],
+    ui_algo_w_h: ["LE MOT DU JOUR", "WORD OF THE DAY", "Écran · la devinette", "Titre mot du jour"],
+    ui_algo_w: ["FIGURE", "SHAPE", "Écran · la devinette", "Le mot du jour"],
+    ui_algo_w_d: ["Une **figure**, comme un carré, se trace avec des **boucles** : une par côté.", "A **shape**, like a square, is drawn with **loops**: one for each side.", "Écran · la devinette", "Mot du jour · définition"],
     // L'écran des défis
     hub_0: ["Quatre défis pour tracer les quatre côtés du grand carré. Appuie sur le bouton vert pour le premier !", "Four challenges to draw the four sides of the big square. Press the green button for the first one!"],
     hub_1: ["Premier côté tracé ! Au tour des conditions.", "First side drawn! Now for conditions."],

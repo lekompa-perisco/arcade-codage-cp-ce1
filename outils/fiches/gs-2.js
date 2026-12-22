@@ -78,7 +78,7 @@
     ui_q1c: ["À droite", "Right"],
     ui_q2a: ["Up", "Up"],
     ui_q2b: ["Down", "Down"],
-    ui_algo_w: ["LES 4 FLÈCHES", "THE 4 ARROWS"],
+    ui_algo_h: ["LE PROFESSEUR T'EXPLIQUE", "THE PROFESSOR EXPLAINS"],
     ui_algo_d: ["**En haut**, **en bas**, **à gauche**, **à droite** : chaque flèche va vers un côté.", "**Up**, **down**, **left**, **right**: each arrow goes one way."],
     ui_algo_btn: ["Ranger la classe", "Tidy up the classroom"],
     ui_hub_h: ["L'ÉTAGÈRE", "THE SHELF"],
@@ -173,12 +173,12 @@ const CFG = {
       {W:3, H:3, start:[2,0], goal:[1,1], prog:[null,'L']},
       {W:3, H:3, start:[2,2], goal:[0,1], prog:['U',null,'L']}]},
     {type:'free', pts:4, puzzles:[
-      {W:3, H:3, start:[0,2], goal:[2,0], items:[[0,0]], maxp:6},
-      {W:3, H:3, start:[2,2], goal:[0,0], items:[[0,2]], maxp:6}]},
+      {W:3, H:3, start:[0,2], goal:[2,0], items:[[0,0]], maxp:5},
+      {W:3, H:3, start:[2,2], goal:[0,0], items:[[0,2]], maxp:5}]},
     {type:'free', pts:3, puzzles:[
-      {W:4, H:3, start:[3,2], goal:[0,0], items:[[3,0]], maxp:7},
-      {W:4, H:3, start:[0,1], goal:[3,1], items:[[1,0]], maxp:7}]},
+      {W:4, H:3, start:[3,2], goal:[0,0], items:[[3,0]], maxp:5},
+      {W:4, H:3, start:[0,1], goal:[3,1], items:[[1,0]], maxp:5}]},
   ],
-  fin: {W:4, H:4, start:[0,3], goal:[3,1], items:[[0,0],[3,0]], maxp:8},
+  fin: {W:3, H:3, start:[0,1], goal:[2,2], items:[[0,0],[2,0]], maxp:5},
   bilan: [['ui_b_q1',['q1'],2], ['ui_b_q2',['q2'],2], ['ui_b_d1',['d1'],4], ['ui_b_d2',['d2'],4], ['ui_b_d3',['d3'],3], ['ui_b_trip',['trip'],5]],
 };

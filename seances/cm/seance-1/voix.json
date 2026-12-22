@@ -111,7 +111,8 @@
   "t_miss": "La fusée s'est arrêtée, mais pas sur Jupiter. Regarde où elle est, et corrige ton programme.",
   "t_win": "Pile poil ! Ta fusée a traversé toute la ceinture d'astéroïdes !",
   "t_final": "Merci, Kompagnon ! Avec tes boucles, le radar et la variable carburant, je file vers la planète des Savants. Ils vont voir de quoi sont capables les enfants de la Terre !",
-  "end_p": "Bravo, Kompagnon ! Boucles, conditions, variables : tu programmes comme un vrai informaticien !"
+  "end_p": "Bravo, Kompagnon ! Boucles, conditions, variables : tu programmes comme un vrai informaticien !",
+  "def_mot": "Le mot du jour, c'est variable. Répète avec moi : une variable garde une valeur qui change !"
  },
  "en": {
   "s1_a": "Hello, Kompanions! It's me, Professor Pile Poil. I've been on Earth for a while now, and I've met some very, very clever children here.",
@@ -225,6 +226,7 @@
   "t_miss": "The rocket stopped, but not on Jupiter. Look where it is, and fix your program.",
   "t_win": "Spot on! Your rocket crossed the whole asteroid belt!",
   "t_final": "Thank you, Kompanion! With your loops, the radar and the fuel variable, I'm zooming off to the Planet of the Scientists. They'll see what Earth children can do!",
-  "end_p": "Well done, Kompanion! Loops, conditions, variables: you program like a real computer scientist!"
+  "end_p": "Well done, Kompanion! Loops, conditions, variables: you program like a real computer scientist!",
+  "def_mot": "The word of the day is variable. Say it with me: a variable keeps a value that changes!"
  }
 }

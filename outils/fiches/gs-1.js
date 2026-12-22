@@ -77,7 +77,7 @@
     ui_q1c: ["3 flèches", "3 arrows"],
     ui_q2a: ["Hello", "Hello"],
     ui_q2b: ["Goodbye", "Goodbye"],
-    ui_algo_w: ["LA FLÈCHE", "THE ARROW"],
+    ui_algo_h: ["LE PROFESSEUR T'EXPLIQUE", "THE PROFESSOR EXPLAINS"],
     ui_algo_d: ["Une **flèche** = une **case**.", "One **arrow** = one **square**."],
     ui_algo_btn: ["Guider le Professeur", "Guide the Professor"],
     ui_hub_h: ["L'ÉCOLE", "THE SCHOOL"],
@@ -187,6 +187,6 @@ const CFG = {
       {W:3, H:3, start:[0,2], goal:[1,1], maxp:4},
       {W:4, H:3, start:[0,0], goal:[2,1], maxp:5}]},
   ],
-  fin: {W:4, H:3, start:[0,2], goal:[3,1], maxp:6},
+  fin: {W:4, H:3, start:[0,2], goal:[3,1], maxp:5},
   bilan: [['ui_b_q1',['q1'],2], ['ui_b_q2',['q2'],2], ['ui_b_d1',['d1'],4], ['ui_b_d2',['d2'],4], ['ui_b_d3',['d3'],3], ['ui_b_trip',['trip'],5]],
 };
